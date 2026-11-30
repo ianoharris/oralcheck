@@ -713,6 +713,24 @@ Update both together. See `AGENTS.md`.
 
 ### Distribution
 
+- [ ] **Reach audit, 29 Nov: distribution is the bottleneck, not polish.** Instagram
+      numbers pulled 29 Nov (41 posts, 154 followers): reels median 137 views, 93
+      reach, 4.6 s average watch, 79% skip in the first 3 s; 25 shares and 4 saves
+      across every post ever; the best post is still the 24 Jul "your dentist is
+      doing more than checking for cavities" carousel (496 views, 14 shares). The
+      13.8 s short on 28 Nov had the lowest skip (59%). Compared with the niche: the
+      Oral Cancer Foundation (8,659 followers) gets 1,000 to 5,000 views a reel, and
+      its two outliers (377K, 42.7K) are both Collab posts with real people (a
+      survivor's story; "your dentist could be the person who saves your life").
+      Top dental creators lead with a first-person everyday problem (bad breath),
+      not cancer. Recommendations: (1) post the same videos to YouTube Shorts and
+      TikTok; (2) Instagram Collab posts with hygienists, dental students and
+      consenting survivors; (3) comment-to-DM (open item); (4) episodes cut to 15 to
+      25 s, no header or sources on the first 3 s, a hook in the viewer's own
+      words, and one fact worth sending in every video; (5) more everyday-mouth
+      topics, cancer as the payoff rather than the subject. **Blocked on Ian:**
+      which of these to do; the Shorts and TikTok accounts are his to create.
+
 - [ ] **Mouth Notes, season 1 built; season 2 lanes started (2026-11-22).** Twelve
       episodes, 14 Dec to 21 Jan, Monday and Thursday: four approved (14, 17, 24, 31
       Dec), eight built and waiting on Ian's review. Every anatomical and biological
