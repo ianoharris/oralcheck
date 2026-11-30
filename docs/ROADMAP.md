@@ -730,9 +730,9 @@ Update both together. See `AGENTS.md`.
       leukoplakia for the 3 Feb carousel (six others received 22 Nov).
       **Season 2, 1 to 22 Feb, built 29 Nov:** seven episodes (furry tongue, map
       tongue, where a biopsy goes, how HPV hides, vaping known and not known, spit
-      math, smoking-times-drinking math), each checked against a named source. Five
-      are in the Studio; furry and biopsy are re-rendering with shorter captions and
-      will follow. The geographic-tongue episode is drawn in 3D and uses the fissured
+      math, smoking-times-drinking math), each checked against a named source. Six
+      are in the Studio; biopsy is re-rendering with a shorter line and will
+      follow. The geographic-tongue episode is drawn in 3D and uses the fissured
       photo only for its look-alike, so it no longer needs a photo. The idea bank is
       used up: nine pitches for the open slots, 25 Feb to 25 Mar (torus, Fordyce
       spots, linea alba, nicotine pouches, alcohol mouthwash, bleeding gums, the
