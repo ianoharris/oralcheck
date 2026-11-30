@@ -66,3 +66,6 @@ svg#lead{position:absolute;inset:0;width:1080px;height:1920px}
 /* Series tag (formats test, 20 Nov 2026): the series name and episode, top right. */
 #series{position:absolute;top:112px;right:72px;font-family:"DM Serif Display",serif;font-size:34px;color:var(--teal)}
 #series b{font-family:"Source Sans 3",sans-serif;font-weight:600;font-size:24px;color:var(--muted);margin-left:10px}
+
+/* Sources on the end card (30 Nov 2026): off the frame during the video, small at the end. */
+#cta .src{font-size:21px;line-height:1.45;color:#98a3a2;margin-top:56px}

@@ -26,12 +26,13 @@ const UI = `
   <div id="foot"></div>
   <div id="credit"></div>
   <div id="cta"><div class="k">Free, private, no account</div><div class="h">Check your risk in two minutes.</div>
-    <div class="u">oralcheck.org</div><div class="s">A risk check, not a diagnosis. A sore that lasts two weeks still means a dentist.</div></div>
+    <div class="u">oralcheck.org</div><div class="s">A risk check, not a diagnosis. A sore that lasts two weeks still means a dentist.</div><div class="src" id="ctasrc"></div></div>
 </div>`;
 
 export const PLAN = window.PLAN;
 document.body.insertAdjacentHTML("beforeend", UI);
 $("credit").textContent = PLAN.credit || "";
+$("ctasrc").textContent = PLAN.credit || "";
 if (PLAN.series) $("series").innerHTML = `${PLAN.series.name}<b>${PLAN.series.ep || ""}</b>`;
 $("foot").textContent = PLAN.foot || "";
 if (PLAN.cta) {   // a scene can replace the end card (e.g. a pure greeting with no risk-check pitch)
@@ -91,6 +92,26 @@ function hookCard(t) {
   if (t < end - 0.1) $("cap").style.visibility = "hidden";
 }
 
+/* Clean open (Ian, 30 Nov 2026, from the reach audit): for the hook, the picture
+   fills the whole screen and nothing else is on it, no brand bar, series tag,
+   progress line, footer or sources; when the hook ends the picture settles into
+   its band and the frame fades in. Sources live in the caption and on the end card. */
+const STAGE = document.getElementById("stage");
+const CHROME = [".brand", "#series", ".scrub", "#foot"].map(s => document.querySelector(s));
+const OPEN_SCALE = 1.92;   // 1000 px band -> the full 1920 px height
+function cleanOpen(t) {
+  const sh0 = PLAN.shots[0];
+  const end = sh0 ? sh0.t0 + sh0.len : 0;
+  const k = sh0 ? 1 - ease((t - (end - 0.35)) / 0.75) : 0;   // 1 during the hook, 0 after
+  if (STAGE) {
+    STAGE.style.transformOrigin = "50% 50%";
+    STAGE.style.transform = k > 0 ? `translateY(${230 * k}px) scale(${1 + (OPEN_SCALE - 1) * k})` : "none";
+  }
+  for (const el of CHROME) if (el) el.style.visibility = k > 0.5 ? "hidden" : "visible";
+  for (const el of CHROME) if (el && el.id !== "foot") el.style.opacity = 1 - k;
+  $("credit").style.visibility = "hidden";
+}
+
 /** Chrome, captions, progress, footers and the end card. Call last in render(t). */
 export function frame(t) {
   const {sh} = at(t);
@@ -103,5 +124,6 @@ export function frame(t) {
   $("cap").style.opacity = 1 - ck;
   for (const id of ["cap", "scrub", "eyebrow", "readout"]) $(id).style.visibility = ck > 0.6 ? "hidden" : "visible";
   hookCard(t);
+  cleanOpen(t);
   return true;
 }

@@ -20,7 +20,7 @@ ILL = "Illustration for education, not to scale."
 EPISODES = {
     "furry": dict(
         id="2027-02-01_in_mn15", topic="tongue", title="Mouth Notes: why does your tongue look furry?",
-        hook="Why does your tongue look furry? Blame thousands of tiny cones.",
+        hook="Stick out your tongue. See a white coat?",
         caption=("Mouth Notes, how it works: why your tongue can look furry.\n\n"
                  "The top of your tongue is covered in tiny cones called filiform papillae. They give it its rough texture "
                  "and carry no taste buds. Normally their tips shed and your saliva carries them away. When that slows, "
@@ -33,7 +33,7 @@ EPISODES = {
         hashtags=["tongue", "hairytongue", "oralhealth", "mouthnotes", "oralcheck"]),
     "geo": dict(
         id="2027-02-04_in_mn16", topic="harmless_lookalikes", title="Mouth Notes: why your tongue has a map",
-        hook="Why does your tongue have a map on it?",
+        hook="Does your tongue look like a map?",
         caption=("Mouth Notes, how it works: geographic tongue.\n\n"
                  "In geographic tongue, patches of the top of the tongue lose their tiny cones (filiform papillae). The bare "
                  "spots look smooth and red, with pale borders, and the map moves: patches heal in one place and appear in "
@@ -46,7 +46,7 @@ EPISODES = {
         hashtags=["geographictongue", "tongue", "oralhealth", "mouthnotes", "oralcheck"]),
     "biopsy": dict(
         id="2027-02-08_in_mn17", topic="biopsy", title="Mouth Notes: how a biopsy is taken, and where the piece goes",
-        hook="What happens to the little piece they take in a biopsy? Let's follow it.",
+        hook="Where does your biopsy actually go?",
         caption=("Mouth Notes, how it works: where a biopsy sample goes.\n\n"
                  "The area is numbed and a small piece of the patch is taken. In the lab it is set in a wax block, cut into "
                  "very thin slices, stained with dye, and examined under a microscope by a pathologist. The question is "
@@ -58,7 +58,7 @@ EPISODES = {
         hashtags=["biopsy", "oralcancer", "oralhealth", "mouthnotes", "oralcheck"]),
     "hpvhide": dict(
         id="2027-02-11_in_mn18", topic="hpv_is_common", title="Mouth Notes: how HPV hides from your immune system",
-        hook="HPV is very good at hiding from your immune system. Here is how.",
+        hook="You can have HPV and not know.",
         caption=("Mouth Notes, how it works: how HPV hides.\n\n"
                  "HPV infects only the cells of a lining and never travels in the blood. It does not burst the cells it "
                  "infects, so there is little inflammation to raise the alarm, and it can take months for the immune system "
@@ -70,7 +70,7 @@ EPISODES = {
         hashtags=["hpv", "immunesystem", "oralcancer", "mouthnotes", "oralcheck"]),
     "vape": dict(
         id="2027-02-15_in_mn19", topic="tobacco_all_forms", title="Mouth Notes: a year of vaping, what is known and what is not",
-        hook="A year of vaping and your mouth: what is known, and what is not.",
+        hook="Your mouth after a year of vaping.",
         caption=("Mouth Notes, how it works: vaping and your mouth.\n\n"
                  "Known: the aerosol is not just water vapor. It can carry nicotine, flavorings, metals such as nickel, tin "
                  "and lead, and some cancer-causing chemicals. It usually has fewer harmful chemicals than cigarette smoke, "
@@ -83,7 +83,7 @@ EPISODES = {
         hashtags=["vaping", "oralhealth", "gumhealth", "mouthnotes", "oralcheck"]),
     "spit": dict(
         id="2027-02-18_in_mn20", topic="dry_mouth", title="Mouth Notes: how much spit you make, and why dry mouth matters",
-        hook="Your mouth makes about two to six cups of spit a day.",
+        hook="How much spit do you make a day?",
         caption=("Mouth Notes, the math: saliva.\n\n"
                  "Most adults make about 0.5 to 1.5 liters of saliva a day, roughly 2 to 6 cups. It washes food away, keeps "
                  "germs in check, and carries calcium and phosphate that keep teeth strong. When it runs low, chewing, "
@@ -95,7 +95,7 @@ EPISODES = {
         hashtags=["drymouth", "saliva", "oralhealth", "mouthnotes", "oralcheck"]),
     "mult": dict(
         id="2027-02-22_in_mn21", topic="tobacco_plus_alcohol", title="Mouth Notes: smoking and drinking, more than adding up",
-        hook="Smoking and drinking together do not just add up. Here is the math.",
+        hook="Smoking plus drinking: guess the number.",
         caption=("Mouth Notes, the math: smoking and drinking together.\n\n"
                  "In a pooled analysis of 17 studies (more than 11,000 head and neck cancer cases), people who smoked more "
                  "than a pack a day but never drank had about 4 times the odds of mouth, throat or voice box cancer of "

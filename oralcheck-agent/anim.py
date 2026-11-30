@@ -288,7 +288,7 @@ SCRIPTS = {
     "furry": dict(
         blender="furry",
         lines=[
-            {"key": "hook", "say": "Why does your tongue look furry? Blame thousands of tiny cones.", "eyebrow": "Furry tongue"},
+            {"key": "hook", "say": "Stick out your tongue. See a white coat?", "eyebrow": "Furry tongue"},
             {"key": "cones", "say": "They cover the top of your tongue: filiform papillae. They make it rough, and have no taste buds.", "eyebrow": "Filiform papillae"},
             {"key": "shed", "say": "Each is about a millimeter tall. Their tips keep shedding, and your tongue and saliva sweep them away.", "eyebrow": "Normally"},
             {"key": "trap", "say": "When that slows down, dead cells, food and bacteria build up between the cones. That is a coated tongue.", "eyebrow": "Coated tongue"},
@@ -296,7 +296,7 @@ SCRIPTS = {
             {"key": "grow", "say": "Sometimes they keep growing, up to eighteen millimeters. That is hairy tongue: yellow, brown or even black.", "eyebrow": "Hairy tongue"},
             {"key": "causes", "say": "Common triggers: smoking, coffee, some antibiotics, and a dry mouth.", "eyebrow": "Triggers"},
             {"key": "fix", "say": "Both are harmless. Gently brushing or scraping your tongue can help clear it.", "eyebrow": "Harmless"},
-            {"key": "check", "say": "The exception: a white patch that will not scrape off, or one that lasts two weeks. That gets checked.", "eyebrow": "Get it checked"},
+            {"key": "check", "say": "A white patch that won't scrape off, or lasts two weeks, gets checked. Send this to a coffee drinker.", "eyebrow": "Get it checked"},
         ],
         labels={"cones": {"k": "No taste buds", "t": "Filiform papillae", "d": "the rough texture", "x": 560, "y": 420, "side": "right"},
                 "check": {"k": "Does not scrape off", "t": "White patch", "d": "two weeks: get it checked", "x": 600, "y": 560, "side": "right"}},
@@ -312,14 +312,14 @@ SCRIPTS = {
     "geo": dict(
         blender="geo",
         lines=[
-            {"key": "hook", "say": "Why does your tongue have a map on it?", "eyebrow": "Geographic tongue"},
+            {"key": "hook", "say": "Does your tongue look like a map?", "eyebrow": "Geographic tongue"},
             {"key": "cones", "say": "Normally, the top of your tongue is covered in tiny cones called filiform papillae.", "eyebrow": "Normally"},
             {"key": "patches", "say": "In geographic tongue, patches lose those cones. They look smooth and red, with pale borders.", "eyebrow": "The patches"},
             {"key": "move", "say": "And the map moves. Patches heal in one place and show up in another, over days and weeks.", "eyebrow": "It moves"},
             {"key": "common", "say": "About three in every hundred adults have it.", "eyebrow": "How common"},
             {"key": "harmless", "say": "It is harmless, and it is not cancer.", "eyebrow": "Harmless"},
             {"key": "cousin", "say": "Its look-alike, fissured tongue, has deep grooves instead. Also harmless. Brush the grooves clean.", "eyebrow": "Fissured tongue"},
-            {"key": "check", "say": "What is not harmless: a red or white patch that stays in one place for two weeks. That gets checked.", "eyebrow": "Get it checked"},
+            {"key": "check", "say": "A patch that stays in one place for two weeks gets checked. Know a map tongue? Send them this.", "eyebrow": "Get it checked"},
         ],
         labels={"patches": {"k": "No cones", "t": "Smooth red patch", "d": "with a pale border", "x": 600, "y": 400, "side": "right"},
                 "check": {"k": "Stays put", "t": "White patch", "d": "two weeks: get it checked", "x": 470, "y": 520, "side": "right"}},
@@ -336,7 +336,7 @@ SCRIPTS = {
     "biopsy": dict(
         blender="biopsy",
         lines=[
-            {"key": "hook", "say": "What happens to the little piece they take in a biopsy? Let's follow it.", "eyebrow": "Biopsy"},
+            {"key": "hook", "say": "Where does your biopsy actually go?", "eyebrow": "Biopsy"},
             {"key": "numb", "say": "First the area is numbed, and a small piece of the patch is taken.", "eyebrow": "The sample"},
             {"key": "lab", "say": "In the lab, it is set in wax, cut into very thin slices, and stained with dye.", "eyebrow": "In the lab"},
             {"key": "scope", "say": "Then a pathologist looks at those slices under a microscope.", "eyebrow": "Under the microscope"},
@@ -344,7 +344,7 @@ SCRIPTS = {
             {"key": "dysplasia", "say": "Stayed above it: dysplasia. Not cancer, but a warning sign.", "eyebrow": "Dysplasia"},
             {"key": "invasive", "say": "Broken through it, into the tissue below: cancer.", "eyebrow": "Invasive"},
             {"key": "report", "say": "The report usually reaches your doctor within about ten days.", "eyebrow": "The answer"},
-            {"key": "close", "say": "No photo and no eye can see that line. That is why a biopsy is the only way to know.", "eyebrow": "The only way to know"},
+            {"key": "close", "say": "No eye can see that line, so a biopsy is the only way to know. Send this to someone waiting on one.", "eyebrow": "The only way to know"},
         ],
         labels={"layers": {"k": "The boundary", "t": "Basement membrane", "d": "between lining and tissue", "x": 560, "y": 560, "side": "right"},
                 "invasive": {"k": "Through the boundary", "t": "Invasive cells", "d": "this is cancer", "x": 560, "y": 700, "side": "right"}},
@@ -361,12 +361,12 @@ SCRIPTS = {
     "hpvhide": dict(
         blender="hpvhide",
         lines=[
-            {"key": "hook", "say": "HPV is very good at hiding from your immune system. Here is how.", "eyebrow": "Hide and seek"},
+            {"key": "hook", "say": "You can have HPV and not know.", "eyebrow": "Hide and seek"},
             {"key": "land", "say": "It infects only the cells of a lining, and never travels in the blood.", "eyebrow": "Where it lives"},
             {"key": "quiet", "say": "It does not burst the cells it infects, so there is little inflammation to raise the alarm.", "eyebrow": "No alarm"},
             {"key": "clear", "say": "So it can take months to be noticed. Usually it is: nine in ten infections clear within two years.", "eyebrow": "Found, eventually"},
             {"key": "persist", "say": "When it is not, an infection that lasts can cause cancer years, even decades, later.", "eyebrow": "The one that lasts"},
-            {"key": "vaccine", "say": "That is why the vaccine helps. Antibodies catch the virus before it gets inside a cell.", "eyebrow": "The vaccine"},
+            {"key": "vaccine", "say": "That is why the vaccine helps: antibodies catch it before it gets in. Send this to a parent deciding.", "eyebrow": "The vaccine"},
             {"key": "close", "say": "And a sore throat, ear pain on one side, or a neck lump that lasts two weeks gets checked.", "eyebrow": "Two weeks"},
         ],
         labels={"quiet": {"k": "White blood cell", "t": "Passes by", "d": "nothing raised the alarm", "x": 560, "y": 470, "side": "right"},
@@ -381,13 +381,13 @@ SCRIPTS = {
     "spit": dict(
         manim=("spit.py", "Spit"),
         lines=[
-            {"key": "hook", "say": "Your mouth makes about two to six cups of spit a day.", "eyebrow": "Saliva"},
-            {"key": "jobs", "say": "It washes food away, keeps germs in check, and carries minerals that keep your teeth strong.", "eyebrow": "What it does"},
+            {"key": "hook", "say": "How much spit do you make a day?", "eyebrow": "Saliva"},
+            {"key": "jobs", "say": "About two to six cups. It washes food away, keeps germs in check, and keeps your teeth strong.", "eyebrow": "What it does"},
             {"key": "low", "say": "When it runs low, chewing, swallowing and talking get harder, and decay and mouth infections get easier.", "eyebrow": "Dry mouth"},
             {"key": "cause", "say": "Dry mouth is not a normal part of aging. Hundreds of medicines can cause it.", "eyebrow": "The usual cause"},
             {"key": "also", "say": "So can radiation to the head and neck, and conditions like Sjögren's disease and diabetes.", "eyebrow": "Other causes"},
             {"key": "tips", "say": "Sip water, chew sugar-free gum, cut back on caffeine, and skip tobacco and alcohol.", "eyebrow": "What helps"},
-            {"key": "close", "say": "If your mouth stays dry, ask your dentist or doctor why.", "eyebrow": "Ask why"},
+            {"key": "close", "say": "If your mouth stays dry, ask your dentist or doctor why. Send this to someone always reaching for water.", "eyebrow": "Ask why"},
         ],
         credit="Sources: National Institute of Dental and Craniofacial Research, Dry Mouth; Cleveland Clinic, Saliva",
         series={"name": SERIES, "ep": "The math · 02"},
@@ -399,14 +399,14 @@ SCRIPTS = {
     "mult": dict(
         manim=("mult.py", "Mult"),
         lines=[
-            {"key": "hook", "say": "Smoking and drinking together do not just add up. Here is the math.", "eyebrow": "The math"},
+            {"key": "hook", "say": "Smoking plus drinking: guess the number.", "eyebrow": "The math"},
             {"key": "base", "say": "Start with someone who does neither. Call their odds one.", "eyebrow": "Neither"},
             {"key": "smoke", "say": "Over a pack a day, in people who never drink: about four times the odds of mouth, throat or voice box cancer.", "eyebrow": "Smoking alone"},
             {"key": "drink", "say": "Three or more drinks a day, in people who never smoked: about two times.", "eyebrow": "Drinking alone"},
             {"key": "add", "say": "If those simply added up, doing both would be about five.", "eyebrow": "If they added"},
             {"key": "mult", "say": "If they multiplied, about eight.", "eyebrow": "If they multiplied"},
             {"key": "actual", "say": "Measured across seventeen studies, it was about fourteen.", "eyebrow": "Measured"},
-            {"key": "close", "say": "In the same data, less of either one meant a much shorter bar.", "eyebrow": "Less of either"},
+            {"key": "close", "say": "In the same data, less of either one meant a much shorter bar. Send this to your drinking buddy.", "eyebrow": "Less of either"},
         ],
         credit="Source: Hashibe et al., Cancer Epidemiology, Biomarkers and Prevention 2009 (INHANCE pooled analysis, 17 studies), head and neck cancer odds ratios",
         series={"name": SERIES, "ep": "The math · 03"},
@@ -417,14 +417,14 @@ SCRIPTS = {
     "vape": dict(
         blender="vape",
         lines=[
-            {"key": "hook", "say": "A year of vaping and your mouth: what is known, and what is not.", "eyebrow": "Vaping"},
+            {"key": "hook", "say": "Your mouth after a year of vaping.", "eyebrow": "Vaping"},
             {"key": "contents", "say": "Not just water vapor: it can carry nicotine, flavorings, metals like nickel and lead, and cancer-causing chemicals.", "eyebrow": "What is in it"},
             {"key": "fewer", "say": "It usually has fewer harmful chemicals than cigarette smoke. Fewer is not none.", "eyebrow": "Fewer, not none"},
             {"key": "gums", "say": "Studies link vaping to gum inflammation and gum disease, though most of them are short and small.", "eyebrow": "Your gums"},
             {"key": "unknown", "say": "What no one knows yet is the long-term risk, including for mouth cancer.", "eyebrow": "Not known yet"},
             {"key": "nicotine", "say": "What is known: nicotine is highly addictive.", "eyebrow": "Nicotine"},
             {"key": "advice", "say": "The CDC says young people should not vape at all. For adults who smoke, it may only help as a complete swap.", "eyebrow": "The advice"},
-            {"key": "check", "say": "Whatever you use, a sore or patch that lasts two weeks gets checked.", "eyebrow": "Two weeks"},
+            {"key": "check", "say": "Whatever you use, a sore or patch that lasts two weeks gets checked. Send this to the friend who vapes.", "eyebrow": "Two weeks"},
         ],
         labels={"fewer": {"k": "Above", "t": "Cigarette smoke", "d": "a mix of about 7,000 chemicals", "x": 640, "y": 170, "side": "right"}},
         readouts={"unknown": ["?", "long-term risk, not yet known"]},

@@ -60,10 +60,12 @@ class Spit(Scene):
         # frame 0: the jug is already filling
         self.add(liq, jug, marks, nums, unit)
         self.play(level.animate.set_value(4.2), run_time=1.6, rate_func=rate_functions.ease_out_cubic)
-        self.play(FadeIn(band), FadeIn(band_lab, shift=LEFT * 0.2), level.animate.set_value(6.0), run_time=1.4)
+        self.play(FadeIn(band), level.animate.set_value(6.0), run_time=1.4)
 
-        # ---- the three jobs ----
+        # ---- the answer (held from the hook, 30 Nov 2026), then the three jobs ----
         self.at(T["jobs"] - 0.1)
+        self.play(FadeIn(band_lab, shift=LEFT * 0.2), run_time=0.6)
+        self.wait(1.4)
         def job(txt, color=TEAL):
             d = Dot(radius=0.13, color=color)
             t = Text(txt, font=SANS, color=INK, font_size=30)

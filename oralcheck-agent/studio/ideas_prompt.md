@@ -14,10 +14,10 @@ Use his numbers: {use_numbers}. Use trends in the niche: {use_trends}. Use dates
 - `../docs/audits/2026-11-20-instagram-growth.md`: what the account's numbers showed.
 - If using his numbers: `{numbers}`, per-post Instagram numbers (views, reach, ig_reels_avg_watch_time in ms, reels_skip_rate, shares, saved) joined to what each post was. Lean toward what people watched to the end and sent to someone. Say which numbers an idea builds on.
 - If using trends: search the web for what is working now for health explainers, medical animation, and 3D or math explainer creators on Instagram and TikTok (hooks, formats, lengths). Cite what you found.
-- If using dates: check awareness months (April is Oral Cancer Awareness Month), holidays, school calendar moments and big events between today and three months out, and recent oral health news from reputable outlets.
+- If using dates: check what is in the news and trending right now (games, films, music, sport, viral moments: Ian's example is the GTA 6 launch, which went by with no post), awareness months (April is Oral Cancer Awareness Month), holidays, school calendar moments and big events between today and three months out, and recent oral health news from reputable outlets. Timely ideas need a real, sourced oral-health angle; name the event in words only, never another company's characters, art or footage, and never imply a celebrity has a condition or endorses OralCheck.
 
 ## What makes an idea good here
-- Instagram ranks Reels on watch time, likes per reach and sends per reach. Every idea needs a hook that lands in the first second (the full first line shows on frame 0), a payoff worth staying for, and a fact worth sending to a friend.
+- Instagram ranks Reels on watch time, likes per reach and sends per reach. Ian's video rules (30 Nov 2026): the hook is at most eight words, in the viewer's own words ("Stick out your tongue. See a white coat?"), over a full-screen picture; hold the answer for the end; the picture changes every 1 to 2 seconds; every video has a reason to send it, usually said outright ("Send this to the friend who vapes"); lean to everyday-mouth topics with cancer as the payoff rather than the subject.
 - Audience: young adults and their parents. Calm, a little wit, never alarmist.
 - Formats that exist: Mouth Notes episodes in three looks (2D drawn, 3D in Blender like Zack D. Films, math in Manim like 3Blue1Brown) and formats (quiz, ranked, how it works, silent text story, size ladder, cutaway, this or that, myth); carousels; single images; short reels (about 12 seconds).
 - No faces and no hands in any video. Real photos only when Ian supplies them: if an idea needs a real photo (a lesion, a product, an object), list it in "needs" as a photo request. Never plan stock photos.
@@ -35,7 +35,7 @@ Return only this JSON (no prose before or after):
 {{"ideas": [
   {{
     "title": "short working title",
-    "hook": "the first line, on screen from frame 0, at most 12 words",
+    "hook": "the first line, on screen from frame 0, at most 8 words, in the viewer's own words",
     "format": "e.g. Mouth Notes, how it works, 3D",
     "series": "Mouth Notes or null",
     "lane": "2d | 3d | math | carousel | image | short",

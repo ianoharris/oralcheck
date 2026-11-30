@@ -55,6 +55,15 @@ reels (`reel2d/scene.html`) use the same frame.
 
 ## The first three seconds
 
+**Updated 30 Nov 2026 (Ian, from the 29 Nov reach audit):** during the hook the
+picture fills the whole screen (`cleanOpen` in `house.js`) with nothing else on it:
+no brand mark, series tag, progress line, footer or sources. When the hook ends the
+picture settles into its band and the frame fades in. Sources sit in the caption and
+on the end card, never on the running frame. The hook is at most eight words, in the
+viewer's own words ("Stick out your tongue. See a white coat?"); the answer is held
+for the end; the picture changes every 1 to 2 seconds; every video gives a reason to
+send it, usually out loud ("Send this to the friend who vapes").
+
 Added 20 Nov 2026 after the Instagram audit (`docs/audits/2026-11-20-instagram-growth.md`):
 reels were losing about 80% of viewers inside three seconds, and their first
 frame was a still plate under a mostly grey caption.
