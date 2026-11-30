@@ -141,7 +141,7 @@ fact worth sending to someone.
 |---|---|---|---|---|---|
 | 15 | Mon 1 Feb | How it works · 08 | Why does your tongue look furry? | `furry` (3D) | built |
 | 16 | Thu 4 Feb | How it works · 09 | Why your tongue has a map | `geo` (3D) | built |
-| 17 | Mon 8 Feb | How it works · 10 | Where a biopsy sample goes | `biopsy` (3D) | re-rendering (shorter line) |
+| 17 | Mon 8 Feb | How it works · 10 | Where a biopsy sample goes | `biopsy` (3D) | built |
 | 18 | Thu 11 Feb | How it works · 11 | How HPV hides from your immune system | `hpvhide` (3D) | built |
 | 19 | Mon 15 Feb | How it works · 12 | A year of vaping: known and not known | `vape` (3D) | built |
 | 20 | Thu 18 Feb | The math · 02 | How much spit you make | `spit` (Manim) | built |

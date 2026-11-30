@@ -2859,11 +2859,11 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-08T16:00:00+00:00",
-      "status": "planned",
+      "status": "built",
       "idea": {
-        "title": "Mouth Notes: how a biopsy is taken",
-        "hook": "",
-        "brief": "Mouth Notes, season 2 (docs/MOUTH_NOTES.md).",
+        "title": "Mouth Notes: how a biopsy is taken, and where the piece goes",
+        "hook": "What happens to the little piece they take in a biopsy? Let's follow it.",
+        "brief": "Mouth Notes, season 2. Scene 'biopsy' in anim.py; sources in the scene file and the caption.",
         "topic": "biopsy",
         "shape": "mouth_notes",
         "hook_style": "statement",
@@ -2873,10 +2873,26 @@
         "calendar_ref": null,
         "slug": "2027-02-08_in_mn17",
         "series": "Mouth Notes",
-        "scene": "biopsy3d"
+        "scene": "biopsy"
       },
       "notes": [
-        "22 Nov 2026: extend(), four posts a week."
+        "22 Nov 2026: extend(), four posts a week.",
+        "29 Nov 2026: built in a Claude session (scene biopsy)."
+      ],
+      "folder": "2027-02-08_in_mn17",
+      "version": 1,
+      "uploaded": false,
+      "hook": "What happens to the little piece they take in a biopsy? Let's follow it.",
+      "caption": "Mouth Notes, how it works: where a biopsy sample goes.\n\nThe area is numbed and a small piece of the patch is taken. In the lab it is set in a wax block, cut into very thin slices, stained with dye, and examined under a microscope by a pathologist. The question is whether abnormal cells have stayed in the lining, above a thin boundary called the basement membrane (dysplasia: not cancer, but a warning sign), or broken through it into the tissue below (cancer). The report usually reaches your doctor within about ten days.\n\nNo photo and no eye can see that line, which is why a biopsy is the only way to know.\n\nSources: American Cancer Society, Tests for oral cavity and oropharyngeal cancers; National Cancer Institute, Pathology Reports. Illustration for education, not to scale.\n\nFree, private risk check: oralcheck.org",
+      "hashtags": [
+        "biopsy",
+        "oralcancer",
+        "oralhealth",
+        "mouthnotes",
+        "oralcheck"
+      ],
+      "files": [
+        "reel.mp4"
       ]
     },
     {
