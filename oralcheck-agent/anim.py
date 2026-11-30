@@ -376,6 +376,20 @@ SCRIPTS = {
         foot="Illustration for education. Not reviewed by a clinician.", foot_on=["land", "quiet", "clear", "persist", "vaccine"],
         series={"name": SERIES, "ep": "How it works · 11"},
     ),
+    # Timely short (30 Nov 2026, Ian), Wed 2 Dec 2026: GTA 6 took 13 years, a mouth sore gets two weeks.
+    # GTA V 17 Sep 2013, GTA VI 19 Nov 2026 (named in words only, no game art). Two-week rule: ACS. Details in manim/gta.py.
+    "gta": dict(
+        manim=("gta.py", "Gta"),
+        lines=[
+            {"key": "hook", "say": "Waited thirteen years for GTA 6?", "eyebrow": "GTA 6"},
+            {"key": "wait", "say": "GTA 5 came out in September 2013. GTA 6 finally landed on November 19.", "eyebrow": "The wait"},
+            {"key": "sore", "say": "A sore in your mouth doesn't get thirteen years. It gets two weeks.", "eyebrow": "Your mouth"},
+            {"key": "rule", "say": "Most sores heal in that time. One that's still there at two weeks gets checked.", "eyebrow": "The rule"},
+            {"key": "load", "say": "So while it loads, stick out your tongue and check both sides.", "eyebrow": "Right now"},
+            {"key": "send", "say": "Send this to your squad.", "eyebrow": "Send"},
+        ],
+        credit="Sources: American Cancer Society, Signs and Symptoms of Oral Cavity and Oropharyngeal Cancers (sores that do not heal); Rockstar Games release dates. Not affiliated with Rockstar Games",
+    ),
     # Mouth Notes, math lane (29 Nov 2026), Thu 18 Feb 2027: how much spit you make, and why dry mouth matters.
     # Sources in manim/spit.py: Cleveland Clinic, Saliva (0.5 to 1.5 liters, 2 to 6.3 cups a day); NIDCR, Dry Mouth.
     "spit": dict(
@@ -610,7 +624,7 @@ def build(scene: str, out_path: str, *, tts, music: str | None = None, workdir: 
         subprocess.run(["blender", "-b", "--factory-startup", "-P", str(Path(__file__).parent / "blender" / f"{spec['blender']}.py"),
                         "--", pj, str(fdir) + "/"], check=True, stdout=subprocess.DEVNULL)
         plan.update(frames=f"_frames/{scene}", frames_n=len(list(fdir.glob("f*.png"))),
-                    labels=spec.get("labels", {}), readouts=spec.get("readouts", {}))
+                    labels=spec.get("labels", {}), readouts=spec.get("readouts", {}), open_scale=1.92)
         page = "bg3d"
     elif spec.get("manim"):
         # math lane: Manim renders the stage band keyed to these timings; frames extracted for bg3d.html
@@ -628,7 +642,7 @@ def build(scene: str, out_path: str, *, tts, music: str | None = None, workdir: 
         mp4 = next(Path(workdir).rglob("m.mp4"))
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp4), "-vf", "fps=30", str(fdir / "f%04d.png")], check=True)
         plan.update(frames=f"_frames/{scene}", frames_n=len(list(fdir.glob("f*.png"))),
-                    labels=spec.get("labels", {}), readouts=spec.get("readouts", {}))
+                    labels=spec.get("labels", {}), readouts=spec.get("readouts", {}), open_scale=1)
         page = "bg3d"
     render(page, plan, total, video)
     audio = reel2._final_audio(voice, reel3d._sfx_track(events, total, workdir), music, total, workdir)

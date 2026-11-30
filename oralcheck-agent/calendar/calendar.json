@@ -2976,21 +2976,23 @@
       "when": "2027-02-13T16:00:00+00:00",
       "status": "planned",
       "idea": {
-        "title": "Gum cancer can look exactly like gum disease",
-        "hook": "Sore, receding gums usually mean gum disease. Not always.",
-        "brief": "The reel opens on that correction, then moves into a close look at the gumline: where it sits, what healthy gum tissue looks like, and what warrants attention. The key clue named on screen is teeth that have become loose without a clear dental cause. The final line is calm and specific: gum cancer can mimic gum disease closely enough that people wait, so anything that isn't responding to treatment or doesn't have an explanation should be mentioned to a dentist. Closes with oralcheck.org/learn/signs.",
-        "topic": "gums_mimic",
-        "shape": "close_look",
-        "hook_style": "correction",
+        "title": "Super Bowl Sunday is Valentine's Day: HPV, and the best defense",
+        "hook": "Your Valentine has probably had HPV.",
+        "brief": "Timely short (Ian, 30 Nov 2026). Super Bowl LXI is Sun 14 Feb 2027, Valentine's Day. BUILD ONLY AFTER the conference championships set the two teams (late January); team names in words only, no NFL or team logos, art or footage. Opening: a plain scoreboard '{TEAM A} vs {TEAM B} \u00b7 2.14' with a heart. Draft lines: (1) '{A} or {B}? Either way, it is also Valentine's Day.' (2) 'Without the vaccine, almost everyone who is sexually active gets HPV at some point.' (CDC) (3) 'Usually your body clears it: nine in ten infections within two years.' (CDC) (4) 'The ones that linger can cause throat cancer years later.' (CDC) (5) 'Best defense on the field Sunday? The HPV vaccine. It is recommended through 26, and an option up to 45.' (CDC) (6) 'Send this to your Valentine. Or your group chat.' Calm and a little cheeky, never alarmist; no implication that any player has HPV.",
+        "topic": "hpv_is_common",
+        "shape": "short",
+        "hook_style": "statement",
         "tone": "calm",
-        "pillar": "self_exam",
+        "pillar": "hpv",
         "media_type": "reel",
-        "calendar_ref": null,
-        "slug": "gum-cancer-can-look-exactly-like-gum-disease"
+        "calendar_ref": "Super Bowl LXI and Valentine's Day (14 Feb 2027)",
+        "slug": "superbowl-valentines-hpv"
       },
       "notes": [
-        "22 Nov 2026: extend(), four posts a week. Short reel (about 12 s)."
-      ]
+        "22 Nov 2026: extend(), four posts a week. Short reel (about 12 s).",
+        "30 Nov 2026: Ian chose a Valentine's and Super Bowl post for this weekend; idea ready, build once the teams are known (late Jan). Replaced the generated idea 'Gum cancer can look exactly like gum disease'."
+      ],
+      "hook": "Your Valentine has probably had HPV."
     },
     {
       "id": "2027-02-15_in_mn19",
@@ -3640,6 +3642,46 @@
       "notes": [
         "22 Nov 2026: extend(), four posts a week. Short reel (about 12 s).",
         "22 Nov 2026: REPLACE before building: 2026 SEER figures will be stale by March 2027: use the 2027 estimates."
+      ]
+    },
+    {
+      "id": "2026-12-02_in_short",
+      "date": "2026-12-02",
+      "network": "instagram",
+      "media_type": "reel",
+      "when": "2026-12-02T16:00:00+00:00",
+      "status": "built",
+      "idea": {
+        "title": "GTA 6 took 13 years. A mouth sore gets two weeks.",
+        "hook": "Waited thirteen years for GTA 6?",
+        "brief": "Timely short (Ian, 30 Nov 2026: tie posts to what is trending). GTA VI launched 19 Nov 2026. Named in words only: no game art, logos or footage. Scene 'gta' in anim.py (manim/gta.py).",
+        "topic": "two_week_rule",
+        "shape": "short",
+        "hook_style": "question",
+        "tone": "calm",
+        "pillar": "self_exam",
+        "media_type": "reel",
+        "calendar_ref": "GTA 6 launch (19 Nov 2026)",
+        "slug": "gta6-two-weeks",
+        "scene": "gta"
+      },
+      "caption": "Waited 13 years for GTA 6? GTA V came out in September 2013, and GTA VI landed on 19 November 2026.\n\nA sore in your mouth does not get 13 years. It gets two weeks. Most mouth sores heal in that time; one that is still there at two weeks gets checked by a dentist or doctor.\n\nSo while it loads: stick out your tongue and check both sides. Then send this to your squad.\n\nSource: American Cancer Society, Signs and Symptoms of Oral Cavity and Oropharyngeal Cancers. Not affiliated with or endorsed by Rockstar Games.\n\nFree, private risk check: oralcheck.org",
+      "hook": "Waited thirteen years for GTA 6?",
+      "hashtags": [
+        "gta6",
+        "gaming",
+        "oralhealth",
+        "selfexam",
+        "oralcheck"
+      ],
+      "notes": [
+        "30 Nov 2026: timely short built in a Claude session at Ian's request (scene gta)."
+      ],
+      "folder": "2026-12-02_in_short",
+      "version": 1,
+      "uploaded": false,
+      "files": [
+        "reel.mp4"
       ]
     }
   ]

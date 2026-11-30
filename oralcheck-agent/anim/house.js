@@ -98,14 +98,16 @@ function hookCard(t) {
    its band and the frame fades in. Sources live in the caption and on the end card. */
 const STAGE = document.getElementById("stage");
 const CHROME = [".brand", "#series", ".scrub", "#foot"].map(s => document.querySelector(s));
-const OPEN_SCALE = 1.92;   // 1000 px band -> the full 1920 px height
+// 3D renders fill the screen during the hook (1000 px band -> 1920 px); flat graphics already sit on the
+// paper, and zooming crops them, so they open at their own size (anim.py sets open_scale per lane).
+const OPEN_SCALE = PLAN.open_scale ?? (PLAN.frames ? 1.92 : 1);
 function cleanOpen(t) {
   const sh0 = PLAN.shots[0];
   const end = sh0 ? sh0.t0 + sh0.len : 0;
   const k = sh0 ? 1 - ease((t - (end - 0.35)) / 0.75) : 0;   // 1 during the hook, 0 after
   if (STAGE) {
     STAGE.style.transformOrigin = "50% 50%";
-    STAGE.style.transform = k > 0 ? `translateY(${230 * k}px) scale(${1 + (OPEN_SCALE - 1) * k})` : "none";
+    STAGE.style.transform = k > 0 && OPEN_SCALE > 1 ? `translateY(${230 * k}px) scale(${1 + (OPEN_SCALE - 1) * k})` : "none";
   }
   for (const el of CHROME) if (el) el.style.visibility = k > 0.5 ? "hidden" : "visible";
   for (const el of CHROME) if (el && el.id !== "foot") el.style.opacity = 1 - k;
