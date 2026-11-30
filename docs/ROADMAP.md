@@ -10,7 +10,7 @@ The running list. Two rules:
    named. This is the list's whole purpose: the things that come up once, sound
    good, and are never mentioned again.
 
-Last updated: 2026-11-21
+Last updated: 2026-11-29
 
 **Mirrored to an artifact Ian reads:**
 https://claude.ai/code/artifact/cc490e4b-1ee3-4062-bc56-eada066f1003
@@ -728,6 +728,20 @@ Update both together. See `AGENTS.md`.
       (repeats, or stale 2026 figures; 2 Jan now replaced by drunk cigs). **Blocked on Ian:** review
       the eleven episodes; photos still needed: a geographic tongue, and real thrush and
       leukoplakia for the 3 Feb carousel (six others received 22 Nov).
+      **Season 2, 1 to 22 Feb, built 29 Nov:** seven episodes (furry tongue, map
+      tongue, where a biopsy goes, how HPV hides, vaping known and not known, spit
+      math, smoking-times-drinking math), each checked against a named source. Five
+      are in the Studio; furry and biopsy are re-rendering with shorter captions and
+      will follow. The geographic-tongue episode is drawn in 3D and uses the fissured
+      photo only for its look-alike, so it no longer needs a photo. The idea bank is
+      used up: nine pitches for the open slots, 25 Feb to 25 Mar (torus, Fordyce
+      spots, linea alba, nicotine pouches, alcohol mouthwash, bleeding gums, the
+      tongue-muscle myth, how the screener scores, why the mouth heals fast).
+      **Blocked on Ian:** review the season 2 episodes in the Studio; pick from the
+      nine pitches; photos of a palate bump, Fordyce spots or a cheek line if he
+      picks those. Two things to decide: the approved 11 Jan "How small is HPV?"
+      episode spells "millimetre" (UK) on screen, and the 17 Mar carousel repeats the
+      22 Feb smoking-times-drinking topic.
 
 - [ ] **New reel formats: four samples, waiting on Ian's pick (2026-11-21).** Ian:
       "all those videos look the same". Prototyped under one series (working name
@@ -872,6 +886,19 @@ Update both together. See `AGENTS.md`.
 ---
 
 ## Shipped
+
+- **2026-11-29: Mouth Notes season 2, 1 to 22 Feb.** Seven episodes scripted,
+  sourced, rendered and put in the Studio for review: furry tongue (DermNet,
+  Medscape), geographic tongue (3 in 100 adults, 2022 meta-analysis), where a
+  biopsy sample goes (ACS, NCI), how HPV hides (Stanley 2012, CDC), vaping (CDC,
+  Yang 2020), spit (NIDCR, Cleveland Clinic) and smoking times drinking (Hashibe
+  2009: about 4, about 2, measured about 14). Overlaps caught before render: the
+  biopsy and HPV episodes were re-angled so they do not repeat 4 Jan and 14 Dec,
+  and the multiplication figures say "in people who never drink / never smoked"
+  so they do not clash with the Ranked episode. Also: a hashtag guard in the
+  calendar builder (a generated "#earlydetecton" typo), and the Dec/Jan shorts
+  rebuilt with corrected wording (US spelling, the floor-of-mouth label, the
+  26 Dec caption back to SEER's regional wording).
 
 - **2026-11-26: Instagram posting fixed after two days of failures.** Every
   Instagram publish run from 25 Nov failed before posting. GitHub's runner

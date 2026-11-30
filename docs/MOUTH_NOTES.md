@@ -135,6 +135,24 @@ fact worth sending to someone.
 | Why "about 15 times" is multiplication, not addition | Manim | Hashibe 2009 (needs the single-habit figures first) | none |
 | Drunk cigs: only smoking when you drink (Sat 2 Jan, built 22 Nov) | 3D | Berthiller et al., Int J Epidemiol 2016 (INHANCE, 19,660 cases): >0 to 3 a day, OR 1.52 (1.21 to 1.90), excess seen with 20+ years of smoking; NCI, Alcohol and Cancer Risk (alcohol thought to help the mouth absorb chemicals from smoke; combined harm multiplicative). Arithmetic: 4 a weekend is 208 a year, about 10 packs | your cigarette photo (have) |
 
+### Season 2 schedule (built 29 Nov 2026)
+
+| # | Date | Format | Episode | Scene | Status |
+|---|---|---|---|---|---|
+| 15 | Mon 1 Feb | How it works · 08 | Why does your tongue look furry? | `furry` (3D) | re-rendering (shorter captions) |
+| 16 | Thu 4 Feb | How it works · 09 | Why your tongue has a map | `geo` (3D) | built |
+| 17 | Mon 8 Feb | How it works · 10 | Where a biopsy sample goes | `biopsy` (3D) | re-rendering (shorter line) |
+| 18 | Thu 11 Feb | How it works · 11 | How HPV hides from your immune system | `hpvhide` (3D) | built |
+| 19 | Mon 15 Feb | How it works · 12 | A year of vaping: known and not known | `vape` (3D) | built |
+| 20 | Thu 18 Feb | The math · 02 | How much spit you make | `spit` (Manim) | built |
+| 21 | Mon 22 Feb | The math · 03 | Smoking and drinking: more than adding up | `mult` (Manim) | built |
+
+Registered with `oralcheck-agent/register_episodes.py`. The idea table above is used
+up. Pitched for the open slots (25 Feb to 25 Mar), waiting on Ian's pick: torus
+palatinus, Fordyce spots, linea alba, nicotine pouches and gums, alcohol mouthwash,
+bleeding gums, the "strongest muscle" myth, how the screener scores, why the mouth
+heals fast. The first three need Ian's photos.
+
 ## Photos Ian has supplied
 
 Logged in `oralcheck-agent/assets/photos_from_ian/README.md` (the files stay local; the
