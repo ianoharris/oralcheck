@@ -735,8 +735,12 @@ Update both together. See `AGENTS.md`.
       and the Studio's idea button now follows the rules. **Also 30 Nov:** Ian wants
       posts tied to news and trends (GTA 6, 19 Nov, went by with no post). Pitched:
       a GTA 6 short this week, a James Bond habits short (BMJ 2013, Hashibe 2009),
-      Dry January, and Super Bowl Sunday on Valentine's Day (14 Feb). **Blocked on
-      Ian:** pick the timely posts; whether the generated Wednesday and Saturday
+      Dry January, and Super Bowl Sunday on Valentine's Day (14 Feb). **30 Nov, Ian
+      picked GTA 6** (built for Wed 2 Dec: a 13-year loading bar collapses into a
+      14-day sore; game named in words only) **and the Valentine's and Super Bowl
+      post** (idea and draft lines on Sat 13 Feb; built once the conference
+      championships set the teams, late January). **Blocked on Ian:** approve the
+      GTA short before Wed 2 Dec; Bond and Dry January still unpicked; whether the generated Wednesday and Saturday
       posts (mostly cancer statistics, the weakest format) should be swapped for
       everyday and timely ones; Shorts and TikTok accounts; Collab partners.
 
@@ -947,7 +951,7 @@ Newest first.
 
 ### 2026-11-24: a missed reel, the posting timer moved to the PC, holiday posts
 
-- **Mon 23 Nov's gums reel never posted.** GitHub's "every 30 minutes" timer for `publish-instagram.yml` has really been running 3 or 4 times a day at random hours (the last 40 runs were 4 to 9 hours apart). The reel came due at 10am Central between runs at 6:16am and 6:16pm, passed the six-hour limit and was held, as designed. Earlier posts also went out hours after their slot. Fix: the Studio on the PC now starts the publish job itself at each post's time (every minute it checks what is due; GitHub's timer stays as a backup), and a held or refused post shows in Needs you with Post now and Move to. **Blocked on Ian:** when the held gums reel should go out.
+- **Mon 23 Nov's gums reel never posted.** GitHub's "every 30 minutes" timer for `publish-instagram.yml` has really been running 3 or 4 times a day at random hours (the last 40 runs were 4 to 9 hours apart). The reel came due at 10am Central between runs at 6:16am and 6:16pm, passed the six-hour limit and was held, as designed. Earlier posts also went out hours after their slot. Fix: the Studio on the PC now starts the publish job itself at each post's time (every minute it checks what is due; GitHub's timer stays as a backup), and a held or refused post shows in Needs you with Post now and Move to. ~~Blocked on Ian: when the held gums reel should go out.~~ Resolved 29 Nov: Ian cut it in the Studio, it had already been posted.
 - **Happy holidays** (Ian: one pure greeting for Chanukah and Christmas, a short animated reel, mid-December): a silent 20-second reel for Wed 9 Dec, the sixth night of Chanukah (4 to 12 Dec 2026 per Hebcal). A hanukkiah lights (shamash first, eight candles added right to left), a tree's lights come on, then the thank-you; the end card is a greeting, not the risk-check pitch. Built, waiting on Ian.
 - **New Year's**: the approved 1 Jan self-exam reel is re-themed as "the easiest New Year's resolution to keep". The generated rewrite cut the exam to three areas and dropped the sides of the tongue, so it was scripted by hand instead: lips, cheeks, gums, sides of the tongue, floor of the mouth, roof, jaw and neck. Back for Ian's approval.
 
