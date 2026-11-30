@@ -139,7 +139,7 @@ fact worth sending to someone.
 
 | # | Date | Format | Episode | Scene | Status |
 |---|---|---|---|---|---|
-| 15 | Mon 1 Feb | How it works · 08 | Why does your tongue look furry? | `furry` (3D) | re-rendering (shorter captions) |
+| 15 | Mon 1 Feb | How it works · 08 | Why does your tongue look furry? | `furry` (3D) | built |
 | 16 | Thu 4 Feb | How it works · 09 | Why your tongue has a map | `geo` (3D) | built |
 | 17 | Mon 8 Feb | How it works · 10 | Where a biopsy sample goes | `biopsy` (3D) | re-rendering (shorter line) |
 | 18 | Thu 11 Feb | How it works · 11 | How HPV hides from your immune system | `hpvhide` (3D) | built |

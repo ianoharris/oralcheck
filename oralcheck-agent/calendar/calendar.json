@@ -2726,12 +2726,12 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-01T16:00:00+00:00",
-      "status": "planned",
+      "status": "built",
       "idea": {
         "title": "Mouth Notes: why does your tongue look furry?",
-        "hook": "",
-        "brief": "Mouth Notes, season 2 (docs/MOUTH_NOTES.md).",
-        "topic": "lookalikes",
+        "hook": "Why does your tongue look furry? Blame thousands of tiny cones.",
+        "brief": "Mouth Notes, season 2. Scene 'furry' in anim.py; sources in the scene file and the caption.",
+        "topic": "tongue",
         "shape": "mouth_notes",
         "hook_style": "statement",
         "tone": "calm",
@@ -2743,7 +2743,23 @@
         "scene": "furry"
       },
       "notes": [
-        "22 Nov 2026: extend(), four posts a week."
+        "22 Nov 2026: extend(), four posts a week.",
+        "29 Nov 2026: built in a Claude session (scene furry)."
+      ],
+      "folder": "2027-02-01_in_mn15",
+      "version": 1,
+      "uploaded": false,
+      "hook": "Why does your tongue look furry? Blame thousands of tiny cones.",
+      "caption": "Mouth Notes, how it works: why your tongue can look furry.\n\nThe top of your tongue is covered in tiny cones called filiform papillae. They give it its rough texture and carry no taste buds. Normally their tips shed and your saliva carries them away. When that slows, dead cells, food and bacteria collect between them: a coated tongue. Sometimes the cones keep growing, up to 18 millimeters, which is hairy tongue, and it can turn yellow, brown or black. Smoking, coffee, some antibiotics and a dry mouth are common triggers. Both are harmless, and gently brushing or scraping your tongue can help.\n\nThe exception: a white patch that will not scrape off, or one that lasts two weeks, gets checked.\n\nSources: DermNet, Hairy tongue; Medscape, Hairy Tongue; Brigham and Women's Hospital, Coated and hairy tongue; StatPearls, tongue anatomy. Illustration for education, not to scale. Real photo used with permission.\n\nFree, private risk check: oralcheck.org",
+      "hashtags": [
+        "tongue",
+        "hairytongue",
+        "oralhealth",
+        "mouthnotes",
+        "oralcheck"
+      ],
+      "files": [
+        "reel.mp4"
       ]
     },
     {
