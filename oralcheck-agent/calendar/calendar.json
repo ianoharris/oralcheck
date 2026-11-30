@@ -965,7 +965,7 @@
       "network": "instagram",
       "media_type": "carousel",
       "when": "2026-11-30T16:00:00+00:00",
-      "status": "approved",
+      "status": "posted",
       "idea": {
         "title": "Low-cost oral care options when you have no dentist",
         "hook": "When did you last have someone look inside your mouth?",
@@ -1004,7 +1004,9 @@
       "review_note": "",
       "notes": [
         "26 Oct: stock end card replaced with a closing slide written for this post (Ian asked for closes that follow each carousel's focus)."
-      ]
+      ],
+      "ig_media_id": "18123986378605006",
+      "posted_at": "2026-11-30T16:01:39.052215+00:00"
     },
     {
       "id": "2026-12-01_in_image",
