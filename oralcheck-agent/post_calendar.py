@@ -271,6 +271,12 @@ def extend(start: date, weeks: int) -> int:
     return added
 
 
+def _fix_tag(tag: str) -> str:
+    """The writer misspells its most common tag (29 Nov 2026: earlydection, earlyddetection, earldetection)."""
+    import re
+    return "earlydetection" if re.fullmatch(r"ear\w*det\w*", tag) else tag
+
+
 def build(only: str | None = None) -> None:
     """Render every planned post. Resumable: built posts are skipped."""
     import os
@@ -303,7 +309,7 @@ def build(only: str | None = None) -> None:
             shutil.rmtree(dst)
         shutil.move(str(src), str(dst))
         e.update(status="built", folder=e["id"], version=(e.get("version") or (1 if e.get("folder") else 0)) + 1, uploaded=False, hook=manifest.get("hook"), caption=manifest.get("caption"),
-                 hashtags=manifest.get("hashtags", []), files=manifest.get("files", []))
+                 hashtags=[_fix_tag(h) for h in manifest.get("hashtags", [])], files=manifest.get("files", []))
         e.pop("error", None)
         save(cal)
         log.info("Built %s", e["id"])

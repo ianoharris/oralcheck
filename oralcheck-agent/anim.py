@@ -279,6 +279,159 @@ SCRIPTS = {
         foot="Illustration for education. Not reviewed by a clinician.", foot_on=["count", "study", "years", "drink"],
         series={"name": SERIES, "ep": "How it works · 07"},
     ),
+    # Mouth Notes, 3D lane (29 Nov 2026), Mon 1 Feb 2027: "why does your tongue look furry?" Sources in
+    # blender/furry.py: StatPearls (tongue anatomy; glossitis: filiform papillae carry no taste buds); Medscape,
+    # Hairy Tongue (normal papillae about 1 mm); DermNet, Hairy tongue (up to 18 mm; brown or black, also yellow
+    # or green; harmless; triggers; gentle scraper or soft brush); Danser et al. 2003 and Brigham and Women's,
+    # Coated and hairy tongue (coating = shed cells, food debris, bacteria; benign). Ian's photo, cropped to
+    # the tongue (no lips or teeth), on a card in "real".
+    "furry": dict(
+        blender="furry",
+        lines=[
+            {"key": "hook", "say": "Why does your tongue look furry? Blame thousands of tiny cones.", "eyebrow": "Furry tongue"},
+            {"key": "cones", "say": "They cover the top of your tongue: filiform papillae. They make it rough, and have no taste buds.", "eyebrow": "Filiform papillae"},
+            {"key": "shed", "say": "Each is about a millimeter tall. Their tips keep shedding, and your tongue and saliva sweep them away.", "eyebrow": "Normally"},
+            {"key": "trap", "say": "When that slows down, dead cells, food and bacteria build up between the cones. That is a coated tongue.", "eyebrow": "Coated tongue"},
+            {"key": "real", "say": "On a real tongue, it looks like this: a white coat across the top, the edges still pink.", "eyebrow": "A real coat"},
+            {"key": "grow", "say": "Sometimes they keep growing, up to eighteen millimeters. That is hairy tongue: yellow, brown or even black.", "eyebrow": "Hairy tongue"},
+            {"key": "causes", "say": "Common triggers: smoking, coffee, some antibiotics, and a dry mouth.", "eyebrow": "Triggers"},
+            {"key": "fix", "say": "Both are harmless. Gently brushing or scraping your tongue can help clear it.", "eyebrow": "Harmless"},
+            {"key": "check", "say": "The exception: a white patch that will not scrape off, or one that lasts two weeks. That gets checked.", "eyebrow": "Get it checked"},
+        ],
+        labels={"cones": {"k": "No taste buds", "t": "Filiform papillae", "d": "the rough texture", "x": 560, "y": 420, "side": "right"},
+                "check": {"k": "Does not scrape off", "t": "White patch", "d": "two weeks: get it checked", "x": 600, "y": 560, "side": "right"}},
+        readouts={"shed": ["about 1 mm", "each cone, normally"], "grow": ["up to 18 mm", "in hairy tongue"]},
+        credit="Sources: StatPearls (tongue anatomy); DermNet, Hairy tongue; Medscape, Hairy Tongue; Brigham and Women's, Coated and hairy tongue · Stylized 3D, not to scale",
+        foot="Illustration for education. Not reviewed by a clinician.", foot_on=["cones", "shed", "trap", "grow", "causes", "fix", "check"],
+        series={"name": SERIES, "ep": "How it works · 08"},
+    ),
+    # Mouth Notes, 3D lane (29 Nov 2026), Thu 4 Feb 2027: "why your tongue has a map". Sources in blender/geo.py:
+    # topics.py (geographic tongue); Cleveland Clinic J Med, Benign migratory glossitis (benign, not cancer); worldwide
+    # meta-analysis, about 3% of adults (PubMed 36208129); Cleveland Clinic and DermNet, Fissured tongue (benign; brush
+    # the top of the tongue to clear debris from the grooves). Ian's fissured-tongue photo, cropped to the tongue.
+    "geo": dict(
+        blender="geo",
+        lines=[
+            {"key": "hook", "say": "Why does your tongue have a map on it?", "eyebrow": "Geographic tongue"},
+            {"key": "cones", "say": "Normally, the top of your tongue is covered in tiny cones called filiform papillae.", "eyebrow": "Normally"},
+            {"key": "patches", "say": "In geographic tongue, patches lose those cones. They look smooth and red, with pale borders.", "eyebrow": "The patches"},
+            {"key": "move", "say": "And the map moves. Patches heal in one place and show up in another, over days and weeks.", "eyebrow": "It moves"},
+            {"key": "common", "say": "About three in every hundred adults have it.", "eyebrow": "How common"},
+            {"key": "harmless", "say": "It is harmless, and it is not cancer.", "eyebrow": "Harmless"},
+            {"key": "cousin", "say": "Its look-alike, fissured tongue, has deep grooves instead. Also harmless. Brush the grooves clean.", "eyebrow": "Fissured tongue"},
+            {"key": "check", "say": "What is not harmless: a red or white patch that stays in one place for two weeks. That gets checked.", "eyebrow": "Get it checked"},
+        ],
+        labels={"patches": {"k": "No cones", "t": "Smooth red patch", "d": "with a pale border", "x": 600, "y": 400, "side": "right"},
+                "check": {"k": "Stays put", "t": "White patch", "d": "two weeks: get it checked", "x": 470, "y": 520, "side": "right"}},
+        readouts={"common": ["3 in 100", "adults have it"]},
+        credit="Sources: Cleveland Clinic Journal of Medicine, Benign migratory glossitis; worldwide meta-analysis of geographic tongue (2022); Cleveland Clinic and DermNet, Fissured tongue · Stylized 3D, not to scale",
+        foot="Illustration for education. Not reviewed by a clinician.", foot_on=["cones", "patches", "move", "common", "harmless", "check"],
+        series={"name": SERIES, "ep": "How it works · 09"},
+    ),
+    # Mouth Notes, 3D lane (29 Nov 2026), Mon 8 Feb 2027: "how a biopsy works". Sources in blender/biopsy.py:
+    # American Cancer Society, Tests for oral cavity and oropharyngeal cancers (area numbed; incisional biopsy;
+    # the only way to know for sure); National Cancer Institute, Pathology Reports (wax block, very thin slices,
+    # stained, pathologist, microscope; report within 10 days). Dysplasia vs invasion: abnormal cells confined
+    # above the basement membrane vs through it.
+    "biopsy": dict(
+        blender="biopsy",
+        lines=[
+            {"key": "hook", "say": "What happens to the little piece they take in a biopsy? Let's follow it.", "eyebrow": "Biopsy"},
+            {"key": "numb", "say": "First the area is numbed, and a small piece of the patch is taken.", "eyebrow": "The sample"},
+            {"key": "lab", "say": "In the lab, it is set in wax, cut into very thin slices, and stained with dye.", "eyebrow": "In the lab"},
+            {"key": "scope", "say": "Then a pathologist looks at those slices under a microscope.", "eyebrow": "Under the microscope"},
+            {"key": "layers", "say": "The question: have abnormal cells stayed in the lining, above a thin boundary called the basement membrane?", "eyebrow": "The question"},
+            {"key": "dysplasia", "say": "Stayed above it: dysplasia. Not cancer, but a warning sign.", "eyebrow": "Dysplasia"},
+            {"key": "invasive", "say": "Broken through it, into the tissue below: cancer.", "eyebrow": "Invasive"},
+            {"key": "report", "say": "The report usually reaches your doctor within about ten days.", "eyebrow": "The answer"},
+            {"key": "close", "say": "No photo and no eye can see that line. That is why a biopsy is the only way to know.", "eyebrow": "The only way to know"},
+        ],
+        labels={"layers": {"k": "The boundary", "t": "Basement membrane", "d": "between lining and tissue", "x": 560, "y": 560, "side": "right"},
+                "invasive": {"k": "Through the boundary", "t": "Invasive cells", "d": "this is cancer", "x": 560, "y": 700, "side": "right"}},
+        readouts={"report": ["10 days", "typical wait for the report"]},
+        credit="Sources: American Cancer Society, Tests for oral cavity and oropharyngeal cancers; National Cancer Institute, Pathology Reports · Stylized 3D, not to scale",
+        foot="Illustration for education. Not reviewed by a clinician.", foot_on=["numb", "lab", "layers", "dysplasia", "invasive", "close"],
+        series={"name": SERIES, "ep": "How it works · 10"},
+    ),
+    # Mouth Notes, 3D lane (29 Nov 2026), Thu 11 Feb 2027: "a white blood cell vs HPV", re-angled to how HPV hides
+    # (the 14 Dec episode covers "most clear"). Stanley, Clin Microbiol Rev 2012 (PMC3346303). Sources in blender/hpvclear.py:
+    # CDC, About HPV (nearly everyone gets HPV; 9 out of 10 infections go away by themselves within 2 years) and
+    # Cancers Caused by HPV (weakened immune systems less able to clear; cancer takes years, even decades; back of
+    # the throat incl. base of tongue and tonsils); NCI, HPV vaccines. Signs: the house throat-signs wording (ep. 12).
+    "hpvhide": dict(
+        blender="hpvhide",
+        lines=[
+            {"key": "hook", "say": "HPV is very good at hiding from your immune system. Here is how.", "eyebrow": "Hide and seek"},
+            {"key": "land", "say": "It infects only the cells of a lining, and never travels in the blood.", "eyebrow": "Where it lives"},
+            {"key": "quiet", "say": "It does not burst the cells it infects, so there is little inflammation to raise the alarm.", "eyebrow": "No alarm"},
+            {"key": "clear", "say": "So it can take months to be noticed. Usually it is: nine in ten infections clear within two years.", "eyebrow": "Found, eventually"},
+            {"key": "persist", "say": "When it is not, an infection that lasts can cause cancer years, even decades, later.", "eyebrow": "The one that lasts"},
+            {"key": "vaccine", "say": "That is why the vaccine helps. Antibodies catch the virus before it gets inside a cell.", "eyebrow": "The vaccine"},
+            {"key": "close", "say": "And a sore throat, ear pain on one side, or a neck lump that lasts two weeks gets checked.", "eyebrow": "Two weeks"},
+        ],
+        labels={"quiet": {"k": "White blood cell", "t": "Passes by", "d": "nothing raised the alarm", "x": 560, "y": 470, "side": "right"},
+                "vaccine": {"k": "Y-shaped", "t": "Antibodies", "d": "they catch the virus first", "x": 620, "y": 330, "side": "right"}},
+        readouts={"clear": ["9 in 10", "clear within two years"]},
+        credit="Sources: Stanley, Clinical Microbiology Reviews 2012 (HPV and the immune system); CDC, About HPV and Cancers Caused by HPV · Stylized 3D, not to scale",
+        foot="Illustration for education. Not reviewed by a clinician.", foot_on=["land", "quiet", "clear", "persist", "vaccine"],
+        series={"name": SERIES, "ep": "How it works · 11"},
+    ),
+    # Mouth Notes, math lane (29 Nov 2026), Thu 18 Feb 2027: how much spit you make, and why dry mouth matters.
+    # Sources in manim/spit.py: Cleveland Clinic, Saliva (0.5 to 1.5 liters, 2 to 6.3 cups a day); NIDCR, Dry Mouth.
+    "spit": dict(
+        manim=("spit.py", "Spit"),
+        lines=[
+            {"key": "hook", "say": "Your mouth makes about two to six cups of spit a day.", "eyebrow": "Saliva"},
+            {"key": "jobs", "say": "It washes food away, keeps germs in check, and carries minerals that keep your teeth strong.", "eyebrow": "What it does"},
+            {"key": "low", "say": "When it runs low, chewing, swallowing and talking get harder, and decay and mouth infections get easier.", "eyebrow": "Dry mouth"},
+            {"key": "cause", "say": "Dry mouth is not a normal part of aging. Hundreds of medicines can cause it.", "eyebrow": "The usual cause"},
+            {"key": "also", "say": "So can radiation to the head and neck, and conditions like Sjögren's disease and diabetes.", "eyebrow": "Other causes"},
+            {"key": "tips", "say": "Sip water, chew sugar-free gum, cut back on caffeine, and skip tobacco and alcohol.", "eyebrow": "What helps"},
+            {"key": "close", "say": "If your mouth stays dry, ask your dentist or doctor why.", "eyebrow": "Ask why"},
+        ],
+        credit="Sources: National Institute of Dental and Craniofacial Research, Dry Mouth; Cleveland Clinic, Saliva",
+        series={"name": SERIES, "ep": "The math · 02"},
+    ),
+    # Mouth Notes, math lane (29 Nov 2026), Mon 22 Feb 2027: smoking and drinking, more than adding up. Hashibe et al.,
+    # Cancer Epidemiol Biomarkers Prev 2009 (PMC3051410), Table 3, head and neck cancer: >20 cigs/day alone OR 4.15;
+    # >=3 drinks/day alone 1.91; both 14.23; added 5.06, multiplied 7.93. Less of either: 1-20 cigs with >=3 drinks
+    # 9.92, >20 cigs with 1-2 drinks 4.81. Details in manim/mult.py.
+    "mult": dict(
+        manim=("mult.py", "Mult"),
+        lines=[
+            {"key": "hook", "say": "Smoking and drinking together do not just add up. Here is the math.", "eyebrow": "The math"},
+            {"key": "base", "say": "Start with someone who does neither. Call their odds one.", "eyebrow": "Neither"},
+            {"key": "smoke", "say": "Over a pack a day, in people who never drink: about four times the odds of mouth, throat or voice box cancer.", "eyebrow": "Smoking alone"},
+            {"key": "drink", "say": "Three or more drinks a day, in people who never smoked: about two times.", "eyebrow": "Drinking alone"},
+            {"key": "add", "say": "If those simply added up, doing both would be about five.", "eyebrow": "If they added"},
+            {"key": "mult", "say": "If they multiplied, about eight.", "eyebrow": "If they multiplied"},
+            {"key": "actual", "say": "Measured across seventeen studies, it was about fourteen.", "eyebrow": "Measured"},
+            {"key": "close", "say": "In the same data, less of either one meant a much shorter bar.", "eyebrow": "Less of either"},
+        ],
+        credit="Source: Hashibe et al., Cancer Epidemiology, Biomarkers and Prevention 2009 (INHANCE pooled analysis, 17 studies), head and neck cancer odds ratios",
+        series={"name": SERIES, "ep": "The math · 03"},
+    ),
+    # Mouth Notes, 3D lane (29 Nov 2026), Mon 15 Feb 2027: a year of vaping, what is known and what is not. Sources in
+    # blender/vape.py: CDC, Health Effects of Vaping (Jan 2025); Yang et al. 2020 systematic review (PubMed 32043402).
+    # Ian's vape photo with the printed model name removed (no brand on posts).
+    "vape": dict(
+        blender="vape",
+        lines=[
+            {"key": "hook", "say": "A year of vaping and your mouth: what is known, and what is not.", "eyebrow": "Vaping"},
+            {"key": "contents", "say": "Not just water vapor: it can carry nicotine, flavorings, metals like nickel and lead, and cancer-causing chemicals.", "eyebrow": "What is in it"},
+            {"key": "fewer", "say": "It usually has fewer harmful chemicals than cigarette smoke. Fewer is not none.", "eyebrow": "Fewer, not none"},
+            {"key": "gums", "say": "Studies link vaping to gum inflammation and gum disease, though most of them are short and small.", "eyebrow": "Your gums"},
+            {"key": "unknown", "say": "What no one knows yet is the long-term risk, including for mouth cancer.", "eyebrow": "Not known yet"},
+            {"key": "nicotine", "say": "What is known: nicotine is highly addictive.", "eyebrow": "Nicotine"},
+            {"key": "advice", "say": "The CDC says young people should not vape at all. For adults who smoke, it may only help as a complete swap.", "eyebrow": "The advice"},
+            {"key": "check", "say": "Whatever you use, a sore or patch that lasts two weeks gets checked.", "eyebrow": "Two weeks"},
+        ],
+        labels={"fewer": {"k": "Above", "t": "Cigarette smoke", "d": "a mix of about 7,000 chemicals", "x": 640, "y": 170, "side": "right"}},
+        readouts={"unknown": ["?", "long-term risk, not yet known"]},
+        credit="Sources: CDC, Health Effects of Vaping; Yang et al., systematic review of e-cigarettes and oral health (2020) · Stylized 3D, not to scale",
+        foot="Illustration for education. Not reviewed by a clinician.", foot_on=["contents", "fewer", "gums", "unknown", "nicotine"],
+        series={"name": SERIES, "ep": "How it works · 12"},
+    ),
     # Happy holidays (24 Nov 2026), Ian's choice: one pure greeting for Chanukah (4 to 12 Dec 2026, Hebcal) and
     # Christmas, posted Wed 9 Dec (sixth night of Chanukah). No health content; the end card is a greeting.
     # The hanukkiah is drawn with eight candles in a row and the shamash set apart and higher; candles appear
