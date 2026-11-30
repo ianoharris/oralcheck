@@ -340,7 +340,7 @@ SCRIPTS = {
             {"key": "numb", "say": "First the area is numbed, and a small piece of the patch is taken.", "eyebrow": "The sample"},
             {"key": "lab", "say": "In the lab, it is set in wax, cut into very thin slices, and stained with dye.", "eyebrow": "In the lab"},
             {"key": "scope", "say": "Then a pathologist looks at those slices under a microscope.", "eyebrow": "Under the microscope"},
-            {"key": "layers", "say": "The question: have abnormal cells stayed in the lining, above a thin boundary called the basement membrane?", "eyebrow": "The question"},
+            {"key": "layers", "say": "The question: have abnormal cells stayed above a thin boundary, the basement membrane?", "eyebrow": "The question"},
             {"key": "dysplasia", "say": "Stayed above it: dysplasia. Not cancer, but a warning sign.", "eyebrow": "Dysplasia"},
             {"key": "invasive", "say": "Broken through it, into the tissue below: cancer.", "eyebrow": "Invasive"},
             {"key": "report", "say": "The report usually reaches your doctor within about ten days.", "eyebrow": "The answer"},

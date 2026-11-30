@@ -2776,12 +2776,12 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-04T16:00:00+00:00",
-      "status": "planned",
+      "status": "built",
       "idea": {
         "title": "Mouth Notes: why your tongue has a map",
-        "hook": "",
-        "brief": "Mouth Notes, season 2 (docs/MOUTH_NOTES.md).",
-        "topic": "lookalikes",
+        "hook": "Why does your tongue have a map on it?",
+        "brief": "Mouth Notes, season 2. Scene 'geo' in anim.py; sources in the scene file and the caption.",
+        "topic": "harmless_lookalikes",
         "shape": "mouth_notes",
         "hook_style": "statement",
         "tone": "calm",
@@ -2790,10 +2790,26 @@
         "calendar_ref": null,
         "slug": "2027-02-04_in_mn16",
         "series": "Mouth Notes",
-        "scene": "geotongue"
+        "scene": "geo"
       },
       "notes": [
-        "22 Nov 2026: extend(), four posts a week."
+        "22 Nov 2026: extend(), four posts a week.",
+        "29 Nov 2026: built in a Claude session (scene geo)."
+      ],
+      "folder": "2027-02-04_in_mn16",
+      "version": 1,
+      "uploaded": false,
+      "hook": "Why does your tongue have a map on it?",
+      "caption": "Mouth Notes, how it works: geographic tongue.\n\nIn geographic tongue, patches of the top of the tongue lose their tiny cones (filiform papillae). The bare spots look smooth and red, with pale borders, and the map moves: patches heal in one place and appear in another over days and weeks. About 3 in 100 adults have it. It is harmless, and it is not cancer.\n\nIts look-alike, fissured tongue, has deep grooves instead. Also harmless; brushing the top of the tongue keeps food out of the grooves.\n\nWhat is not harmless: a red or white patch that stays in one place for two weeks. That gets checked.\n\nSources: Cleveland Clinic Journal of Medicine, Benign migratory glossitis; worldwide meta-analysis of geographic tongue prevalence (2022); Cleveland Clinic and DermNet, Fissured tongue. Illustration for education, not to scale. Real photo used with permission.\n\nFree, private risk check: oralcheck.org",
+      "hashtags": [
+        "geographictongue",
+        "tongue",
+        "oralhealth",
+        "mouthnotes",
+        "oralcheck"
+      ],
+      "files": [
+        "reel.mp4"
       ]
     },
     {
@@ -2877,11 +2893,11 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-11T16:00:00+00:00",
-      "status": "planned",
+      "status": "built",
       "idea": {
-        "title": "Mouth Notes: a white blood cell vs HPV",
-        "hook": "",
-        "brief": "Mouth Notes, season 2 (docs/MOUTH_NOTES.md).",
+        "title": "Mouth Notes: how HPV hides from your immune system",
+        "hook": "HPV is very good at hiding from your immune system. Here is how.",
+        "brief": "Mouth Notes, season 2. Scene 'hpvhide' in anim.py; sources in the scene file and the caption.",
         "topic": "hpv_is_common",
         "shape": "mouth_notes",
         "hook_style": "statement",
@@ -2891,10 +2907,26 @@
         "calendar_ref": null,
         "slug": "2027-02-11_in_mn18",
         "series": "Mouth Notes",
-        "scene": "wbc"
+        "scene": "hpvhide"
       },
       "notes": [
-        "22 Nov 2026: extend(), four posts a week."
+        "22 Nov 2026: extend(), four posts a week.",
+        "29 Nov 2026: built in a Claude session (scene hpvhide)."
+      ],
+      "folder": "2027-02-11_in_mn18",
+      "version": 1,
+      "uploaded": false,
+      "hook": "HPV is very good at hiding from your immune system. Here is how.",
+      "caption": "Mouth Notes, how it works: how HPV hides.\n\nHPV infects only the cells of a lining and never travels in the blood. It does not burst the cells it infects, so there is little inflammation to raise the alarm, and it can take months for the immune system to notice. Usually it does: 9 in 10 infections clear within two years. When one lasts, it can cause cancer years or even decades later, including at the back of the throat. The vaccine helps because its antibodies catch the virus before it gets inside a cell.\n\nA sore throat, ear pain on one side, or a neck lump that lasts two weeks gets checked.\n\nSources: Stanley, Clinical Microbiology Reviews 2012 (epithelial responses to HPV); CDC, About HPV and Cancers Caused by HPV. Illustration for education, not to scale.\n\nFree, private risk check: oralcheck.org",
+      "hashtags": [
+        "hpv",
+        "immunesystem",
+        "oralcancer",
+        "mouthnotes",
+        "oralcheck"
+      ],
+      "files": [
+        "reel.mp4"
       ]
     },
     {
@@ -2927,11 +2959,11 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-15T16:00:00+00:00",
-      "status": "planned",
+      "status": "built",
       "idea": {
         "title": "Mouth Notes: a year of vaping, what is known and what is not",
-        "hook": "",
-        "brief": "Mouth Notes, season 2 (docs/MOUTH_NOTES.md).",
+        "hook": "A year of vaping and your mouth: what is known, and what is not.",
+        "brief": "Mouth Notes, season 2. Scene 'vape' in anim.py; sources in the scene file and the caption.",
         "topic": "tobacco_all_forms",
         "shape": "mouth_notes",
         "hook_style": "statement",
@@ -2941,10 +2973,26 @@
         "calendar_ref": null,
         "slug": "2027-02-15_in_mn19",
         "series": "Mouth Notes",
-        "scene": "vaping"
+        "scene": "vape"
       },
       "notes": [
-        "22 Nov 2026: extend(), four posts a week."
+        "22 Nov 2026: extend(), four posts a week.",
+        "29 Nov 2026: built in a Claude session (scene vape)."
+      ],
+      "folder": "2027-02-15_in_mn19",
+      "version": 1,
+      "uploaded": false,
+      "hook": "A year of vaping and your mouth: what is known, and what is not.",
+      "caption": "Mouth Notes, how it works: vaping and your mouth.\n\nKnown: the aerosol is not just water vapor. It can carry nicotine, flavorings, metals such as nickel, tin and lead, and some cancer-causing chemicals. It usually has fewer harmful chemicals than cigarette smoke, which is not the same as none. Studies link vaping to gum inflammation and gum disease, though most are short and small. Nicotine is highly addictive.\n\nNot known yet: the long-term risk, including for mouth cancer.\n\nThe CDC says young people should not vape at all; for adults who smoke, it may only help as a complete swap. Whatever you use, a sore or patch that lasts two weeks gets checked.\n\nSources: CDC, Health Effects of Vaping; Yang et al., systematic review of e-cigarettes and oral health (2020). Illustration for education, not to scale. Real photo used with permission, product name removed.\n\nFree, private risk check: oralcheck.org",
+      "hashtags": [
+        "vaping",
+        "oralhealth",
+        "gumhealth",
+        "mouthnotes",
+        "oralcheck"
+      ],
+      "files": [
+        "reel.mp4"
       ]
     },
     {
@@ -3044,11 +3092,11 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-22T16:00:00+00:00",
-      "status": "planned",
+      "status": "built",
       "idea": {
-        "title": "Mouth Notes: why about 15 times is multiplication, not addition",
-        "hook": "",
-        "brief": "Mouth Notes, season 2 (docs/MOUTH_NOTES.md).",
+        "title": "Mouth Notes: smoking and drinking, more than adding up",
+        "hook": "Smoking and drinking together do not just add up. Here is the math.",
+        "brief": "Mouth Notes, season 2. Scene 'mult' in anim.py; sources in the scene file and the caption.",
         "topic": "tobacco_plus_alcohol",
         "shape": "mouth_notes",
         "hook_style": "statement",
@@ -3058,10 +3106,26 @@
         "calendar_ref": null,
         "slug": "2027-02-22_in_mn21",
         "series": "Mouth Notes",
-        "scene": "multiply"
+        "scene": "mult"
       },
       "notes": [
-        "22 Nov 2026: extend(), four posts a week."
+        "22 Nov 2026: extend(), four posts a week.",
+        "29 Nov 2026: built in a Claude session (scene mult)."
+      ],
+      "folder": "2027-02-22_in_mn21",
+      "version": 1,
+      "uploaded": false,
+      "hook": "Smoking and drinking together do not just add up. Here is the math.",
+      "caption": "Mouth Notes, the math: smoking and drinking together.\n\nIn a pooled analysis of 17 studies (more than 11,000 head and neck cancer cases), people who smoked more than a pack a day but never drank had about 4 times the odds of mouth, throat or voice box cancer of people who did neither. People who had 3 or more drinks a day but never smoked had about 2 times. If those simply added, doing both would be about 5; if they multiplied, about 8. Measured, it was about 14. In the same data, less of either one meant much lower odds.\n\nSource: Hashibe et al., Cancer Epidemiology, Biomarkers and Prevention 2009 (INHANCE consortium), head and neck cancer odds ratios.\n\nFree, private risk check: oralcheck.org",
+      "hashtags": [
+        "oralcancer",
+        "smoking",
+        "alcohol",
+        "mouthnotes",
+        "oralcheck"
+      ],
+      "files": [
+        "reel.mp4"
       ]
     },
     {
