@@ -3070,7 +3070,7 @@
       "status": "built",
       "idea": {
         "title": "Mouth Notes: how much spit you make, and why dry mouth matters",
-        "hook": "Your mouth makes about two to six cups of spit a day.",
+        "hook": "How much spit do you make a day?",
         "brief": "Mouth Notes, season 2. Scene 'spit' in anim.py; sources in the scene file and the caption.",
         "topic": "dry_mouth",
         "shape": "mouth_notes",
@@ -3085,12 +3085,13 @@
       },
       "notes": [
         "22 Nov 2026: extend(), four posts a week.",
-        "29 Nov 2026: built in a Claude session (scene spit)."
+        "29 Nov 2026: built in a Claude session (scene spit).",
+        "30 Nov 2026: built in a Claude session (scene spit)."
       ],
       "folder": "2027-02-18_in_mn20",
-      "version": 1,
+      "version": 2,
       "uploaded": false,
-      "hook": "Your mouth makes about two to six cups of spit a day.",
+      "hook": "How much spit do you make a day?",
       "caption": "Mouth Notes, the math: saliva.\n\nMost adults make about 0.5 to 1.5 liters of saliva a day, roughly 2 to 6 cups. It washes food away, keeps germs in check, and carries calcium and phosphate that keep teeth strong. When it runs low, chewing, swallowing and talking get harder, and tooth decay and mouth infections get easier.\n\nDry mouth is not a normal part of aging. Hundreds of medicines can cause it, as can radiation to the head and neck and conditions such as Sj\u00f6gren's disease and diabetes. Sip water, chew sugar-free gum, cut back on caffeine, and skip tobacco and alcohol. If your mouth stays dry, ask your dentist or doctor why.\n\nSources: National Institute of Dental and Craniofacial Research, Dry Mouth; Cleveland Clinic, Saliva.\n\nFree, private risk check: oralcheck.org",
       "hashtags": [
         "drymouth",
@@ -3136,7 +3137,7 @@
       "status": "built",
       "idea": {
         "title": "Mouth Notes: smoking and drinking, more than adding up",
-        "hook": "Smoking and drinking together do not just add up. Here is the math.",
+        "hook": "Smoking plus drinking: guess the number.",
         "brief": "Mouth Notes, season 2. Scene 'mult' in anim.py; sources in the scene file and the caption.",
         "topic": "tobacco_plus_alcohol",
         "shape": "mouth_notes",
@@ -3151,12 +3152,13 @@
       },
       "notes": [
         "22 Nov 2026: extend(), four posts a week.",
-        "29 Nov 2026: built in a Claude session (scene mult)."
+        "29 Nov 2026: built in a Claude session (scene mult).",
+        "30 Nov 2026: built in a Claude session (scene mult)."
       ],
       "folder": "2027-02-22_in_mn21",
-      "version": 1,
+      "version": 2,
       "uploaded": false,
-      "hook": "Smoking and drinking together do not just add up. Here is the math.",
+      "hook": "Smoking plus drinking: guess the number.",
       "caption": "Mouth Notes, the math: smoking and drinking together.\n\nIn a pooled analysis of 17 studies (more than 11,000 head and neck cancer cases), people who smoked more than a pack a day but never drank had about 4 times the odds of mouth, throat or voice box cancer of people who did neither. People who had 3 or more drinks a day but never smoked had about 2 times. If those simply added, doing both would be about 5; if they multiplied, about 8. Measured, it was about 14. In the same data, less of either one meant much lower odds.\n\nSource: Hashibe et al., Cancer Epidemiology, Biomarkers and Prevention 2009 (INHANCE consortium), head and neck cancer odds ratios.\n\nFree, private risk check: oralcheck.org",
       "hashtags": [
         "oralcancer",
