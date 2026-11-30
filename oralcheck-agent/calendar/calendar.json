@@ -687,7 +687,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2026-11-23T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "When Gum Disease Is Not Gum Disease",
         "hook": "Gum disease and gum cancer can look nearly identical.",
@@ -719,9 +719,13 @@
       "version": 3,
       "uploaded": true,
       "notes": [
-        "20 Nov 2026: new cold open from the Instagram audit (skip rate about 80%): the whole first line large on frame 0 over a moving picture, opening framing varied per reel."
+        "20 Nov 2026: new cold open from the Instagram audit (skip rate about 80%): the whole first line large on frame 0 over a moving picture, opening framing varied per reel.",
+        "29 Nov 2026: cut in the Studio: was posted already"
       ],
-      "late_warned": true
+      "late_warned": true,
+      "cut_reason": "was posted already",
+      "cut_from": "approved",
+      "cut_at": "2026-11-30T05:58:50.268418+00:00"
     },
     {
       "id": "2026-11-25_li_image",
