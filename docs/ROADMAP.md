@@ -728,8 +728,17 @@ Update both together. See `AGENTS.md`.
       consenting survivors; (3) comment-to-DM (open item); (4) episodes cut to 15 to
       25 s, no header or sources on the first 3 s, a hook in the viewer's own
       words, and one fact worth sending in every video; (5) more everyday-mouth
-      topics, cancer as the payoff rather than the subject. **Blocked on Ian:**
-      which of these to do; the Shorts and TikTok accounts are his to create.
+      topics, cancer as the payoff rather than the subject. **30 Nov, Ian chose
+      (4) and (5)** (length not chosen): built into the house frame (`cleanOpen`:
+      full-screen picture and nothing else during the hook; sources moved to the end
+      card), new hooks and send lines for all seven season 2 episodes (re-rendering),
+      and the Studio's idea button now follows the rules. **Also 30 Nov:** Ian wants
+      posts tied to news and trends (GTA 6, 19 Nov, went by with no post). Pitched:
+      a GTA 6 short this week, a James Bond habits short (BMJ 2013, Hashibe 2009),
+      Dry January, and Super Bowl Sunday on Valentine's Day (14 Feb). **Blocked on
+      Ian:** pick the timely posts; whether the generated Wednesday and Saturday
+      posts (mostly cancer statistics, the weakest format) should be swapped for
+      everyday and timely ones; Shorts and TikTok accounts; Collab partners.
 
 - [ ] **Mouth Notes, season 1 built; season 2 lanes started (2026-11-22).** Twelve
       episodes, 14 Dec to 21 Jan, Monday and Thursday: four approved (14, 17, 24, 31
