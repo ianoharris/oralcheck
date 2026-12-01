@@ -1057,7 +1057,7 @@
       "network": "linkedin",
       "media_type": "carousel",
       "when": "2026-12-03T16:00:00+00:00",
-      "status": "approved",
+      "status": "scheduled",
       "idea": {
         "title": "Two white patches that look alike but are not the same",
         "hook": "Two patches in your mouth look almost identical.",
@@ -1096,7 +1096,9 @@
       "uploaded": true,
       "notes": [
         "26 Oct: stock end card replaced with a closing slide written for this post (Ian asked for closes that follow each carousel's focus)."
-      ]
+      ],
+      "publora_id": "6b0e3f6afcbb752e235fd427",
+      "scheduled_at": "2026-12-01T03:30:43.976324+00:00"
     },
     {
       "id": "2026-12-05_in_short",
