@@ -1014,7 +1014,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2026-12-01T16:00:00+00:00",
-      "status": "approved",
+      "status": "posted",
       "idea": {
         "title": "Gardasil 9 approved through age 45, most effective earlier",
         "hook": "The vaccine works best before exposure. It's still available after.",
@@ -1049,7 +1049,9 @@
         "5 Nov 2026: Ian's redo note ('turn this into a video'). Rebuilt as an animated reel in the anim/ house style (anim/hpvvax.html, voiced by anim.py). The previous version is in previous/.",
         "5 Nov 2026: re-rendered with word-aligned captions (faster-whisper) and re-uploaded.",
         "20 Nov 2026: new cold open from the Instagram audit (skip rate about 80%): the whole first line large on frame 0 over a moving picture, opening framing varied per reel."
-      ]
+      ],
+      "ig_media_id": "17958494634313976",
+      "posted_at": "2026-12-01T16:02:24.806884+00:00"
     },
     {
       "id": "2026-12-02_li_carousel",
