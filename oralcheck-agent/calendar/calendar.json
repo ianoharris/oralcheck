@@ -2742,7 +2742,7 @@
       "status": "built",
       "idea": {
         "title": "Mouth Notes: why does your tongue look furry?",
-        "hook": "Why does your tongue look furry? Blame thousands of tiny cones.",
+        "hook": "Stick out your tongue. See a white coat?",
         "brief": "Mouth Notes, season 2. Scene 'furry' in anim.py; sources in the scene file and the caption.",
         "topic": "tongue",
         "shape": "mouth_notes",
@@ -2757,12 +2757,13 @@
       },
       "notes": [
         "22 Nov 2026: extend(), four posts a week.",
-        "29 Nov 2026: built in a Claude session (scene furry)."
+        "29 Nov 2026: built in a Claude session (scene furry).",
+        "01 Dec 2026: built in a Claude session (scene furry)."
       ],
       "folder": "2027-02-01_in_mn15",
-      "version": 1,
+      "version": 2,
       "uploaded": false,
-      "hook": "Why does your tongue look furry? Blame thousands of tiny cones.",
+      "hook": "Stick out your tongue. See a white coat?",
       "caption": "Mouth Notes, how it works: why your tongue can look furry.\n\nThe top of your tongue is covered in tiny cones called filiform papillae. They give it its rough texture and carry no taste buds. Normally their tips shed and your saliva carries them away. When that slows, dead cells, food and bacteria collect between them: a coated tongue. Sometimes the cones keep growing, up to 18 millimeters, which is hairy tongue, and it can turn yellow, brown or black. Smoking, coffee, some antibiotics and a dry mouth are common triggers. Both are harmless, and gently brushing or scraping your tongue can help.\n\nThe exception: a white patch that will not scrape off, or one that lasts two weeks, gets checked.\n\nSources: DermNet, Hairy tongue; Medscape, Hairy Tongue; Brigham and Women's Hospital, Coated and hairy tongue; StatPearls, tongue anatomy. Illustration for education, not to scale. Real photo used with permission.\n\nFree, private risk check: oralcheck.org",
       "hashtags": [
         "tongue",
@@ -2808,7 +2809,7 @@
       "status": "built",
       "idea": {
         "title": "Mouth Notes: why your tongue has a map",
-        "hook": "Why does your tongue have a map on it?",
+        "hook": "Does your tongue look like a map?",
         "brief": "Mouth Notes, season 2. Scene 'geo' in anim.py; sources in the scene file and the caption.",
         "topic": "harmless_lookalikes",
         "shape": "mouth_notes",
@@ -2823,12 +2824,13 @@
       },
       "notes": [
         "22 Nov 2026: extend(), four posts a week.",
-        "29 Nov 2026: built in a Claude session (scene geo)."
+        "29 Nov 2026: built in a Claude session (scene geo).",
+        "01 Dec 2026: built in a Claude session (scene geo)."
       ],
       "folder": "2027-02-04_in_mn16",
-      "version": 1,
+      "version": 2,
       "uploaded": false,
-      "hook": "Why does your tongue have a map on it?",
+      "hook": "Does your tongue look like a map?",
       "caption": "Mouth Notes, how it works: geographic tongue.\n\nIn geographic tongue, patches of the top of the tongue lose their tiny cones (filiform papillae). The bare spots look smooth and red, with pale borders, and the map moves: patches heal in one place and appear in another over days and weeks. About 3 in 100 adults have it. It is harmless, and it is not cancer.\n\nIts look-alike, fissured tongue, has deep grooves instead. Also harmless; brushing the top of the tongue keeps food out of the grooves.\n\nWhat is not harmless: a red or white patch that stays in one place for two weeks. That gets checked.\n\nSources: Cleveland Clinic Journal of Medicine, Benign migratory glossitis; worldwide meta-analysis of geographic tongue prevalence (2022); Cleveland Clinic and DermNet, Fissured tongue. Illustration for education, not to scale. Real photo used with permission.\n\nFree, private risk check: oralcheck.org",
       "hashtags": [
         "geographictongue",
@@ -2875,7 +2877,7 @@
       "status": "built",
       "idea": {
         "title": "Mouth Notes: how a biopsy is taken, and where the piece goes",
-        "hook": "What happens to the little piece they take in a biopsy? Let's follow it.",
+        "hook": "Where does your biopsy actually go?",
         "brief": "Mouth Notes, season 2. Scene 'biopsy' in anim.py; sources in the scene file and the caption.",
         "topic": "biopsy",
         "shape": "mouth_notes",
@@ -2890,12 +2892,13 @@
       },
       "notes": [
         "22 Nov 2026: extend(), four posts a week.",
-        "29 Nov 2026: built in a Claude session (scene biopsy)."
+        "29 Nov 2026: built in a Claude session (scene biopsy).",
+        "01 Dec 2026: built in a Claude session (scene biopsy)."
       ],
       "folder": "2027-02-08_in_mn17",
-      "version": 1,
+      "version": 2,
       "uploaded": false,
-      "hook": "What happens to the little piece they take in a biopsy? Let's follow it.",
+      "hook": "Where does your biopsy actually go?",
       "caption": "Mouth Notes, how it works: where a biopsy sample goes.\n\nThe area is numbed and a small piece of the patch is taken. In the lab it is set in a wax block, cut into very thin slices, stained with dye, and examined under a microscope by a pathologist. The question is whether abnormal cells have stayed in the lining, above a thin boundary called the basement membrane (dysplasia: not cancer, but a warning sign), or broken through it into the tissue below (cancer). The report usually reaches your doctor within about ten days.\n\nNo photo and no eye can see that line, which is why a biopsy is the only way to know.\n\nSources: American Cancer Society, Tests for oral cavity and oropharyngeal cancers; National Cancer Institute, Pathology Reports. Illustration for education, not to scale.\n\nFree, private risk check: oralcheck.org",
       "hashtags": [
         "biopsy",
@@ -2941,7 +2944,7 @@
       "status": "built",
       "idea": {
         "title": "Mouth Notes: how HPV hides from your immune system",
-        "hook": "HPV is very good at hiding from your immune system. Here is how.",
+        "hook": "You can have HPV and not know.",
         "brief": "Mouth Notes, season 2. Scene 'hpvhide' in anim.py; sources in the scene file and the caption.",
         "topic": "hpv_is_common",
         "shape": "mouth_notes",
@@ -2956,12 +2959,13 @@
       },
       "notes": [
         "22 Nov 2026: extend(), four posts a week.",
-        "29 Nov 2026: built in a Claude session (scene hpvhide)."
+        "29 Nov 2026: built in a Claude session (scene hpvhide).",
+        "01 Dec 2026: built in a Claude session (scene hpvhide)."
       ],
       "folder": "2027-02-11_in_mn18",
-      "version": 1,
+      "version": 2,
       "uploaded": false,
-      "hook": "HPV is very good at hiding from your immune system. Here is how.",
+      "hook": "You can have HPV and not know.",
       "caption": "Mouth Notes, how it works: how HPV hides.\n\nHPV infects only the cells of a lining and never travels in the blood. It does not burst the cells it infects, so there is little inflammation to raise the alarm, and it can take months for the immune system to notice. Usually it does: 9 in 10 infections clear within two years. When one lasts, it can cause cancer years or even decades later, including at the back of the throat. The vaccine helps because its antibodies catch the virus before it gets inside a cell.\n\nA sore throat, ear pain on one side, or a neck lump that lasts two weeks gets checked.\n\nSources: Stanley, Clinical Microbiology Reviews 2012 (epithelial responses to HPV); CDC, About HPV and Cancers Caused by HPV. Illustration for education, not to scale.\n\nFree, private risk check: oralcheck.org",
       "hashtags": [
         "hpv",
