@@ -1,0 +1,104 @@
+{
+ "fps": 30,
+ "total": 834,
+ "scenes": [
+  {
+   "name": "hook",
+   "from": 0,
+   "dur": 93,
+   "lines": [
+    {
+     "text": "Name a bone in your face. Go.",
+     "file": "voice/mouthful_hook_0.wav",
+     "start": 4,
+     "dur": 72,
+     "at": 0.15
+    }
+   ]
+  },
+  {
+   "name": "answers",
+   "from": 93,
+   "dur": 210,
+   "lines": [
+    {
+     "text": "Everyday answers score a little.",
+     "file": "voice/mouthful_answers_0.wav",
+     "start": 4,
+     "dur": 63,
+     "at": 3.235
+    },
+    {
+     "text": "The real term scores a lot.",
+     "file": "voice/mouthful_answers_1.wav",
+     "start": 77,
+     "dur": 62,
+     "at": 5.638
+    }
+   ]
+  },
+  {
+   "name": "rarer",
+   "from": 303,
+   "dur": 188,
+   "lines": [
+    {
+     "text": "The rarer your answer, the deeper it goes.",
+     "file": "voice/mouthful_rarer_0.wav",
+     "start": 4,
+     "dur": 82,
+     "at": 10.235
+    },
+    {
+     "text": "Points come from what everyone answers.",
+     "file": "voice/mouthful_rarer_1.wav",
+     "start": 95,
+     "dur": 77,
+     "at": 13.253
+    }
+   ]
+  },
+  {
+   "name": "seven",
+   "from": 491,
+   "dur": 111,
+   "lines": [
+    {
+     "text": "Seven prompts a day. Thirty seconds each.",
+     "file": "voice/mouthful_seven_0.wav",
+     "start": 4,
+     "dur": 90,
+     "at": 16.505
+    }
+   ]
+  },
+  {
+   "name": "dayone",
+   "from": 602,
+   "dur": 112,
+   "lines": [
+    {
+     "text": "Mouthful is live. Day one starts today.",
+     "file": "voice/mouthful_dayone_0.wav",
+     "start": 4,
+     "dur": 91,
+     "at": 20.212
+    }
+   ]
+  },
+  {
+   "name": "end",
+   "from": 714,
+   "dur": 120,
+   "lines": [
+    {
+     "text": "Send this to the friend who thinks they know teeth.",
+     "file": "voice/mouthful_end_0.wav",
+     "start": 4,
+     "dur": 88,
+     "at": 23.943
+    }
+   ]
+  }
+ ]
+}

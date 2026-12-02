@@ -1,61 +1,48 @@
-"""Give a rendered Remotion reel its sound: a generated music bed (fal stable-audio, the same model as the other
-reels, about $0.01) and the house sound effects (reel3d.SFX: soft tap, air glide, low settle tone), mixed to -14 LUFS.
+"""Give a rendered Remotion reel its sound: the voice reading each caption (from voice.py, placed at its time) over a
+faint, calm ambient bed (fal stable-audio, no melody, no beat), mixed to -14 LUFS. No music, no sound effects
+(Ian, 2 Dec 2026: "just do it quiet with an audio saying the caption, no music and faint background calm sound").
 
     python3.11 add_audio.py pouch
     python3.11 add_audio.py mouthful
 """
-import json, os, subprocess, sys, tempfile, urllib.request, datetime, pathlib
+import json, subprocess, sys, tempfile, urllib.request, datetime, pathlib
 
 HERE = pathlib.Path(__file__).parent
-sys.path.insert(0, str(HERE.parent))
-import reel3d  # noqa: E402
-
 KEY = next(l.split("=", 1)[1].strip().strip('"') for l in open(HERE.parent / ".env") if l.startswith("FAL_KEY="))
-
-REELS = {
-    "pouch": dict(
-        video="pouch_gums_v3.mp4", total=28.0,
-        prompt=("slow cinematic ambient pad, warm analog texture, subtle low pulse, gentle curiosity, no vocals, "
-                "calm and grounded, medical documentary"),
-        # cuts, camera moves along the section, the sores, the blisters, the ring, the end card
-        events=[("glide", 2.35), ("glide", 4.35), ("glide", 6.9), ("tap", 9.2), ("glide", 12.1), ("tap", 14.0),
-                ("glide", 17.1), ("glide", 21.1), ("tap", 21.85), ("glide", 24.35), ("settle", 24.6)]),
-    "mouthful": dict(
-        video="mouthful_launch.mp4", total=23.0,
-        prompt=("light playful upbeat lo-fi beat, plucky marimba and soft muted claps, warm bass, cheerful puzzle game "
-                "feel but understated, steady tempo, no vocals"),
-        # answers landing on the probe, then each cut, "day one" lands, end card
-        events=[("tap", 2.9), ("tap", 3.9), ("tap", 4.9), ("tap", 5.9), ("tap", 6.9), ("glide", 9.35), ("tap", 10.2),
-                ("glide", 12.85), ("tap", 13.5), ("tap", 13.7), ("tap", 13.9), ("glide", 15.85), ("settle", 16.15),
-                ("glide", 18.85)]),
-}
+VIDEOS = {"pouch": "pouch_gums_v4.mp4", "mouthful": "mouthful_launch_v2.mp4"}
+AMBIENT = ("very quiet calm ambient room tone, soft air and a distant warm pad, no melody, no rhythm, no drums, "
+           "no vocals, still and peaceful")
+AMBIENT_GAIN = 0.12
 
 
-def music(prompt: str, seconds: int, workdir: str) -> str:
-    req = urllib.request.Request("https://fal.run/fal-ai/stable-audio", data=json.dumps({"prompt": prompt, "seconds_total": seconds}).encode(),
+def ambient(seconds: int, out: str) -> str:
+    req = urllib.request.Request("https://fal.run/fal-ai/stable-audio", data=json.dumps({"prompt": AMBIENT, "seconds_total": seconds}).encode(),
                                  headers={"Authorization": f"Key {KEY}", "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=240) as r:
-        url = json.load(r)["audio_file"]["url"]
-    out = os.path.join(workdir, "bed.wav")
-    urllib.request.urlretrieve(url, out)
+        urllib.request.urlretrieve(json.load(r)["audio_file"]["url"], out)
     with open(HERE / "fal_spend.log", "a") as f:
-        f.write(f"{datetime.datetime.utcnow():%Y-%m-%dT%H:%M:%SZ} stable-audio music_{seconds}s est $0.010\n")
+        f.write(f"{datetime.datetime.utcnow():%Y-%m-%dT%H:%M:%SZ} stable-audio ambient_{seconds}s est $0.010\n")
     return out
 
 
 def main(name: str):
-    r = REELS[name]
+    t = json.loads((HERE / "src" / "timing" / f"{name}.json").read_text())
+    total = t["total"] / t["fps"]
+    lines = [l for s in t["scenes"] for l in s["lines"]]
     wd = tempfile.mkdtemp(prefix=f"aud_{name}_")
-    total = r["total"]
-    bed = music(r["prompt"], int(total) + 4, wd)
-    sfx = reel3d._sfx_track(r["events"], total, wd)
-    video = HERE / "out" / r["video"]
-    out = HERE / "out" / r["video"].replace(".mp4", "_audio.mp4")
-    mix = (f"[1:a]atrim=0:{total},volume=0.55,afade=t=in:d=0.6,afade=t=out:st={total - 1.6}:d=1.6,aformat=channel_layouts=stereo[m];"
-           f"[2:a]aformat=channel_layouts=stereo,volume=1.6[s];[m][s]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", bed, "-i", sfx, "-filter_complex", mix,
-                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(total),
-                    "-movflags", "+faststart", str(out)], check=True)
+    bed = ambient(min(47, int(total) + 4), f"{wd}/bed.wav")
+    video = HERE / "out" / VIDEOS[name]
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(video), "-stream_loop", "-1", "-i", bed]
+    parts = [f"[1:a]atrim=0:{total:.3f},volume={AMBIENT_GAIN},afade=t=in:d=1.5,afade=t=out:st={total - 2:.2f}:d=2,aformat=channel_layouts=stereo[bed]"]
+    for k, l in enumerate(lines):
+        cmd += ["-i", str(HERE / "public" / l["file"])]
+        ms = int(l["at"] * 1000)
+        parts.append(f"[{k + 2}:a]adelay={ms}|{ms},aformat=channel_layouts=stereo[v{k}]")
+    labels = "[bed]" + "".join(f"[v{k}]" for k in range(len(lines)))
+    parts.append(f"{labels}amix=inputs={len(lines) + 1}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
+    out = HERE / "out" / VIDEOS[name].replace(".mp4", "_audio.mp4")
+    subprocess.run(cmd + ["-filter_complex", ";".join(parts), "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac",
+                          "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(out)], check=True)
     print("wrote", out)
 
 

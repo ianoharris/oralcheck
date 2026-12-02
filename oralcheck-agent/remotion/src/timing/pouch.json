@@ -1,0 +1,132 @@
+{
+ "fps": 30,
+ "total": 1020,
+ "scenes": [
+  {
+   "name": "hook",
+   "from": 0,
+   "dur": 81,
+   "lines": [
+    {
+     "text": "Pouch under your lip right now?",
+     "file": "voice/pouch_hook_0.wav",
+     "start": 4,
+     "dur": 60,
+     "at": 0.15
+    }
+   ]
+  },
+  {
+   "name": "photo",
+   "from": 81,
+   "dur": 83,
+   "lines": [
+    {
+     "text": "Ever had a sore mouth from one?",
+     "file": "voice/pouch_photo_0.wav",
+     "start": 4,
+     "dur": 62,
+     "at": 2.833
+    }
+   ]
+  },
+  {
+   "name": "sits",
+   "from": 164,
+   "dur": 112,
+   "lines": [
+    {
+     "text": "It sits in one spot, right against your gum.",
+     "file": "voice/pouch_sits_0.wav",
+     "start": 4,
+     "dur": 91,
+     "at": 5.612
+    }
+   ]
+  },
+  {
+   "name": "sores",
+   "from": 276,
+   "dur": 129,
+   "lines": [
+    {
+     "text": "Reported most in studies: sores right where it sits.",
+     "file": "voice/pouch_sores_0.wav",
+     "start": 4,
+     "dur": 104,
+     "at": 9.342
+    }
+   ]
+  },
+  {
+   "name": "also",
+   "from": 405,
+   "dur": 150,
+   "lines": [
+    {
+     "text": "Also reported: dry mouth and blisters on the gums.",
+     "file": "voice/pouch_also_0.wav",
+     "start": 4,
+     "dur": 111,
+     "at": 13.642
+    }
+   ]
+  },
+  {
+   "name": "unknown",
+   "from": 555,
+   "dur": 185,
+   "lines": [
+    {
+     "text": "And cancer? Nobody knows yet.",
+     "file": "voice/pouch_unknown_0.wav",
+     "start": 4,
+     "dur": 74,
+     "at": 18.642
+    },
+    {
+     "text": "Pouches are too new for long-term studies.",
+     "file": "voice/pouch_unknown_1.wav",
+     "start": 87,
+     "dur": 82,
+     "at": 21.4
+    }
+   ]
+  },
+  {
+   "name": "check",
+   "from": 740,
+   "dur": 175,
+   "lines": [
+    {
+     "text": "Check the spot where it sits.",
+     "file": "voice/pouch_check_0.wav",
+     "start": 4,
+     "dur": 56,
+     "at": 24.819
+    },
+    {
+     "text": "A sore that lasts two weeks? Get it looked at.",
+     "file": "voice/pouch_check_1.wav",
+     "start": 69,
+     "dur": 89,
+     "at": 26.981
+    }
+   ]
+  },
+  {
+   "name": "end",
+   "from": 915,
+   "dur": 105,
+   "lines": [
+    {
+     "text": "Send this to the friend who pouches.",
+     "file": "voice/pouch_end_0.wav",
+     "start": 4,
+     "dur": 67,
+     "at": 30.662
+    }
+   ]
+  }
+ ]
+}

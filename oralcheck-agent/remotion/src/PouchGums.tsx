@@ -4,6 +4,12 @@ import {
 } from "remotion";
 import { loadFont as loadSerif } from "@remotion/google-fonts/DMSerifDisplay";
 import { loadFont as loadSans } from "@remotion/google-fonts/SourceSans3";
+import PT from "./timing/pouch.json";
+import { pace, scene, type Timing } from "./timing";
+
+const PTM = PT as Timing;
+const PS = (n: string) => scene(PTM, n);
+const SEGS = ["sits", "sores", "also", "unknown", "check"];
 
 /**
  * Mouth Notes: nicotine pouches and your gums. Silent, captioned.
@@ -171,7 +177,7 @@ const SoreMouth = () => (
   <FadeIn>
     <Still src="pouch_single.jpg" from={1.1} to={1.2} dim={0.8} />
     <AbsoluteFill style={{ padding: "170px 90px" }}>
-      <Words text="Ever had a sore mouth from one?" accent={["sore", "mouth"]} size={104} perWord={3} />
+      <Words text="Ever had a sore mouth from one?" accent={["sore", "mouth"]} size={104} start={PS("photo").lines[0].start} perWord={pace(PS("photo").lines[0])} />
     </AbsoluteFill>
   </FadeIn>
 );
@@ -183,48 +189,55 @@ const SoreMouth = () => (
  */
 const Journey = () => {
   const frame = useCurrentFrame();
+  // The camera path was designed on segments of 112, 130, 150, 110 and 98 frames; the voice sets the real lengths,
+  // so time is remapped segment by segment and the camera stays in step with what is being said.
+  const lens = SEGS.map((n) => PS(n).dur);
+  const B = lens.reduce<number[]>((acc, d) => [...acc, acc[acc.length - 1] + d], [0]);
+  const f = interpolate(frame, B, [0, 112, 242, 392, 502, 600], clamp);
   const keys = [0, 75, 120, 230, 275, 380, 425, 500, 545, 600];
-  const cam = (v: number[]) => interpolate(frame, keys, v, { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const cam = (v: number[]) => interpolate(f, keys, v, { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const L = (n: string, j = 0) => PS(n).lines[j];
+  const sub = (n: string, j: number, before: number) => L(n, j).start + before * pace(L(n, j));
   return (
     <FadeIn>
       <RealSection
         zoom={cam([1.0, 1.06, 2.0, 2.05, 2.3, 2.35, 1.05, 1.07, 1.55, 1.6])}
         fx={cam([540, 540, 545, 545, 528, 528, 540, 540, 540, 540])}
         fy={cam([1000, 1000, 1130, 1130, 990, 990, 1050, 1050, 1130, 1130])}
-        sores={interpolate(frame, [140, 200], [0, 1], clamp)}
-        blisters={interpolate(frame, [285, 330], [0, 1], clamp)}
-        ring={interpolate(frame, [520, 540], [0, 1], clamp)}
+        sores={interpolate(f, [140, 200], [0, 1], clamp)}
+        blisters={interpolate(f, [285, 330], [0, 1], clamp)}
+        ring={interpolate(f, [520, 540], [0, 1], clamp)}
       />
       <TopFade />
-      <AbsoluteFill style={{ opacity: interpolate(frame, [95, 115], [1, 0], clamp) }}>
-        <Labels labels={interpolate(frame, [10, 60], [0, 1], clamp)} />
+      <AbsoluteFill style={{ opacity: interpolate(f, [95, 115], [1, 0], clamp) }}>
+        <Labels labels={interpolate(f, [10, 60], [0, 1], clamp)} />
       </AbsoluteFill>
-      <Sequence name="It sits there"  durationInFrames={112}>
-        <Caption><Words text="It sits in one spot, right against your gum." accent={["gum"]} size={88} /></Caption>
+      <Sequence name="It sits there" from={B[0]} durationInFrames={lens[0]}>
+        <Caption><Words text="It sits in one spot, right against your gum." accent={["gum"]} size={88} start={L("sits").start} perWord={pace(L("sits"))} /></Caption>
       </Sequence>
-      <Sequence name="Sores" from={112} durationInFrames={130}>
+      <Sequence name="Sores" from={B[1]} durationInFrames={lens[1]}>
         <Caption>
-          <Words text="Reported most in studies:" size={52} font={SANS} color={C.soft} perWord={3} />
-          <Words text="Sores right where it sits." start={18} accent={["Sores"]} size={104} />
+          <Words text="Reported most in studies:" size={52} font={SANS} color={C.soft} start={L("sores").start} perWord={pace(L("sores"))} />
+          <Words text="Sores right where it sits." start={sub("sores", 0, 4)} accent={["Sores"]} size={104} perWord={pace(L("sores"))} />
         </Caption>
       </Sequence>
-      <Sequence name="Also reported" from={242} durationInFrames={150}>
+      <Sequence name="Also reported" from={B[2]} durationInFrames={lens[2]}>
         <Caption>
-          <Words text="Also reported:" size={52} font={SANS} color={C.soft} perWord={3} />
-          <Words text="dry mouth and blisters on the gums." start={14} accent={["blisters"]} size={100} />
+          <Words text="Also reported:" size={52} font={SANS} color={C.soft} start={L("also").start} perWord={pace(L("also"))} />
+          <Words text="dry mouth and blisters on the gums." start={sub("also", 0, 2)} accent={["blisters"]} size={100} perWord={pace(L("also"))} />
         </Caption>
       </Sequence>
-      <Sequence name="Unknown" from={392} durationInFrames={110}>
+      <Sequence name="Unknown" from={B[3]} durationInFrames={lens[3]}>
         <Caption>
-          <Words text="And cancer?" size={110} />
-          <Words text="Nobody knows yet." start={22} size={110} accent={["Nobody", "knows", "yet"]} />
-          <Words text="Pouches are too new for long-term studies." start={44} size={54} font={SANS} color={C.soft} perWord={3} />
+          <Words text="And cancer?" size={110} start={L("unknown").start} perWord={pace(L("unknown"))} />
+          <Words text="Nobody knows yet." start={sub("unknown", 0, 2)} size={110} accent={["Nobody", "knows", "yet"]} perWord={pace(L("unknown"))} />
+          <Words text="Pouches are too new for long-term studies." start={L("unknown", 1).start} size={54} font={SANS} color={C.soft} perWord={pace(L("unknown", 1))} />
         </Caption>
       </Sequence>
-      <Sequence name="Check" from={502} durationInFrames={98}>
+      <Sequence name="Check" from={B[4]} durationInFrames={lens[4]}>
         <Caption>
-          <Words text="Check the spot where it sits." size={96} />
-          <Words text="A sore that lasts two weeks? Get it looked at." start={30} size={60} font={SANS} weight={600} color={C.teal} perWord={3} accent={["two", "weeks"]} />
+          <Words text="Check the spot where it sits." size={96} start={L("check").start} perWord={pace(L("check"))} />
+          <Words text="A sore that lasts two weeks? Get it looked at." start={L("check", 1).start} size={60} font={SANS} weight={600} color={C.teal} perWord={pace(L("check", 1))} accent={["two", "weeks"]} />
         </Caption>
       </Sequence>
     </FadeIn>
@@ -234,7 +247,7 @@ const Journey = () => {
 const End = () => (
   <FadeIn>
     <Card>
-      <Words text="Send this to the friend who pouches." size={104} accent={["pouches"]} />
+      <Words text="Send this to the friend who pouches." size={104} accent={["pouches"]} start={PS("end").lines[0].start} perWord={pace(PS("end").lines[0])} />
       <div style={{ display: "flex", flexDirection: "column", gap: 18, fontFamily: SANS, color: C.soft }}>
         <div style={{ fontFamily: SERIF, fontSize: 84, color: C.teal }}>oralcheck.org</div>
         <div style={{ fontSize: 34, lineHeight: 1.35 }}>Source: What is the impact of nicotine pouches on oral health, a systematic review. BMC Oral Health, 2024.</div>
@@ -243,15 +256,17 @@ const End = () => (
   </FadeIn>
 );
 
+export const POUCH_FRAMES = PTM.total;
+
 export const PouchGums: React.FC = () => {
-  const { fps } = useVideoConfig();
+  const j0 = PS("sits").from, jl = SEGS.reduce((n, x) => n + PS(x).dur, 0);
   return (
     <AbsoluteFill style={{ background: C.paper }}>
       <Track name="Scenes">
-        <Sequence name="Hook"  durationInFrames={2.5 * fps}><Hook /></Sequence>
-        <Sequence name="Sore mouth" from={2.5 * fps} durationInFrames={2 * fps}><SoreMouth /></Sequence>
-        <Sequence name="Journey" from={4.5 * fps} durationInFrames={20 * fps}><Journey /></Sequence>
-        <Sequence name="End" from={24.5 * fps} durationInFrames={3.5 * fps}><End /></Sequence>
+        <Sequence name="Hook" durationInFrames={PS("hook").dur}><Hook /></Sequence>
+        <Sequence name="Sore mouth" from={PS("photo").from} durationInFrames={PS("photo").dur}><SoreMouth /></Sequence>
+        <Sequence name="Journey" from={j0} durationInFrames={jl}><Journey /></Sequence>
+        <Sequence name="End" from={PS("end").from} durationInFrames={PS("end").dur}><End /></Sequence>
       </Track>
     </AbsoluteFill>
   );

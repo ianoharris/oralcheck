@@ -1110,10 +1110,10 @@
         "topic": "mouthful_launch",
         "series": "Interactive",
         "media_type": "reel",
-        "brief": "Remotion reel (mouthful_launch_audio.mp4), oralcheck-agent/remotion."
+        "brief": "Remotion reel (mouthful_launch_v2_audio.mp4), oralcheck-agent/remotion."
       },
       "folder": "2026-12-03_in_mouthful",
-      "version": 2,
+      "version": 3,
       "uploaded": false,
       "hook": "Name a bone in your face. Go.",
       "caption": "Mouthful is live, and day one starts today.\n\nSeven prompts about your mouth every day, 30 seconds each. The everyday answer scores a little. The real term, or the answer hardly anyone gives, scores a lot: jawbone is 1 point, mandible is 6. Points come from what everyone answers, so the rarer your answer, the more it is worth.\n\nFree, no sign-up, in English, Spanish and Portuguese. Play today's seven at oralcheck.org/interactive/mouthful and send your score to a friend.",
@@ -1128,6 +1128,7 @@
         "reel.mp4"
       ],
       "notes": [
+        "02 Dec 2026: built with Remotion in a Claude session.",
         "02 Dec 2026: built with Remotion in a Claude session.",
         "02 Dec 2026: built with Remotion in a Claude session."
       ]
@@ -3313,7 +3314,7 @@
       "idea": {
         "title": "Mouth Notes: nicotine pouches and your gums",
         "hook": "Pouch under your lip right now?",
-        "brief": "Remotion reel (pouch_gums_v3_audio.mp4), oralcheck-agent/remotion.",
+        "brief": "Remotion reel (pouch_gums_v4_audio.mp4), oralcheck-agent/remotion.",
         "topic": "nicotine_pouches",
         "shape": "mouth_notes",
         "hook_style": "statement",
@@ -3330,10 +3331,11 @@
         "02 Dec 2026: built with Remotion in a Claude session.",
         "02 Dec 2026: built with Remotion in a Claude session.",
         "02 Dec 2026: built with Remotion in a Claude session.",
+        "02 Dec 2026: built with Remotion in a Claude session.",
         "02 Dec 2026: built with Remotion in a Claude session."
       ],
       "folder": "2027-02-25_in_mn22",
-      "version": 4,
+      "version": 5,
       "uploaded": false,
       "hook": "Pouch under your lip right now?",
       "caption": "Mouth Notes: nicotine pouches and your gums.\n\nA nicotine pouch sits in one spot, between your lip and your gum. A 2024 systematic review of the research found changes in the lining where the pouch sits were common among users. In one study, about half of users reported mouth lesions and more than a third a sore mouth; dry mouth and blisters on the gums were reported too. Pouches are new, so their long-term effects on the mouth, cancer included, are not known yet, and the researchers call it a concern.\n\nIf you use them, check the spot where the pouch sits. A sore or patch that lasts two weeks gets looked at.\n\nSource: What is the impact of nicotine pouches on oral health: a systematic review, BMC Oral Health 2024. Illustration for education, not to scale.\n\nFree, private risk check: oralcheck.org",

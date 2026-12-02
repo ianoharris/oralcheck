@@ -16,7 +16,7 @@ CTA = "\n\nFree, private risk check: oralcheck.org"
 
 REELS = {
     "pouch": dict(
-        id="2027-02-25_in_mn22", file="pouch_gums_v3_audio.mp4", topic="nicotine_pouches", series="Mouth Notes",
+        id="2027-02-25_in_mn22", file="pouch_gums_v4_audio.mp4", topic="nicotine_pouches", series="Mouth Notes",
         title="Mouth Notes: nicotine pouches and your gums", hook="Pouch under your lip right now?",
         caption=("Mouth Notes: nicotine pouches and your gums.\n\n"
                  "A nicotine pouch sits in one spot, between your lip and your gum. A 2024 systematic review of the "
@@ -29,7 +29,7 @@ REELS = {
                  "2024. Illustration for education, not to scale."),
         hashtags=["nicotinepouches", "nicotine", "oralhealth", "mouthnotes", "oralcheck"]),
     "mouthful": dict(
-        id="2026-12-03_in_mouthful", file="mouthful_launch_audio.mp4", topic="mouthful_launch", series="Interactive",
+        id="2026-12-03_in_mouthful", file="mouthful_launch_v2_audio.mp4", topic="mouthful_launch", series="Interactive",
         when=P._at(date(2026, 12, 3), 9), title="Mouthful launch: day one starts today",
         hook="Name a bone in your face. Go.",
         caption=("Mouthful is live, and day one starts today.\n\n"

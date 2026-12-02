@@ -1,6 +1,11 @@
 import type React from "react";
 import { AbsoluteFill, Easing, Sequence, Track, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, Card, EASE, FadeIn, SANS, SERIF, Still, Words, clamp } from "./PouchGums";
+import T from "./timing/mouthful.json";
+import { pace, scene, type Timing } from "./timing";
+
+const TM = T as Timing;
+const S = (n: string) => scene(TM, n);
 
 /**
  * Mouthful launch reel: "day one starts today" (posts Thu 3 Dec 2026, 9:00am CT; Mouthful's Day 1 is 3 Dec).
@@ -50,8 +55,8 @@ const Answers = () => {
     <FadeIn>
       <Card>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <Words text="Everyday answers score a little." size={88} perWord={3} />
-          <Words text="The real term scores a lot." start={4 * every} size={88} perWord={3} accent={["real", "term"]} />
+          <Words text="Everyday answers score a little." size={88} start={S("answers").lines[0].start} perWord={pace(S("answers").lines[0])} />
+          <Words text="The real term scores a lot." start={S("answers").lines[1].start} size={88} perWord={pace(S("answers").lines[1])} accent={["real", "term"]} />
         </div>
         <div style={{ background: "#fbf9f5", border: "1px solid rgba(20,32,31,0.08)", borderRadius: 24, padding: 44, display: "flex", flexDirection: "column", gap: 30 }}>
           <div style={{ fontFamily: SANS, fontSize: 32, color: C.soft }}>Anatomy · prompt 4 of 7</div>
@@ -85,10 +90,10 @@ const Rarer = () => {
   return (
     <FadeIn>
       <Card>
-        <Words text="The rarer your answer, the deeper it goes." size={100} accent={["rarer", "deeper"]} />
+        <Words text="The rarer your answer, the deeper it goes." size={100} start={S("rarer").lines[0].start} perWord={pace(S("rarer").lines[0])} accent={["rarer", "deeper"]} />
         <div style={{ display: "flex", flexDirection: "column", gap: 34 }}>
           <Probe value={interpolate(frame, [20, 70], [0, 10], { ...clamp, easing: EASE })} tone={C.coral} height={34} ticks />
-          <Words text="Points come from what everyone answers." start={40} size={52} font={SANS} color={C.soft} perWord={3} />
+          <Words text="Points come from what everyone answers." start={S("rarer").lines[1].start} size={52} font={SANS} color={C.soft} perWord={pace(S("rarer").lines[1])} />
         </div>
       </Card>
     </FadeIn>
@@ -102,7 +107,7 @@ const Seven = () => {
   return (
     <FadeIn>
       <Card>
-        <Words text="Seven prompts a day. Thirty seconds each." size={96} perWord={3} />
+        <Words text="Seven prompts a day. Thirty seconds each." size={96} start={S("seven").lines[0].start} perWord={pace(S("seven").lines[0])} />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", height: 640, padding: "0 30px" }}>
           {scores.map((v, i) => {
             const k = interpolate(frame, [14 + i * 6, 40 + i * 6], [0, v / 10], { ...clamp, easing: EASE });
@@ -124,13 +129,15 @@ const Seven = () => {
 
 const DayOne = () => {
   const frame = useCurrentFrame();
+  const l = S("dayone").lines[0];
+  const DAY1 = l.start + Math.round(l.dur * 0.42); // "Mouthful is live." is about 42% of the line
   return (
     <FadeIn>
       <AbsoluteFill style={{ background: C.teal, padding: "170px 90px", justifyContent: "center", gap: 36 }}>
         <div style={{ fontFamily: SANS, fontSize: 50, color: "#cfe6e5", opacity: interpolate(frame, [0, 10], [0, 1], clamp) }}>Mouthful is live</div>
         <div style={{ fontFamily: SERIF, fontSize: 170, lineHeight: 0.98, color: C.paper,
-          scale: interpolate(frame, [4, 26], [0.92, 1], { ...clamp, easing: Easing.out(Easing.cubic) }),
-          opacity: interpolate(frame, [4, 14], [0, 1], clamp) }}>Day one starts today.</div>
+          scale: interpolate(frame, [DAY1, DAY1 + 22], [0.92, 1], { ...clamp, easing: Easing.out(Easing.cubic) }),
+          opacity: interpolate(frame, [DAY1, DAY1 + 10], [0, 1], clamp) }}>Day one starts today.</div>
       </AbsoluteFill>
     </FadeIn>
   );
@@ -139,7 +146,7 @@ const DayOne = () => {
 const End = () => (
   <FadeIn>
     <Card>
-      <Words text="Send this to the friend who thinks they know teeth." size={96} accent={["know", "teeth"]} perWord={3} />
+      <Words text="Send this to the friend who thinks they know teeth." size={96} start={S("end").lines[0].start} accent={["know", "teeth"]} perWord={pace(S("end").lines[0])} />
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         <div style={{ fontFamily: SERIF, fontSize: 76, color: C.teal, lineHeight: 1.1 }}>oralcheck.org/<wbr />interactive/mouthful</div>
         <div style={{ fontFamily: SANS, fontSize: 38, color: C.soft }}>Free, no sign-up. English, Español, Português.</div>
@@ -148,17 +155,18 @@ const End = () => (
   </FadeIn>
 );
 
+export const MOUTHFUL_FRAMES = TM.total;
+
 export const MouthfulLaunch: React.FC = () => {
-  const { fps } = useVideoConfig();
   return (
     <AbsoluteFill style={{ background: C.paper }}>
       <Track name="Scenes">
-        <Sequence name="Hook" durationInFrames={2.5 * fps}><Hook /></Sequence>
-        <Sequence name="Answers" from={2.5 * fps} durationInFrames={7 * fps}><Answers /></Sequence>
-        <Sequence name="Rarer" from={9.5 * fps} durationInFrames={3.5 * fps}><Rarer /></Sequence>
-        <Sequence name="Seven" from={13 * fps} durationInFrames={3 * fps}><Seven /></Sequence>
-        <Sequence name="Day one" from={16 * fps} durationInFrames={3 * fps}><DayOne /></Sequence>
-        <Sequence name="End" from={19 * fps} durationInFrames={4 * fps}><End /></Sequence>
+        <Sequence name="Hook" durationInFrames={S("hook").dur}><Hook /></Sequence>
+        <Sequence name="Answers" from={S("answers").from} durationInFrames={S("answers").dur}><Answers /></Sequence>
+        <Sequence name="Rarer" from={S("rarer").from} durationInFrames={S("rarer").dur}><Rarer /></Sequence>
+        <Sequence name="Seven" from={S("seven").from} durationInFrames={S("seven").dur}><Seven /></Sequence>
+        <Sequence name="Day one" from={S("dayone").from} durationInFrames={S("dayone").dur}><DayOne /></Sequence>
+        <Sequence name="End" from={S("end").from} durationInFrames={S("end").dur}><End /></Sequence>
       </Track>
     </AbsoluteFill>
   );
