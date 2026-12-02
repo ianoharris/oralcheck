@@ -545,8 +545,8 @@ Update both together. See `AGENTS.md`.
       Points are set by hand in an answer bank, every answer with a one-line
       fact and a source; streak kept on the device, spoiler-free share text,
       nothing stored. Prototype with one day's seven prompts
-      (`docs/prototypes/mouthful.html`, https://claude.ai/artifact/ the link in
-      the tracker). Needs about 100 prompts and one clinician read before
+      (`docs/prototypes/mouthful.html`,
+      https://claude.ai/artifact/QnhaSpBztrfQLsU6EGuk1x). Needs about 100 prompts and one clinician read before
       launch; could later score from real anonymous answer counts, which would
       mean storing those. **Blocked on Ian:** feedback on both prototypes; which
       minigames next. Then they move into the site (all three languages).
