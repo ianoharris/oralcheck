@@ -1266,6 +1266,7 @@
     "shortVersion": [
       "No se recopila nombre, correo electrónico ni información de identificación",
       "Las respuestas de la evaluación nunca se almacenan: desaparecen cuando cierra la página",
+      "Mouthful cuenta respuestas de forma anónima. El contador de hábitos no guarda nada",
       "Google Analytics registra solo el uso anónimo (páginas visitadas, país, dispositivo)",
       "No se venden ni comparten datos con terceros"
     ],
@@ -1277,6 +1278,10 @@
       {
         "heading": "Sus respuestas de la evaluación permanecen en su dispositivo",
         "body": "Sus respuestas se usan para calcular su resultado y no se almacenan en los servidores del sitio. Nada de lo que ingrese se guarda una vez que finaliza su sesión."
+      },
+      {
+        "heading": "Interactivos: lo que cuenta Mouthful",
+        "body": "Cuando juegas a Mouthful, cada respuesta que el juego acepta suma uno a un recuento anónimo de esa pregunta, para que los puntos reflejen lo rara que es cada respuesta. Solo se cuenta el nombre de la respuesta reconocida, nunca lo que escribiste, y nada que te identifique. El recuento se guarda en Upstash, nuestro proveedor de base de datos. Tu puntuación y tu racha se quedan en tu navegador. El contador de hábitos no envía nada a ninguna parte."
       },
       {
         "heading": "Google Analytics",
@@ -1297,7 +1302,7 @@
     "disclaimerLabel": "Aviso.",
     "disclaimerBody": "OralCheck no es un diagnóstico médico. Es una herramienta educativa. Consulta a un profesional de la salud calificado sobre cualquier síntoma o inquietud.",
     "scoringNote": "La puntuación de riesgo se basa en las guías clínicas de la ACS, el NCI y la Oral Cancer Foundation.",
-    "lastUpdated": "Última actualización: junio de 2026."
+    "lastUpdated": "Última actualización: diciembre de 2026."
   },
   "MethodsMeta": {
     "title": "Metodología de puntuación de riesgo de cáncer oral",
@@ -2209,100 +2214,157 @@
     "home": "Ir al inicio"
   },
   "InteractiveMeta": {
-    "title": "Interactivo",
-    "description": "Mouthful, un juego diario sobre la salud bucal, y un contador de hábitos que suma lo que has fumado y bebido y muestra lo que encontró la investigación."
+    "title": "Interactivos",
+    "description": "Mouthful, un juego diario de salud bucal, y un contador de bebidas, cigarrillos, vapers, tabaco de mascar y bolsitas de nicotina."
   },
   "InteractivePage": {
-    "heading": "Interactivo",
-    "subheading": "Juega una ronda, suma tus hábitos y aprende algo sobre tu boca en el camino. Nada de lo que escribes sale de tu dispositivo.",
-    "back": "Volver a Interactivo",
-    "englishOnly": "Por ahora, Mouthful está en inglés. Sus respuestas deben escribirse para cada idioma, no traducirse.",
-    "mouthfulTag": "Juego diario",
-    "mouthfulBody": "Siete preguntas al día sobre tu boca. Las palabras comunes suman poco; el término real, o la respuesta en la que nadie piensa, suma mucho.",
+    "heading": "Interactivos",
+    "subheading": "Un juego diario y un contador para tus hábitos. Aprende algo sobre tu boca por el camino.",
+    "back": "Volver a Interactivos",
+    "mouthfulTag": "Juego diario, unos 3 minutos",
+    "mouthfulBody": "Siete preguntas al día sobre tu boca, 30 segundos cada una. La palabra de todos los días suma poco; el término real, o la respuesta que casi nadie da, suma mucho.",
     "mouthfulCta": "Jugar las siete de hoy",
-    "habitsTag": "Visualizador",
+    "habitsTag": "Contador de hábitos, unos 2 minutos",
     "habitsTitle": "Contador de hábitos",
-    "habitsBody": "Escribe tu edad y lo que bebes y fumas en una semana. Mira todo lo acumulado hasta hoy y lo que encontró un estudio de más de 26,000 personas para hábitos como los tuyos.",
-    "habitsCta": "Hacer la cuenta"
+    "habitsBody": "Bebidas, cigarrillos, vapers, tabaco de mascar y bolsitas de nicotina, apilados para que los veas. Lo que ha costado, lo que le hace a tu boca y lo que encontró la investigación.",
+    "habitsCta": "Contarlo",
+    "soonTitle": "Lo que viene",
+    "soon": {
+      "drawIt": {
+        "title": "Dibújalo tú",
+        "body": "Adivina cómo ha cambiado un número dibujando tú la línea, y luego mira la real."
+      },
+      "quit": {
+        "title": "Control para dejarlo",
+        "body": "Mueve una fecha para dejarlo y mira qué cambia en tu boca, y cuándo."
+      },
+      "hundred": {
+        "title": "De cada 100 personas",
+        "body": "Cien personas como tú, y a cuántas afecta cada hábito."
+      }
+    }
   },
   "MouthfulMeta": {
     "title": "Mouthful: el juego diario de la boca",
     "description": "Siete preguntas al día sobre tu boca. Cuanto menos obvia la respuesta, más puntos. Gratis y sin cuenta."
   },
   "Mouthful": {
-    "kicker": "Un juego diario de OralCheck",
     "day": "Día {day}",
     "streak": "{count, plural, =0 {Sin racha aún} one {Racha de # día} other {Racha de # días}}",
-    "introTitle": "Nómbralo. Cuanto menos obvio, más vale.",
-    "introBody": "Siete preguntas sobre tu boca, {seconds} segundos cada una, una respuesta por pregunta. Los errores de escritura no importan. Las palabras comunes suman poco. El término real, o la respuesta en la que casi nadie piensa, suma mucho.",
+    "introTitle": "Cuanto menos obvia la respuesta, más puntos",
+    "introBody": "Siete preguntas sobre tu boca, {seconds} segundos cada una, una respuesta por pregunta. Los errores de escritura no importan. La palabra común suma poco; el término real, o la respuesta en la que casi nadie piensa, suma mucho.",
+    "scaleExample": "Si se pide un lugar que revisa el dentista, medido como con una sonda de encías",
+    "exampleTongue": "Lengua",
+    "exampleGingiva": "Gingiva",
+    "exampleOropharynx": "Orofaringe",
+    "start": "Empezar las siete de hoy",
+    "introFoot": "Los puntos salen de lo que responde todo el mundo, así que cuanto más rara tu respuesta, más profundo llega. Las respuestas se cuentan de forma anónima; no se guarda nada sobre ti.",
+    "promptOf": "{n} de {of}",
+    "pointsSoFar": "{total} puntos",
+    "answerLabel": "Tu respuesta",
+    "placeholder": "Escribe una respuesta",
+    "answer": "Responder",
+    "notOnList": "No está en la lista de hoy. Prueba otra.",
+    "timeLeft": "Quedan {s} segundos",
+    "secondsLeft": "{s} s",
+    "timeUp": "Se acabó el tiempo",
     "tier": {
       "common": "Común",
       "good": "Buena",
       "rare": "Rara",
       "deep": "Muy rara"
     },
-    "tierRange": {
-      "common": "1 a 2",
-      "good": "3 a 4",
-      "rare": "5 a 7",
-      "deep": "8 a 10"
-    },
-    "scaleExample": "Si se pide un lugar que revisa el dentista: tongue (lengua) vale 1, gingiva (encía) 7 y oropharynx (orofaringe) 9.",
-    "start": "Empezar las siete de hoy",
-    "introFoot": "Preguntas nuevas cada día. Cada respuesta viene con su significado y su fuente.",
-    "progress": "Pregunta {n} de {of}",
-    "pointsSoFar": "{total} pts",
-    "promptOf": "{n} de {of}",
-    "answerLabel": "Tu respuesta",
-    "placeholder": "Escribe una respuesta",
-    "answer": "Responder",
-    "notOnList": "No está en la lista de hoy. Prueba otra.",
-    "timeUp": "Tiempo",
+    "depth": "{n} de 10",
     "corrected": "(escribiste “{said}”)",
-    "deepest": "La respuesta más rara: {name}, {points} puntos.",
+    "deepest": "La respuesta más rara: {name}, {points} puntos",
     "next": "Siguiente",
     "seeScore": "Ver el puntaje de hoy",
-    "todayScore": "Puntaje del día {day}",
-    "pointsOutOf": "puntos, de un máximo posible de {max}",
+    "todayScore": "Día {day}",
+    "pointsOutOf": "puntos, de {max} posibles",
     "tierCount": "{count} {tier}",
-    "copy": "Copiar mi resultado",
-    "copied": "Copiado.",
-    "copyFallback": "Selecciona el texto de abajo y cópialo.",
+    "chartLabel": "Puntos de cada pregunta, dibujados como una ficha de encías",
     "shareText": "Mouthful, día {day}: {total} puntos, {deep} muy raras, {rare} raras. oralcheck.org/es/interactive/mouthful",
+    "copy": "Copiar resultado",
+    "copied": "Copiado",
+    "copyFallback": "Selecciona el texto de arriba y cópialo",
     "reviewTitle": "Todas las respuestas válidas",
     "youSaid": "Dijiste {name}",
     "noAnswer": "Sin respuesta a tiempo",
     "source": "Fuente: {source}",
-    "comeBack": "Preguntas nuevas mañana.",
+    "comeBack": "Preguntas nuevas mañana",
     "disclaimer": "Mouthful enseña; no diagnostica. Una llaga, mancha o bulto que dura dos semanas debe revisarlo un dentista o un médico.",
     "ctaScreener": "Hacer la evaluación de riesgo de 2 minutos",
-    "ctaHabits": "Probar el contador de hábitos"
+    "ctaMore": "Más interactivos"
   },
   "HabitsMeta": {
-    "title": "Contador de hábitos: tus bebidas y cigarrillos, en números",
-    "description": "Mira cuántas bebidas y cigarrillos llevas hasta hoy, apilados, y lo que encontró un estudio conjunto de 26,000 personas para hábitos como los tuyos."
+    "title": "Contador de hábitos: bebidas, cigarrillos, vapers, tabaco de mascar y bolsitas, contados",
+    "description": "Mira tus bebidas, cigarrillos, vapers, tabaco de mascar o bolsitas de nicotina apilados, lo que han costado, lo que le hacen a tu boca y lo que encontró un estudio de 26.000 personas."
   },
   "Habits": {
-    "kicker": "Visualizador",
-    "title": "Tus hábitos, en números.",
-    "lede": "Escribe tu edad y lo que bebes y fumas en una semana normal. Mira todo lo acumulado hasta hoy y lo que encontró un estudio de más de 26,000 personas para hábitos como los tuyos.",
+    "kicker": "Contador de hábitos",
+    "title": "Tus hábitos, contados",
+    "lede": "Pon tu edad y lo que bebes, fumas, vapeas, mascas o usas en bolsitas en una semana normal. Mira todo el montón, lo que te ha costado, lo que le hace a tu boca y lo que encontró un estudio de más de 26.000 personas.",
     "inputsLabel": "Tus hábitos",
     "inputsTitle": "Tu cuenta",
     "age": "Tu edad",
-    "drinksWeek": "Bebidas por semana",
-    "drinkHint": "Una bebida: una cerveza de 12 oz, una copa de vino de 5 oz o un trago de 1.5 oz.",
-    "startedDrinking": "Empezaste a beber a los",
-    "cigsWeek": "Cigarrillos por semana",
-    "cigHint": "Una cajetilla al día son 140 por semana.",
-    "startedSmoking": "Empezaste a fumar a los",
+    "habit": {
+      "drinks": {
+        "label": "Bebidas por semana",
+        "hint": "Una bebida: una cerveza de 355 ml, una copa de vino de 150 ml o un trago de 45 ml.",
+        "price": "Una bebida",
+        "short": "Bebidas"
+      },
+      "cigs": {
+        "label": "Cigarrillos por semana",
+        "hint": "Una cajetilla al día son 140 a la semana.",
+        "price": "Una cajetilla de 20",
+        "short": "Cigarrillos"
+      },
+      "vapes": {
+        "label": "Vapers terminados por semana",
+        "hint": "Desechables o cápsulas que terminas.",
+        "price": "Un vaper o cápsula",
+        "short": "Vapers"
+      },
+      "dip": {
+        "label": "Latas de tabaco de mascar por semana",
+        "hint": "Tabaco de mascar o rapé, por lata.",
+        "price": "Una lata",
+        "short": "Tabaco de mascar"
+      },
+      "pouches": {
+        "label": "Bolsitas de nicotina por semana",
+        "hint": "Una lata suele traer 20.",
+        "price": "Una lata de 20",
+        "short": "Bolsitas"
+      }
+    },
+    "startedAt": "Empezaste a los",
     "yearsAgo": "{age} ({years} años)",
-    "example": "Un ejemplo: 28 años, una docena de bebidas y media cajetilla por semana.",
+    "prices": "Precios",
+    "example": "Mostrando un ejemplo: 28 años, una docena de bebidas y cinco cigarrillos al día.",
     "startZero": "Empezar desde cero",
-    "private": "Nada de lo que escribes sale de esta página.",
-    "noDrinks": "No hay bebidas en tu cuenta.",
-    "noCigs": "No hay cigarrillos en tu cuenta.",
-    "drinksTotal": "Unas <n>0</n> bebidas hasta hoy.",
-    "canKey": "Cada lata es {unit, plural, =24 {una caja de 24} other {# bebidas}}. Son {cases} cajas de cerveza.",
+    "private": "Nada de lo que pones sale de esta página.",
+    "pileNow": "Tu montón hasta hoy",
+    "pileSixty": "Tu montón a los 60",
+    "viewLabel": "Mostrar el montón",
+    "viewNow": "Hasta hoy",
+    "viewSixty": "A los 60",
+    "empty": "Mueve un control para empezar tu cuenta.",
+    "count": {
+      "drinks": "Unas <n>0</n> bebidas",
+      "cigs": "Unos <n>0</n> cigarrillos",
+      "vapes": "Unos <n>0</n> vapers",
+      "dip": "Unas <n>0</n> latas de tabaco de mascar",
+      "pouches": "Unas <n>0</n> bolsitas de nicotina"
+    },
+    "unit": {
+      "drinks": "Cada lata es {unit, plural, one {una bebida} other {# bebidas}}",
+      "cigs": "Cada cigarrillo es {unit, plural, one {un cigarrillo} other {# cigarrillos}}",
+      "vapes": "Cada vaper es {unit, plural, one {un vaper} other {# vapers}}",
+      "dip": "Cada lata es {unit, plural, one {una lata} other {# latas}}",
+      "pouches": "Cada bolsita es {unit, plural, one {una bolsita} other {# bolsitas}}"
+    },
     "stacked": "Apiladas: {m} m ({ft} pies)",
     "landmark": {
       "liberty": "{x}× la Estatua de la Libertad, del suelo a la antorcha",
@@ -2311,16 +2373,52 @@
       "empire": "{x}× el techo del Empire State"
     },
     "pureAlcohol": "{l} litros de alcohol puro",
-    "cigsTotal": "Unos <n>0</n> cigarrillos hasta hoy.",
-    "packKey": "Cada caja es {unit, plural, =20 {una cajetilla} =200 {un cartón} other {# cigarrillos}}. Son {packs} cajetillas.",
     "endToEnd": "Uno tras otro: {km} km ({mi} mi)",
     "laps": "{n} vueltas a una pista de 400 m",
-    "researchTitle": "Lo que encontró la investigación para hábitos como los tuyos",
+    "spent": "Gastado",
+    "spentNote": "A los precios de tu cuenta. Cámbialos en Precios.",
+    "hours": "Horas en ello",
+    "hoursNote": "{days} días seguidos, contando 6 minutos por cigarrillo y 30 minutos por bolsita",
+    "atAge": "Años hasta hoy",
+    "byAge": "Años a los {age}",
+    "nowNote": "Desde que empezaste",
+    "sixtyNote": "Si nada cambia",
+    "pastSixty": "Tienes más de 60, así que esto es hasta hoy",
+    "mouthTitle": "Lo que le hace a tu boca",
+    "mouth": {
+      "cigs": {
+        "title": "Cigarrillos",
+        "body": "Quienes fuman tienen cerca del doble de riesgo de enfermedad de las encías que quienes no fuman, según los CDC, y el riesgo crece con cuánto y por cuánto tiempo. Fumar también debilita la capacidad de las encías para defenderse y sanar, así que el tratamiento funciona peor.",
+        "heavy": "A tu nivel, más de una cajetilla y media al día: en una encuesta nacional de los CDC, quienes fumaban tanto tenían casi 6 veces el riesgo de enfermedad grave de las encías.",
+        "short": "Cerca del doble de riesgo de enfermedad de las encías, y encías que sanan peor."
+      },
+      "drinks": {
+        "title": "Bebidas",
+        "body": "El alcohol seca la boca, y la saliva es lo que lava y protege los dientes, así que una boca seca trae más caries y problemas de encías. El alcohol también es una causa conocida de cáncer de boca y garganta, y el riesgo sube con cuánto bebes.",
+        "short": "Una boca más seca, más caries y una causa conocida de cáncer de boca y garganta."
+      },
+      "vapes": {
+        "title": "Vapers",
+        "body": "La investigación hasta ahora relaciona el vapeo con inflamación y otros problemas de las encías. Los vapers son más nuevos que la investigación: los efectos a largo plazo en la boca, incluido el cáncer, aún no se conocen.",
+        "short": "Relacionado con inflamación de las encías. Los efectos a largo plazo, incluido el cáncer, aún no se conocen."
+      },
+      "dip": {
+        "title": "Tabaco de mascar",
+        "body": "El tabaco sin humo causa cáncer de boca, según el Instituto Nacional del Cáncer. También causa manchas blancas llamadas leucoplasia donde se coloca, enfermedad de las encías y encías que se retraen.",
+        "short": "Causa cáncer de boca, manchas blancas donde se coloca y encías retraídas."
+      },
+      "pouches": {
+        "title": "Bolsitas de nicotina",
+        "body": "Una revisión de 2024 encontró que los problemas más reportados eran llagas y lesiones donde se pone la bolsita y dolor en la boca, con casos de encías retraídas. Las bolsitas son nuevas: los efectos a largo plazo, incluido el cáncer, aún no se conocen.",
+        "short": "Llagas donde se pone la bolsita. Los efectos a largo plazo, incluido el cáncer, aún no se conocen."
+      }
+    },
+    "researchTitle": "Lo que encontró la investigación para fumar y beber como tú",
     "whoYou": "Para hábitos como los tuyos",
     "whoTapped": "En la casilla que tocaste",
-    "verdict": "{who} ({group}): unas <or>x</or> veces las probabilidades de cáncer de boca, garganta o laringe que tienen las personas que no fuman ni beben.",
-    "verdictBaseline": "{who}: las personas que no fuman ni beben son la base, 1.",
-    "range": "Rango del 95 %: {lo} a {hi}",
+    "verdict": "{who} ({group}): cerca de <or>x</or> las probabilidades de cáncer de boca, garganta o laringe de quienes no fuman ni beben.",
+    "verdictBaseline": "{who}: quienes no fuman ni beben son la referencia, 1.",
+    "range": "Rango del 95%: {lo} a {hi}",
     "group": {
       "never": {
         "never": "sin fumar, sin beber",
@@ -2342,19 +2440,41 @@
     "drinkBand": {
       "never": "Sin beber",
       "light": "Hasta 2 al día",
-      "heavy": "3 o más al día"
+      "heavy": "3+ al día"
     },
     "smokeBand": {
       "never": "Nunca fumó",
-      "some": "Hasta una cajetilla al día",
+      "some": "Hasta una cajetilla",
       "pack": "Más de una cajetilla"
     },
-    "cellLabel": "{s}, {d}: unas {v} veces las probabilidades",
-    "multiply": "Toca cualquier casilla para leerla. Fumar y beber se multiplican: mucho de ambos da unas 14 veces, mucho más que 4 más 2.",
-    "caveat": "El estudio agrupa a las personas por cuánto consumen al día, no por cuántos años, así que los años hacen crecer tu montón pero no cambian este número. Es un promedio de grupo, no tu riesgo personal, y no es un diagnóstico. Menos de una bebida al día se coloca en el grupo más cercano, hasta 2 al día.",
-    "ctaScreener": "Hacer la evaluación completa de 2 minutos",
-    "ctaMouthful": "Jugar Mouthful",
-    "sourceNote": "Fuente: Hashibe y colegas, Cancer Epidemiology, Biomarkers and Prevention 2009, un análisis conjunto de 17 estudios ({cases} personas con cáncer de cabeza y cuello, {controls} sin él), tabla 3, ajustado por edad, sexo, educación, raza y centro del estudio. Allí una bebida tiene 15.6 mL de alcohol, cerca de una bebida estándar de EE. UU.; los grupos de tabaco incluyen puros, pipas y tabaco sin humo. Las alturas y longitudes suponen una lata de 4.83 pulgadas (12.3 cm) y un cigarrillo de 84 mm.",
-    "readPaper": "Leer el artículo"
+    "cellLabel": "{s}, {d}: cerca de {v} veces las probabilidades",
+    "multiply": "Toca cualquier casilla para leerla. Fumar y beber se multiplican: mucho de ambos da cerca de 14, mucho más que 4 más 2.",
+    "caveat": "Esta tabla cubre solo cigarrillos y bebidas. El estudio agrupa por cuánto al día, no por cuántos años, así que los años hacen crecer tu montón pero no cambian este número. Es un promedio de grupo, no tu riesgo personal ni un diagnóstico. Menos de una bebida al día se coloca en el grupo más cercano, hasta 2 al día.",
+    "ctaScreener": "Haz la prueba completa de 2 minutos",
+    "ctaMore": "Más interactivos",
+    "sourceNote": "Fuente: Hashibe y colegas, Cancer Epidemiology, Biomarkers and Prevention 2009, un análisis conjunto de 17 estudios ({cases} personas con cáncer de cabeza y cuello, {controls} sin él), tabla 3, ajustado por edad, sexo, educación, raza y centro. Una bebida allí es 15,6 mL de alcohol, cerca de una bebida estándar de EE. UU.; los grupos de tabaco incluyen puros, pipas y tabaco sin humo. Alturas y longitudes suponen una lata de 12,3 cm y un cigarrillo de 84 mm. Los precios son ejemplos redondos que puedes cambiar.",
+    "readPaper": "Leer el estudio",
+    "stepsLabel": "Pasos",
+    "step": {
+      "tab": "Tu cuenta",
+      "pile": "Tu montón",
+      "mouth": "Tu boca",
+      "research": "La investigación"
+    },
+    "pickTitle": "¿Qué hay en tu cuenta?",
+    "pickHint": "Toca todo lo que usas y luego pon cuánto en una semana normal",
+    "next": {
+      "tab": "Contarlo",
+      "pile": "Lo que le hace a tu boca",
+      "mouth": "Lo que encontró la investigación"
+    },
+    "needOne": "Elige al menos un hábito para contar",
+    "edit": "Cambiar mi cuenta",
+    "back": "Atrás",
+    "more": "Más y fuentes",
+    "pileSwitch": "Mostrar el montón de",
+    "noGridHabits": "Este estudio contó solo cigarrillos y bebidas, así que los hábitos de tu cuenta no están en esta tabla.",
+    "caveatTitle": "Sobre estos números",
+    "startOver": "Empezar de nuevo"
   }
 }

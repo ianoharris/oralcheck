@@ -559,8 +559,29 @@ Update both together. See `AGENTS.md`.
       on phone and desktop, light and dark, no errors. **Still to do:** grow the
       Mouthful bank to about 100 questions and get one clinician read; set its
       day 1 to the launch date (`EPOCH` in `src/lib/mouthful/bank.ts`, now 1
-      Dec). **Blocked on Ian:** review locally, then say push; the Instagram post
-      for each (on the tracker).
+      Dec). **Redone 2 Dec (Ian: make the habit counter more impactful, unslop
+      both pages with heydamir/unslop by Damir Sokolovsky, CC BY 4.0, translate Mouthful, score from real
+      answers):** Mouthful now has Spanish and Portuguese answer banks
+      (`bank.es.ts`, `bank.pt.ts`) and scores from real anonymous answer
+      counts (`/api/mouthful`, Upstash), blended with the hand-set points as a
+      2,000-player baseline so a common answer is never rare with few players;
+      until the store exists it uses the hand-set points. Ian decided: no
+      clinician read for Mouthful ("it's a game"), day 1 does not matter. The
+      habit counter now covers drinks, cigarettes, vapes, dip and nicotine
+      pouches, each drawn as the real object, with money spent, hours, a "by
+      60" view and a sourced "what it does to your mouth" line per habit
+      (cancer named only for smoking, drinking and dip; vapes and pouches say
+      long-term effects are not known yet). Both pages unslopped, with a
+      periodontal probe as Mouthful's signature. Ian, 2 Dec: the counter was
+      too vertical, so it is now four steps (your tab, your pile one habit at
+      a time, your mouth in one line each, the research). `/interactive` is a
+      chooser with the three next ideas listed as coming next. Privacy page
+      updated for the anonymous answer counts. Before/after screenshots in
+      `docs/unslop-compare/`. **Blocked on Ian:** create the Upstash store
+      (Vercel, Storage, Upstash for Redis, connect to the project; the env vars
+      appear by themselves); review locally, then say push; the Instagram post
+      for each (on the tracker). **Next (Ian, 2 Dec):** "you draw it" charts,
+      the quit slider, and "out of 100 people", after these two are done.
 
 - [ ] **Bring visitors back (Ian, 1 Dec 2026; superseded the same day by the
       new-concept item above, Ian: not this).** 77% of visitors leave before a

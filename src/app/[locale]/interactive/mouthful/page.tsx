@@ -18,7 +18,6 @@ export default async function MouthfulPage({ params }: Props) {
   return (
     <div className="max-w-3xl mx-auto px-5 py-10 sm:py-14 flex flex-col gap-6">
       <Link href="/interactive" className="text-sm font-semibold text-brand hover:text-brand-dark self-start">{t("back")}</Link>
-      {locale !== "en" && <p className="rounded-2xl bg-warm-dim px-4 py-3 text-sm text-ink-soft">{t("englishOnly")}</p>}
       <Mouthful />
     </div>
   );

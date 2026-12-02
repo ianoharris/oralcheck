@@ -58,3 +58,48 @@ export const LANDMARKS: { key: string; meters: number }[] = [
   { key: "eiffel", meters: 330 },
   { key: "empire", meters: 381 },
 ];
+
+/* ---------------- The five habits the counter takes ---------------- */
+
+export type HabitKind = "drinks" | "cigs" | "vapes" | "dip" | "pouches";
+export const HABITS: HabitKind[] = ["drinks", "cigs", "vapes", "dip", "pouches"];
+
+/**
+ * Per habit: slider range (per week), default price per unit (the person can change it; these are round example
+ * prices, not claims), what one unit is, minutes per use where a typical figure exists (stated on the page as an
+ * assumption), and the pile units (one drawn object stands for this many, chosen so the pile stays readable).
+ */
+export const HABIT_SPEC: Record<HabitKind, { max: number; step: number; price: number; perPrice: number; minutes: number | null; units: number[] }> = {
+  drinks: { max: 70, step: 1, price: 3, perPrice: 1, minutes: null, units: [1, 6, 24, 120, 240, 1200] },
+  cigs: { max: 420, step: 5, price: 9, perPrice: 20, minutes: 6, units: [1, 5, 20, 100, 200, 1000, 2000] },
+  vapes: { max: 14, step: 1, price: 8, perPrice: 1, minutes: null, units: [1, 2, 5, 10, 25] },
+  dip: { max: 14, step: 1, price: 6, perPrice: 1, minutes: null, units: [1, 2, 5, 10, 25] },
+  pouches: { max: 280, step: 5, price: 6, perPrice: 20, minutes: 30, units: [1, 5, 20, 100, 200, 1000] },
+};
+
+/**
+ * What each habit does to the mouth, kept to what the named source says. Smokeless tobacco is the only one besides
+ * smoking and drinking with an established oral cancer link; vapes and pouches say plainly that long-term effects,
+ * cancer included, are not known yet.
+ */
+export const MOUTH_SOURCES: Record<HabitKind, { name: string; url: string }[]> = {
+  cigs: [
+    { name: "CDC, Smoking, Gum Disease, and Tooth Loss", url: "https://www.cdc.gov/tobacco/campaign/tips/diseases/periodontal-gum-disease.html" },
+    { name: "CDC, Chronic Disease Notes and Reports (1988 to 1994 national survey: heavy smokers and serious gum disease)", url: "https://webharvest.gov/peth04/20041025223004/http:/www.cdc.gov/nccdphp/cdnr/cdnr_fall0111.htm" },
+  ],
+  drinks: [
+    { name: "NIDCR (NIH), Dry Mouth", url: "https://www.nidcr.nih.gov/health-info/dry-mouth" },
+    { name: "National Cancer Institute, Alcohol and Cancer Risk", url: "https://www.cancer.gov/about-cancer/causes-prevention/risk/alcohol/alcohol-fact-sheet" },
+  ],
+  dip: [{ name: "National Cancer Institute, Smokeless Tobacco and Cancer", url: "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/smokeless-fact-sheet" }],
+  vapes: [
+    { name: "Yang et al., systematic review of e-cigarettes and oral health, 2020", url: "https://pubmed.ncbi.nlm.nih.gov/32043402/" },
+    { name: "CDC, Health Effects of Vaping", url: "https://www.cdc.gov/tobacco/e-cigarettes/health-effects.html" },
+  ],
+  pouches: [
+    { name: "What is the impact of nicotine pouches on oral health: a systematic review, BMC Oral Health 2024", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11297755/" },
+  ],
+};
+
+/** CDC: smoking more than a pack and a half a day went with almost 6 times the risk of serious gum disease. */
+export const HEAVY_SMOKING_PER_DAY = 30;

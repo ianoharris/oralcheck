@@ -408,6 +408,12 @@ account (which would tank completion), and it very likely puts the tool outside
 "human subjects research" for IRB purposes, because no data about a living
 individual is ever obtained.
 
+One exception, since December 2026: **Mouthful** counts which answers people
+give, so points can follow how rare an answer really is. It adds one to a tally
+for the matched answer's name (never what was typed, nothing about the person),
+kept with Upstash. The screener and the habit counter still send nothing. The
+privacy page says this.
+
 ### 6.8 Why the product is still called a "risk screener"
 
 Strictly, it's a risk-assessment questionnaire. But "screener" is accurate on the
@@ -489,27 +495,33 @@ either baked in at build time or computed in the visitor's browser.
 **The Interactive section** holds the two things people can play with.
 
 - **Mouthful** asks seven questions a day ("name a part of the tongue"), 30
-  seconds each. Every answer it accepts has a score set by hand for how rarely
-  people would say it: the everyday word is worth 1 or 2, the medical term or the
-  answer most people forget is worth up to 10 ("tongue" 1, "gingiva" 7,
-  "retromolar trigone" 10). It forgives typos and extra words, and says what it
-  corrected. After each answer it shows a one-line fact; at the end, every
-  accepted answer with its source. The scores and streak live only on the
-  visitor's phone, so the "stores nothing" promise holds. The questions and
-  answers are in `src/lib/mouthful/bank.ts`; it launched with 28 questions, four
-  days' worth, which then repeat, and needs about 100 and one clinician read. It
-  is English only, because accepted answers have to be written for each
-  language, not translated. The scores are guesses at rarity, the same way the
-  game it is modelled on (Krillion) builds its answer bank; scoring from what
-  players actually type would mean storing answers.
-- **The habit counter** takes age and drinks and cigarettes a week, piles up
-  the total so far as cans and packs, and shows the odds for that habit group
-  from one table: the INHANCE pooled analysis (Hashibe 2009, table 3), 1 for
-  neither up to about 14 for heavy both. The figures are in
-  `src/lib/habitOdds.ts` with the source. If asked: it shows odds for a group,
-  not anyone's personal risk; the study groups by how much a day, not how many
-  years, so years grow the pile but not the number; and it has no category for
-  under one drink a day, so light drinking is put in "up to 2 a day".
+  seconds each, in English, Spanish and Portuguese. Every answer it accepts
+  scores 1 to 10 for how rarely people say it: the everyday word is worth 1 or
+  2, the medical term or the forgotten answer up to 10 ("tongue" 1, "gingiva"
+  7). The points start from hand-set guesses and move toward what players
+  actually answer, counted anonymously; the guesses count as if 2,000 people had
+  already played, so a handful of early players cannot make "tongue" rare. Until
+  the answer store is set up in Vercel, it uses the guesses alone. It forgives
+  typos and extra words and says what it corrected. Its look is built around a
+  periodontal probe, the thin marked instrument a hygienist uses: it is the
+  timer, it shows each answer's points, and the final score is a row of probes
+  like a gum chart. The questions are in `src/lib/mouthful/bank.ts` (English)
+  with `bank.es.ts` and `bank.pt.ts` for the other languages; 28 questions for
+  now. Ian decided it needs no clinician read: it is a game.
+- **The habit counter** is four short steps. First you pick what is on your
+  tab (drinks, cigarettes, vapes, dip, nicotine pouches) and how much a week.
+  Then the pile, one habit at a time, each drawn as the real object, so far or
+  by 60, with money spent (prices are round examples the visitor can change)
+  and hours (assuming 6 minutes a cigarette and 30 a pouch). Then one line per
+  habit on what it does to the mouth, each with its source behind "more".
+  Cancer is named only where the evidence is settled: smoking, drinking and
+  smokeless tobacco. For vapes and pouches it says plainly that long-term
+  effects, cancer included, are not known yet. Last, the odds grid from the
+  INHANCE pooled analysis (Hashibe 2009, table 3), 1 for neither up to about 14
+  for heavy both, which covers cigarettes and drinks only. Figures and sources
+  are in `src/lib/habitOdds.ts`. If asked: the grid is odds for a group, not
+  anyone's personal risk; it groups by how much a day, not how many years; and
+  under one drink a day is put in "up to 2 a day".
 
 `/methods` is the most important page on the site. It's what a sceptical
 clinician reads before deciding whether to take you seriously.

@@ -6,11 +6,12 @@
  * carries a short fact, and every prompt names the source its facts were checked against. Facts must stay inside
  * what the named source says; epidemiology figures follow src/lib/seerStats.ts.
  *
- * English only for now: the accepted spellings would need writing per language, not translating.
+ * Spanish and Portuguese live in bank.es.ts and bank.pt.ts, merged on top by localize.ts.
  *
  * Days rotate through PROMPTS seven at a time, so the bank needs 7 more prompts for every extra day before repeats.
  */
-export type MouthfulAnswer = { accept: string[]; points: number; name: string; fact?: string };
+/** `key` is the English name, set by localize(); the tally counts answers by it. */
+export type MouthfulAnswer = { accept: string[]; points: number; name: string; fact?: string; key?: string };
 export type MouthfulPrompt = { id: string; topic: string; prompt: string; source: string; answers: MouthfulAnswer[] };
 
 const A = (accept: string[], points: number, name: string, fact?: string): MouthfulAnswer => ({ accept, points, name, fact });

@@ -1266,6 +1266,7 @@
     "shortVersion": [
       "No name, email, or identifying information collected",
       "Screener answers are never stored. They disappear when you close the page",
+      "Mouthful counts answers, anonymously. The habit counter stores nothing",
       "Google Analytics tracks anonymous usage only (pages visited, country, device)",
       "No data is sold or shared with third parties"
     ],
@@ -1277,6 +1278,10 @@
       {
         "heading": "Screener answers stay on your device",
         "body": "Your answers are used to calculate your result and are not stored on our servers. Nothing you enter is saved after your session ends."
+      },
+      {
+        "heading": "Interactive: what Mouthful counts",
+        "body": "When you play Mouthful, each answer the game accepts adds one to an anonymous tally for that prompt, so the points can reflect how rare each answer really is. Only the name of the matched answer is counted, never what you typed, and nothing that identifies you. The tally is kept with Upstash, our database provider. Your score and streak stay in your own browser. The habit counter sends nothing anywhere."
       },
       {
         "heading": "Google Analytics",
@@ -1297,7 +1302,7 @@
     "disclaimerLabel": "Disclaimer.",
     "disclaimerBody": "OralCheck is not a medical diagnosis. It is an educational tool. Consult a qualified clinician about any symptom or concern.",
     "scoringNote": "Risk scoring informed by ACS, NCI, and Oral Cancer Foundation clinical guidelines.",
-    "lastUpdated": "Last updated June 2026."
+    "lastUpdated": "Last updated December 2026."
   },
   "MethodsMeta": {
     "title": "Oral Cancer Risk Scoring Methodology",
@@ -2210,99 +2215,156 @@
   },
   "InteractiveMeta": {
     "title": "Interactive",
-    "description": "Mouthful, a daily oral health naming game, and a habit counter that piles up what you have smoked and drunk and shows what the research found."
+    "description": "Mouthful, a daily oral health naming game, and a habit counter for drinks, cigarettes, vapes, dip and nicotine pouches."
   },
   "InteractivePage": {
     "heading": "Interactive",
-    "subheading": "Play a round, count up your habits, learn something about your mouth on the way. Nothing you enter leaves your device.",
+    "subheading": "A daily game and a counter for your habits. Learn something about your mouth on the way.",
     "back": "Back to Interactive",
-    "englishOnly": "Mouthful is in English for now. Its answers have to be written for each language, not translated.",
-    "mouthfulTag": "Daily game",
-    "mouthfulBody": "Seven prompts a day about your mouth. Everyday words score a little; the real term, or the answer nobody thinks of, scores a lot.",
+    "mouthfulTag": "Daily game, about 3 minutes",
+    "mouthfulBody": "Seven prompts a day about your mouth, 30 seconds each. The everyday word scores a little; the real term, or the answer hardly anyone gives, scores a lot.",
     "mouthfulCta": "Play today's seven",
-    "habitsTag": "Visualizer",
+    "habitsTag": "Habit counter, about 2 minutes",
     "habitsTitle": "Habit counter",
-    "habitsBody": "Put in your age and what you drink and smoke in a week. See the whole pile so far, then what a study of more than 26,000 people found for habits like yours.",
-    "habitsCta": "Count it up"
+    "habitsBody": "Drinks, cigarettes, vapes, dip and nicotine pouches, piled up so you can see them. What it has cost, what it does to your mouth, and what the research found.",
+    "habitsCta": "Count it up",
+    "soonTitle": "Coming next",
+    "soon": {
+      "drawIt": {
+        "title": "You draw it",
+        "body": "Guess how a number has changed by drawing the line yourself, then see the real one."
+      },
+      "quit": {
+        "title": "Quit slider",
+        "body": "Slide a quit date and watch what changes for your mouth, and when."
+      },
+      "hundred": {
+        "title": "Out of 100 people",
+        "body": "A hundred people like you, and how many each habit affects."
+      }
+    }
   },
   "MouthfulMeta": {
     "title": "Mouthful: the daily mouth game",
     "description": "Seven prompts a day about your mouth. The less obvious the answer, the more it scores. Free, no account."
   },
   "Mouthful": {
-    "kicker": "A daily game by OralCheck",
     "day": "Day {day}",
     "streak": "{count, plural, =0 {No streak yet} one {# day streak} other {# day streak}}",
-    "introTitle": "Name it. The less obvious, the more it's worth.",
-    "introBody": "Seven prompts about your mouth, {seconds} seconds each, one answer per prompt. Typos are fine. Everyday words score a little. The real term, or the answer most people never think of, scores a lot.",
+    "introTitle": "The less obvious the answer, the more it scores",
+    "introBody": "Seven prompts about your mouth, {seconds} seconds each, one answer per prompt. Typos are fine. The everyday word scores a little; the real term, or the answer most people never think of, scores a lot.",
+    "scaleExample": "Asked for a place a dentist checks, measured like a gum probe",
+    "exampleTongue": "Tongue",
+    "exampleGingiva": "Gingiva",
+    "exampleOropharynx": "Oropharynx",
+    "start": "Start today's seven",
+    "introFoot": "Points come from what everyone answers, so the rarer your answer, the deeper it goes. Answers are counted anonymously; nothing about you is stored.",
+    "promptOf": "{n} of {of}",
+    "pointsSoFar": "{total} points",
+    "answerLabel": "Your answer",
+    "placeholder": "Type an answer",
+    "answer": "Answer",
+    "notOnList": "Not on today's list. Try another.",
+    "timeLeft": "{s} seconds left",
+    "secondsLeft": "{s} s",
+    "timeUp": "Out of time",
     "tier": {
       "common": "Common",
       "good": "Good",
       "rare": "Rare",
       "deep": "Deep cut"
     },
-    "tierRange": {
-      "common": "1 to 2",
-      "good": "3 to 4",
-      "rare": "5 to 7",
-      "deep": "8 to 10"
-    },
-    "scaleExample": "Asked for a place a dentist checks: tongue is 1, gingiva is 7, oropharynx is 9.",
-    "start": "Start today's seven",
-    "introFoot": "New prompts every day. Every answer comes with what it means and where it's from.",
-    "progress": "Prompt {n} of {of}",
-    "pointsSoFar": "{total} pts",
-    "promptOf": "{n} of {of}",
-    "answerLabel": "Your answer",
-    "placeholder": "Type an answer",
-    "answer": "Answer",
-    "notOnList": "Not on today's list. Try another.",
-    "timeUp": "Time",
+    "depth": "{n} out of 10",
     "corrected": "(you typed “{said}”)",
-    "deepest": "Deepest answer: {name}, {points} points.",
+    "deepest": "Deepest answer: {name}, {points} points",
     "next": "Next",
     "seeScore": "See today's score",
-    "todayScore": "Day {day} score",
-    "pointsOutOf": "points, out of a deepest possible {max}",
+    "todayScore": "Day {day}",
+    "pointsOutOf": "points, out of {max} possible",
     "tierCount": "{count} {tier}",
-    "copy": "Copy my result",
-    "copied": "Copied.",
-    "copyFallback": "Select the text below and copy it.",
+    "chartLabel": "Points for each prompt, drawn like a gum chart",
     "shareText": "Mouthful, day {day}: {total} points, {deep} deep cuts, {rare} rare. oralcheck.org/interactive/mouthful",
+    "copy": "Copy result",
+    "copied": "Copied",
+    "copyFallback": "Select the text above and copy it",
     "reviewTitle": "Every answer that counted",
     "youSaid": "You said {name}",
     "noAnswer": "No answer in time",
     "source": "Source: {source}",
-    "comeBack": "New prompts tomorrow.",
+    "comeBack": "New prompts tomorrow",
     "disclaimer": "Mouthful teaches; it does not diagnose. A sore, patch or lump that lasts two weeks gets checked by a dentist or doctor.",
     "ctaScreener": "Take the 2-minute risk check",
-    "ctaHabits": "Try the habit counter"
+    "ctaMore": "More interactive"
   },
   "HabitsMeta": {
-    "title": "Habit counter: your drinks and cigarettes, counted",
-    "description": "See how many drinks and cigarettes you have had so far, piled up, and what a pooled study of 26,000 people found for habits like yours."
+    "title": "Habit counter: drinks, cigarettes, vapes, dip and pouches, counted",
+    "description": "See your drinks, cigarettes, vapes, dip or nicotine pouches piled up, what they have cost, what they do to your mouth, and what a study of 26,000 people found."
   },
   "Habits": {
-    "kicker": "Visualizer",
-    "title": "Your habits, counted.",
-    "lede": "Put in your age and what you drink and smoke in a usual week. See the whole pile so far, then what a study of more than 26,000 people found for habits like yours.",
+    "kicker": "Habit counter",
+    "title": "Your habits, counted",
+    "lede": "Put in your age and what you drink, smoke, vape, dip or pouch in a usual week. See the whole pile, what it has cost, what it does to your mouth, and what a study of more than 26,000 people found.",
     "inputsLabel": "Your habits",
     "inputsTitle": "Your tab",
     "age": "Your age",
-    "drinksWeek": "Drinks a week",
-    "drinkHint": "One drink: a 12 oz beer, a 5 oz glass of wine or a 1.5 oz shot.",
-    "startedDrinking": "Started drinking at",
-    "cigsWeek": "Cigarettes a week",
-    "cigHint": "A pack a day is 140 a week.",
-    "startedSmoking": "Started smoking at",
+    "habit": {
+      "drinks": {
+        "label": "Drinks a week",
+        "hint": "One drink: a 12 oz beer, a 5 oz glass of wine or a 1.5 oz shot.",
+        "price": "One drink",
+        "short": "Drinks"
+      },
+      "cigs": {
+        "label": "Cigarettes a week",
+        "hint": "A pack a day is 140 a week.",
+        "price": "A pack of 20",
+        "short": "Cigarettes"
+      },
+      "vapes": {
+        "label": "Vapes finished a week",
+        "hint": "Disposables or pods you go through.",
+        "price": "One vape or pod",
+        "short": "Vapes"
+      },
+      "dip": {
+        "label": "Tins of dip a week",
+        "hint": "Chewing tobacco or snuff, by the tin.",
+        "price": "One tin",
+        "short": "Dip"
+      },
+      "pouches": {
+        "label": "Nicotine pouches a week",
+        "hint": "A can usually holds 20.",
+        "price": "A can of 20",
+        "short": "Pouches"
+      }
+    },
+    "startedAt": "Started at",
     "yearsAgo": "{age} ({years} yrs)",
-    "example": "Showing an example: 28, a dozen drinks and half a pack a week.",
+    "prices": "Prices",
+    "example": "Showing an example: 28, a dozen drinks and five cigarettes a day.",
     "startZero": "Start from zero",
     "private": "Nothing you enter leaves this page.",
-    "noDrinks": "No drinks on your tab.",
-    "noCigs": "No cigarettes on your tab.",
-    "drinksTotal": "About <n>0</n> drinks so far.",
-    "canKey": "Each can is {unit, plural, =24 {one case of 24} other {# drinks}}. That is {cases} cases of beer.",
+    "pileNow": "Your pile so far",
+    "pileSixty": "Your pile by 60",
+    "viewLabel": "Show the pile",
+    "viewNow": "So far",
+    "viewSixty": "By 60",
+    "empty": "Move a slider to start your tab.",
+    "count": {
+      "drinks": "About <n>0</n> drinks",
+      "cigs": "About <n>0</n> cigarettes",
+      "vapes": "About <n>0</n> vapes",
+      "dip": "About <n>0</n> tins of dip",
+      "pouches": "About <n>0</n> nicotine pouches"
+    },
+    "unit": {
+      "drinks": "Each can is {unit, plural, one {one drink} other {# drinks}}",
+      "cigs": "Each cigarette is {unit, plural, one {one cigarette} other {# cigarettes}}",
+      "vapes": "Each vape is {unit, plural, one {one vape} other {# vapes}}",
+      "dip": "Each tin is {unit, plural, one {one tin} other {# tins}}",
+      "pouches": "Each pouch is {unit, plural, one {one pouch} other {# pouches}}"
+    },
     "stacked": "Stacked: {m} m ({ft} ft)",
     "landmark": {
       "liberty": "{x}× the Statue of Liberty, ground to torch",
@@ -2311,11 +2373,47 @@
       "empire": "{x}× the Empire State Building's roof"
     },
     "pureAlcohol": "{l} liters of pure alcohol",
-    "cigsTotal": "About <n>0</n> cigarettes so far.",
-    "packKey": "Each box is {unit, plural, =20 {one pack} =200 {one carton} other {# cigarettes}}. That is {packs} packs.",
     "endToEnd": "End to end: {km} km ({mi} mi)",
     "laps": "{n} laps of a 400 m track",
-    "researchTitle": "What the research found for habits like yours",
+    "spent": "Spent",
+    "spentNote": "At the prices on your tab. Change them under Prices.",
+    "hours": "Hours of it",
+    "hoursNote": "{days} days straight, counting 6 minutes a cigarette and 30 minutes a pouch",
+    "atAge": "Years of it so far",
+    "byAge": "Years by {age}",
+    "nowNote": "Since your earliest start",
+    "sixtyNote": "If nothing changes",
+    "pastSixty": "You are past 60, so this is so far",
+    "mouthTitle": "What it does to your mouth",
+    "mouth": {
+      "cigs": {
+        "title": "Cigarettes",
+        "body": "People who smoke have about twice the risk of gum disease of people who don't, says the CDC, and the risk grows with how much and how long. Smoking also weakens the gums' ability to fight infection and heal, so gum treatment works less well.",
+        "heavy": "At your level, more than a pack and a half a day: in a national CDC survey, people who smoked that much had almost 6 times the risk of serious gum disease.",
+        "short": "About twice the risk of gum disease, and gums that heal worse."
+      },
+      "drinks": {
+        "title": "Drinks",
+        "body": "Alcohol dries the mouth, and saliva is what washes and protects your teeth, so a dry mouth means more decay and gum trouble. Alcohol is also a known cause of mouth and throat cancer, and the risk climbs with how much you drink.",
+        "short": "A drier mouth, more decay, and a known cause of mouth and throat cancer."
+      },
+      "vapes": {
+        "title": "Vapes",
+        "body": "Research so far links vaping to gum inflammation and other gum problems. Vapes are newer than the research on them: the long-term effects on your mouth, cancer included, are not known yet.",
+        "short": "Linked to gum inflammation. Long-term effects, cancer included, are not known yet."
+      },
+      "dip": {
+        "title": "Dip",
+        "body": "Smokeless tobacco causes mouth cancer, says the National Cancer Institute. It also causes white patches called leukoplakia where the dip sits, gum disease, and gums that pull back from the teeth.",
+        "short": "Causes mouth cancer, white patches where it sits, and receding gums."
+      },
+      "pouches": {
+        "title": "Nicotine pouches",
+        "body": "A 2024 review of the research found the most reported problems were sores and lesions where the pouch sits and a sore mouth, with case reports of receding gums. Pouches are new: the long-term effects, cancer included, are not known yet.",
+        "short": "Sores where the pouch sits. Long-term effects, cancer included, are not known yet."
+      }
+    },
+    "researchTitle": "What the research found for smoking and drinking like yours",
     "whoYou": "For habits like yours",
     "whoTapped": "In the box you tapped",
     "verdict": "{who} ({group}): about <or>x</or> the odds of mouth, throat or voice box cancer of people who neither smoke nor drink.",
@@ -2351,10 +2449,32 @@
     },
     "cellLabel": "{s}, {d}: about {v} times the odds",
     "multiply": "Tap any box to read it. Smoking and drinking multiply each other: heavy both is about 14, far more than 4 plus 2.",
-    "caveat": "The study groups people by how much a day, not for how many years, so the years grow your pile but do not change this number. It is a group average, not your personal risk, and not a diagnosis. Under one drink a day is placed in the nearest group, up to 2 a day.",
+    "caveat": "This grid covers cigarettes and drinks only. The study groups people by how much a day, not for how many years, so the years grow your pile but do not change this number. It is a group average, not your personal risk, and not a diagnosis. Under one drink a day is placed in the nearest group, up to 2 a day.",
     "ctaScreener": "Take the full 2-minute check",
-    "ctaMouthful": "Play Mouthful",
-    "sourceNote": "Source: Hashibe and colleagues, Cancer Epidemiology, Biomarkers and Prevention 2009, a pooled analysis of 17 studies ({cases} people with head and neck cancer, {controls} without), table 3, adjusted for age, sex, education, race and study center. A drink there is 15.6 mL of alcohol, close to a US standard drink; the tobacco groups include cigars, pipes and smokeless tobacco. Heights and lengths assume a 4.83 in (12.3 cm) can and an 84 mm cigarette.",
-    "readPaper": "Read the paper"
+    "ctaMore": "More interactives",
+    "sourceNote": "Source: Hashibe and colleagues, Cancer Epidemiology, Biomarkers and Prevention 2009, a pooled analysis of 17 studies ({cases} people with head and neck cancer, {controls} without), table 3, adjusted for age, sex, education, race and study center. A drink there is 15.6 mL of alcohol, close to a US standard drink; the tobacco groups include cigars, pipes and smokeless tobacco. Heights and lengths assume a 4.83 in (12.3 cm) can and an 84 mm cigarette. Prices are round examples you can change.",
+    "readPaper": "Read the paper",
+    "stepsLabel": "Steps",
+    "step": {
+      "tab": "Your tab",
+      "pile": "Your pile",
+      "mouth": "Your mouth",
+      "research": "The research"
+    },
+    "pickTitle": "What's on your tab?",
+    "pickHint": "Tap everything you use, then set how much in a usual week",
+    "next": {
+      "tab": "Count it up",
+      "pile": "What it does to your mouth",
+      "mouth": "What the research found"
+    },
+    "needOne": "Pick at least one habit to count",
+    "edit": "Change my tab",
+    "back": "Back",
+    "more": "More and sources",
+    "pileSwitch": "Show the pile for",
+    "noGridHabits": "This study counted cigarettes and drinks only, so the habits on your tab are not in this grid.",
+    "caveatTitle": "About these numbers",
+    "startOver": "Start over"
   }
 }

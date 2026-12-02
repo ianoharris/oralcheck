@@ -1,227 +1,390 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslations, useLocale } from "next-intl";
-import { animate, motion } from "framer-motion";
+import { useLocale, useTranslations } from "next-intl";
+import { AnimatePresence, animate, motion } from "framer-motion";
 import { Link } from "@/i18n/navigation";
 import {
-  ALCOHOL_PER_DRINK_L, CAN_HEIGHT_M, CIGARETTE_LENGTH_M, DRINK_BANDS, HABIT_ODDS, HABIT_ODDS_SOURCE, LANDMARKS,
-  SMOKE_BANDS, WEEKS_PER_YEAR, drinkBand, smokeBand, type DrinkBand, type SmokeBand,
+  ALCOHOL_PER_DRINK_L, CAN_HEIGHT_M, CIGARETTE_LENGTH_M, DRINK_BANDS, HABITS, HABIT_ODDS, HABIT_ODDS_SOURCE, HABIT_SPEC,
+  HEAVY_SMOKING_PER_DAY, LANDMARKS, MOUTH_SOURCES, SMOKE_BANDS, WEEKS_PER_YEAR, drinkBand, smokeBand,
+  type DrinkBand, type HabitKind, type SmokeBand,
 } from "@/lib/habitOdds";
+import { ICON } from "./HabitIcons";
 
-const MAX_MARKS = 320;
+const EASE = [0.22, 1, 0.36, 1] as const;
+const MAX_MARKS: Record<HabitKind, number> = { drinks: 240, cigs: 120, vapes: 170, dip: 130, pouches: 170 };
+const STEPS = ["tab", "pile", "mouth", "research"] as const;
+type Step = (typeof STEPS)[number];
 
-function useNumber(locale: string) {
+type Habit = { on: boolean; perWeek: number; start: number; price: number };
+const START: Record<HabitKind, Habit> = {
+  drinks: { on: true, perWeek: 12, start: 19, price: HABIT_SPEC.drinks.price },
+  cigs: { on: true, perWeek: 35, start: 18, price: HABIT_SPEC.cigs.price },
+  vapes: { on: false, perWeek: 3, start: 17, price: HABIT_SPEC.vapes.price },
+  dip: { on: false, perWeek: 2, start: 17, price: HABIT_SPEC.dip.price },
+  pouches: { on: false, perWeek: 40, start: 20, price: HABIT_SPEC.pouches.price },
+};
+
+function useFmt(locale: string) {
   return useMemo(() => {
     const whole = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
     const one = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
-    return { whole: (n: number) => whole.format(Math.round(n)), one: (n: number) => (n >= 10 ? whole.format(Math.round(n)) : one.format(n)) };
+    const money = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+    return {
+      whole: (n: number) => whole.format(Math.round(n)),
+      one: (n: number) => (n >= 10 ? whole.format(Math.round(n)) : one.format(n)),
+      money: (n: number) => money.format(Math.round(n)),
+    };
   }, [locale]);
 }
 
-function Tween({ value, format, className }: { value: number; format: (n: number) => string; className?: string }) {
+function Tween({ value, format }: { value: number; format: (n: number) => string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const from = useRef(0);
   useEffect(() => {
-    const c = animate(from.current, value, { duration: 0.6, ease: "easeOut",
-      onUpdate: (v) => { if (ref.current) ref.current.textContent = format(v); } });
+    const c = animate(from.current, value, { duration: 0.7, ease: EASE, onUpdate: (v) => { if (ref.current) ref.current.textContent = format(v); } });
     from.current = value;
     return () => c.stop();
   }, [value, format]);
-  return <span ref={ref} className={className}>{format(value)}</span>;
+  return <span ref={ref}>{format(value)}</span>;
 }
 
-/** A pile of marks, one per unit, chosen so the pile stays readable. */
-function pile({ total, units, kind }: { total: number; units: number[]; kind: "can" | "pack" }) {
-  const unit = units.find((u) => total / u <= MAX_MARKS) ?? units[units.length - 1];
-  const n = Math.min(MAX_MARKS + 40, Math.ceil(total / unit - 1e-9));
-  return {
-    unit,
-    node: (
-      <div className="flex flex-wrap gap-[3px] min-h-5" aria-hidden>
-        {Array.from({ length: n }, (_, k) => (
-          <motion.span key={k} initial={{ opacity: 0, scale: 0.3, y: -6 }} animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ delay: Math.min(k * 0.004, 0.6), duration: 0.25, ease: "easeOut" }}
-            className={kind === "can"
-              ? "block w-[11px] h-[17px] rounded-[3px] bg-brand/70 shadow-[inset_0_3px_0_var(--color-brand)]"
-              : "block w-[12px] h-[16px] rounded-[2px] bg-accent shadow-[inset_0_4px_0_var(--color-accent-dark)]"} />
-        ))}
-      </div>
-    ),
-  };
+function Icon({ kind, scale = 1 }: { kind: HabitKind; scale?: number }) {
+  const i = ICON[kind];
+  return <span aria-hidden className="inline-block shrink-0 bg-no-repeat bg-contain" style={{ width: i.w * scale, height: i.h * scale, backgroundImage: i.bg }} />;
 }
 
-function Slider({ id, label, value, min, max, step = 1, onChange, hint, display }: {
-  id: string; label: string; value: number; min: number; max: number; step?: number;
-  onChange: (v: number) => void; hint?: string; display: string;
-}) {
+function pileUnit(kind: HabitKind, total: number) {
+  const units = HABIT_SPEC[kind].units;
+  return units.find((u) => total / u <= MAX_MARKS[kind]) ?? units[units.length - 1];
+}
+
+/** One pile: objects drawn, one per `unit`, dropping in with a short stagger. Objects are drawn larger than in the inputs. */
+function Pile({ kind, total, unit }: { kind: HabitKind; total: number; unit: number }) {
+  const n = Math.min(MAX_MARKS[kind] + 30, Math.ceil(total / unit - 1e-9));
+  const i = ICON[kind];
+  const s = kind === "cigs" ? 1.25 : 1.15;
   return (
-    <div className="flex flex-col gap-1.5">
-      <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="font-semibold text-ink">{label}</label>
-        <span className="font-serif text-2xl text-brand tabular-nums">{display}</span>
-      </div>
-      <input id={id} type="range" min={min} max={max} step={step} value={value}
-        onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-[var(--color-brand)] h-7" />
-      {hint && <p className="text-xs text-ink-soft">{hint}</p>}
+    <div className={`flex flex-wrap ${kind === "cigs" ? "gap-x-1.5 gap-y-2" : "gap-1.5"}`} aria-hidden>
+      {Array.from({ length: n }, (_, k) => (
+        <span key={k} className="pile-item block bg-no-repeat bg-contain"
+          style={{ width: i.w * s, height: i.h * s, backgroundImage: i.bg, ["--d" as string]: `${Math.min(k * 4, 700)}ms` }} />
+      ))}
     </div>
   );
 }
 
+const btnInk = "h-11 inline-flex items-center rounded-[10px] bg-ink px-5 font-semibold text-warm transition-colors hover:bg-ink/85 disabled:opacity-40 disabled:hover:bg-ink";
+const btnQuiet = "h-11 inline-flex items-center rounded-[10px] border border-ink/[0.12] px-5 font-semibold text-ink transition-colors hover:bg-warm-dim/60";
+
 export default function HabitCounter() {
   const t = useTranslations("Habits");
   const locale = useLocale();
-  const fmt = useNumber(locale);
+  const fmt = useFmt(locale);
+  const top = useRef<HTMLDivElement>(null);
   const [age, setAge] = useState(28);
-  const [dw, setDw] = useState(12);
-  const [ds, setDs] = useState(19);
-  const [cw, setCw] = useState(35);
-  const [cs, setCs] = useState(18);
+  const [habits, setHabits] = useState(START);
   const [example, setExample] = useState(true);
   const [picked, setPicked] = useState<[SmokeBand, DrinkBand] | null>(null);
+  const [view, setView] = useState<"now" | "sixty">("now");
+  const [step, setStep] = useState<Step>("tab");
+  const [focus, setFocus] = useState<HabitKind | null>(null);
 
-  const touch = () => { setExample(false); setPicked(null); };
-  const drinkStart = Math.min(ds, age), smokeStart = Math.min(cs, age);
-  const drinks = dw * WEEKS_PER_YEAR * Math.max(0, age - drinkStart);
-  const cigs = cw * WEEKS_PER_YEAR * Math.max(0, age - smokeStart);
-  const mine: [SmokeBand, DrinkBand] = [smokeBand(cw), drinkBand(dw)];
+  const set = (k: HabitKind, patch: Partial<Habit>) => { setHabits((h) => ({ ...h, [k]: { ...h[k], ...patch } })); setExample(false); setPicked(null); };
+  const go = (s: Step) => {
+    setStep(s);
+    requestAnimationFrame(() => { const el = top.current; if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" }); });
+  };
+
+  const active = HABITS.filter((k) => habits[k].on && habits[k].perWeek > 0);
+  const shownHabit = focus && active.includes(focus) ? focus : active[0];
+  const canProject = age < 60;
+  const sixty = view === "sixty" && canProject;
+  const until = sixty ? 60 : age;
+
+  const totals = useMemo(() => Object.fromEntries(HABITS.map((k) => {
+    const h = habits[k], start = Math.min(h.start, age);
+    return [k, h.on ? h.perWeek * WEEKS_PER_YEAR * Math.max(0, until - start) : 0];
+  })) as Record<HabitKind, number>, [habits, age, until]);
+  const spent = HABITS.reduce((s, k) => s + (totals[k] / HABIT_SPEC[k].perPrice) * habits[k].price, 0);
+  const hours = HABITS.reduce((s, k) => { const m = HABIT_SPEC[k].minutes; return s + (m ? (totals[k] * m) / 60 : 0); }, 0);
+  const earliest = active.length ? Math.min(...active.map((k) => Math.min(habits[k].start, age))) : age;
+
+  const cigsWeek = habits.cigs.on ? habits.cigs.perWeek : 0;
+  const drinksWeek = habits.drinks.on ? habits.drinks.perWeek : 0;
+  const mine: [SmokeBand, DrinkBand] = [smokeBand(cigsWeek), drinkBand(drinksWeek)];
   const shown = picked ?? mine;
   const [or, lo, hi] = HABIT_ODDS[shown[0]][shown[1]];
   const isMine = shown[0] === mine[0] && shown[1] === mine[1];
-
-  const cans = pile({ total: drinks, units: [24, 48, 120, 240, 1200, 2400], kind: "can" });
-  const packs = pile({ total: cigs, units: [20, 40, 100, 200, 1000, 2000], kind: "pack" });
-  const stackM = drinks * CAN_HEIGHT_M;
+  const stackM = totals.drinks * CAN_HEIGHT_M;
   const landmark = [...LANDMARKS].reverse().find((l) => stackM >= l.meters);
-  const km = (cigs * CIGARETTE_LENGTH_M) / 1000;
+  const km = (totals.cigs * CIGARETTE_LENGTH_M) / 1000;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] items-start">
-      {/* Inputs */}
-      <section aria-label={t("inputsLabel")}
-        className="rounded-3xl border border-warm-dim bg-warm-dim/60 p-6 flex flex-col gap-5 lg:sticky lg:top-20">
-        <h2 className="font-serif text-2xl text-ink">{t("inputsTitle")}</h2>
-        <Slider id="hc-age" label={t("age")} value={age} min={16} max={90} display={fmt.whole(age)}
-          onChange={(v) => { setAge(v); touch(); }} />
-        <div className="h-px bg-warm-dim" />
-        <Slider id="hc-dw" label={t("drinksWeek")} value={dw} min={0} max={70} display={fmt.whole(dw)}
-          onChange={(v) => { setDw(v); touch(); }} hint={t("drinkHint")} />
-        {dw > 0 && (
-          <Slider id="hc-ds" label={t("startedDrinking")} value={drinkStart} min={12} max={age}
-            display={t("yearsAgo", { age: drinkStart, years: age - drinkStart })} onChange={(v) => { setDs(v); touch(); }} />
-        )}
-        <div className="h-px bg-warm-dim" />
-        <Slider id="hc-cw" label={t("cigsWeek")} value={cw} min={0} max={420} step={5} display={fmt.whole(cw)}
-          onChange={(v) => { setCw(v); touch(); }} hint={t("cigHint")} />
-        {cw > 0 && (
-          <Slider id="hc-cs" label={t("startedSmoking")} value={smokeStart} min={10} max={age}
-            display={t("yearsAgo", { age: smokeStart, years: age - smokeStart })} onChange={(v) => { setCs(v); touch(); }} />
-        )}
-        {example && (
-          <p className="text-sm text-ink-soft">
-            {t("example")}{" "}
-            <button type="button" className="font-semibold text-brand underline underline-offset-2"
-              onClick={() => { setDw(0); setCw(0); touch(); }}>{t("startZero")}</button>
-          </p>
-        )}
-        <p className="text-xs text-ink-soft">{t("private")}</p>
-      </section>
+    <div ref={top} className="max-w-3xl w-full flex flex-col gap-6 scroll-mt-24">
+      {/* Where you are in the four steps */}
+      <nav aria-label={t("stepsLabel")} className="flex flex-wrap items-center gap-x-1 gap-y-2 text-sm">
+        {STEPS.map((s, i) => {
+          const reachable = i === 0 || active.length > 0;
+          return (
+            <span key={s} className="flex items-center gap-1">
+              {i > 0 && <span aria-hidden className="text-ink-soft/50 px-1">/</span>}
+              <button type="button" disabled={!reachable} onClick={() => go(s)} aria-current={s === step ? "step" : undefined}
+                className={`rounded-md px-1.5 py-1 transition-colors ${s === step ? "text-ink font-semibold" : "text-ink-soft hover:text-ink disabled:hover:text-ink-soft"}`}>
+                <span className="font-mono text-xs mr-1.5 tabular-nums">{i + 1}</span>{t(`step.${s}`)}
+              </button>
+            </span>
+          );
+        })}
+      </nav>
 
-      <div className="flex flex-col gap-6 min-w-0">
-        {/* Drinks */}
-        <section className="rounded-3xl border border-warm-dim bg-warm p-6 flex flex-col gap-3" aria-live="polite">
-          {drinks < 1 ? <h2 className="font-serif text-3xl text-ink">{t("noDrinks")}</h2> : (
-            <>
-              <h2 className="font-serif text-3xl sm:text-4xl text-ink leading-tight">
-                {t.rich("drinksTotal", { n: () => <Tween value={drinks} format={fmt.whole} className="text-brand" /> })}
-              </h2>
-              {cans.node}
-              <p className="text-sm text-ink-soft">{t("canKey", { unit: cans.unit, cases: fmt.whole(drinks / 24) })}</p>
-              <div className="flex flex-wrap gap-x-6 gap-y-1 text-ink-soft">
-                <span>{t("stacked", { m: fmt.whole(stackM), ft: fmt.whole(stackM * 3.281) })}</span>
-                {landmark && <span className="font-semibold text-ink">{t(`landmark.${landmark.key}`, { x: fmt.one(stackM / landmark.meters) })}</span>}
-                <span>{t("pureAlcohol", { l: fmt.whole(drinks * ALCOHOL_PER_DRINK_L) })}</span>
-              </div>
-            </>
-          )}
-        </section>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.section key={step} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.28, ease: EASE }}
+          className="rounded-2xl border border-ink/[0.08] bg-warm p-6 sm:p-8 flex flex-col gap-6">
 
-        {/* Cigarettes */}
-        <section className="rounded-3xl border border-warm-dim bg-warm p-6 flex flex-col gap-3" aria-live="polite">
-          {cigs < 1 ? <h2 className="font-serif text-3xl text-ink">{t("noCigs")}</h2> : (
-            <>
-              <h2 className="font-serif text-3xl sm:text-4xl text-ink leading-tight">
-                {t.rich("cigsTotal", { n: () => <Tween value={cigs} format={fmt.whole} className="text-accent" /> })}
-              </h2>
-              {packs.node}
-              <p className="text-sm text-ink-soft">{t("packKey", { unit: packs.unit, packs: fmt.whole(cigs / 20) })}</p>
-              <div className="flex flex-wrap gap-x-6 gap-y-1 text-ink-soft">
-                <span>{t("endToEnd", { km: fmt.one(km), mi: fmt.one(km * 0.6214) })}</span>
-                <span>{t("laps", { n: fmt.whole((km * 1000) / 400) })}</span>
-              </div>
-            </>
-          )}
-        </section>
-
-        {/* The research */}
-        <section className="rounded-3xl border border-warm-dim bg-warm p-6 flex flex-col gap-4">
-          <h2 className="font-serif text-3xl text-ink leading-tight">{t("researchTitle")}</h2>
-          <motion.p key={shown.join("-")} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-lg text-ink leading-relaxed">
-            {shown[0] === "never" && shown[1] === "never"
-              ? t("verdictBaseline", { who: isMine ? t("whoYou") : t("whoTapped") })
-              : t.rich("verdict", {
-                  who: isMine ? t("whoYou") : t("whoTapped"),
-                  group: t(`group.${shown[0]}.${shown[1]}`),
-                  or: () => <span className="font-serif text-3xl text-accent">{fmt.one(or)}×</span>,
+          {step === "tab" && <>
+            <div className="flex flex-col gap-1">
+              <h2 className="font-serif text-3xl text-ink">{t("pickTitle")}</h2>
+              <p className="text-sm text-ink-soft">{t("pickHint")}</p>
+            </div>
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+              <label htmlFor="hc-age" className="text-ink">{t("age")}</label>
+              <input id="hc-age" type="number" min={16} max={90} value={age}
+                onChange={(e) => { setAge(Math.max(16, Math.min(90, Number(e.target.value) || 16))); setExample(false); }}
+                className="h-10 w-20 rounded-lg border border-ink/[0.12] bg-warm px-3 font-mono text-ink tabular-nums focus:border-brand focus:outline-none" />
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label={t("pickTitle")}>
+              {HABITS.map((k) => (
+                <button key={k} type="button" aria-pressed={habits[k].on} onClick={() => set(k, { on: !habits[k].on })}
+                  className={`h-11 inline-flex items-center gap-2 rounded-[10px] border px-3.5 text-sm transition-colors ${habits[k].on ? "border-ink bg-ink/[0.04] text-ink" : "border-ink/[0.12] text-ink-soft hover:text-ink"}`}>
+                  <Icon kind={k} scale={k === "cigs" ? 0.6 : 0.75} />{t(`habit.${k}.short`)}
+                </button>
+              ))}
+            </div>
+            {HABITS.filter((k) => habits[k].on).length > 0 && (
+              <div className="flex flex-col divide-y divide-ink/[0.08] border-y border-ink/[0.08]">
+                {HABITS.filter((k) => habits[k].on).map((k) => {
+                  const h = habits[k], spec = HABIT_SPEC[k], start = Math.min(h.start, age);
+                  return (
+                    <div key={k} className="flex flex-col gap-2 py-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <label htmlFor={`hc-${k}`} className="flex items-center gap-2.5 text-ink"><Icon kind={k} scale={k === "cigs" ? 0.7 : 0.85} />{t(`habit.${k}.label`)}</label>
+                        <span className="font-mono text-sm text-ink tabular-nums">{fmt.whole(h.perWeek)}</span>
+                      </div>
+                      <input id={`hc-${k}`} type="range" min={0} max={spec.max} step={spec.step} value={h.perWeek}
+                        onChange={(e) => set(k, { perWeek: Number(e.target.value) })} className="w-full accent-[var(--color-brand)] h-6" />
+                      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                        <p className="text-xs text-ink-soft">{t(`habit.${k}.hint`)}</p>
+                        <label className="flex items-center gap-2 text-sm text-ink-soft">
+                          {t("startedAt")}
+                          <input id={`hc-${k}-start`} type="number" min={10} max={age} value={start}
+                            onChange={(e) => set(k, { start: Math.max(10, Math.min(age, Number(e.target.value) || 10)) })}
+                            className="h-9 w-16 rounded-lg border border-ink/[0.12] bg-warm px-2 font-mono text-ink tabular-nums focus:border-brand focus:outline-none" />
+                        </label>
+                      </div>
+                    </div>
+                  );
                 })}
-            {lo && hi && <span className="block text-sm text-ink-soft">{t("range", { lo: fmt.one(lo), hi: fmt.one(hi) })}</span>}
-          </motion.p>
-
-          <div className="overflow-x-auto">
-            <table className="w-full border-separate border-spacing-1.5 tabular-nums">
-              <thead>
-                <tr>
-                  <th className="sr-only">{t("tableCorner")}</th>
-                  {DRINK_BANDS.map((d) => <th key={d} className="text-xs font-semibold text-ink-soft pb-1">{t(`drinkBand.${d}`)}</th>)}
-                </tr>
-              </thead>
-              <tbody>
-                {SMOKE_BANDS.map((s) => (
-                  <tr key={s}>
-                    <th scope="row" className="text-xs font-semibold text-ink-soft text-right pr-2 whitespace-nowrap">{t(`smokeBand.${s}`)}</th>
-                    {DRINK_BANDS.map((d) => {
-                      const v = HABIT_ODDS[s][d][0];
-                      const k = Math.min(1, Math.log(v) / Math.log(14.23));
-                      const on = shown[0] === s && shown[1] === d;
-                      return (
-                        <td key={d} className="p-0">
-                          <motion.button type="button" onClick={() => setPicked([s, d])} whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}
-                            aria-pressed={on} aria-label={t("cellLabel", { s: t(`smokeBand.${s}`), d: t(`drinkBand.${d}`), v: fmt.one(v) })}
-                            className={`w-full rounded-xl py-3 font-serif text-2xl text-ink outline-offset-2 transition-[outline-color] outline-[3px] outline-solid ${on ? "outline-ink" : "outline-transparent"}`}
-                            style={{ background: `color-mix(in srgb, var(--color-accent) ${Math.round(k * 80)}%, var(--color-warm-dim))` }}>
-                            {fmt.one(v)}
-                          </motion.button>
-                        </td>
-                      );
-                    })}
-                  </tr>
+              </div>
+            )}
+            <details>
+              <summary className="cursor-pointer text-sm text-ink-soft hover:text-ink">{t("prices")}</summary>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {HABITS.filter((k) => habits[k].on).map((k) => (
+                  <label key={k} className="grid grid-cols-[minmax(0,1fr)_6rem] items-center gap-3 text-sm text-ink-soft">
+                    <span>{t(`habit.${k}.price`)}</span>
+                    <span className="flex items-center gap-1 rounded-lg border border-ink/[0.12] bg-warm px-2 h-9">
+                      <span>$</span>
+                      <input id={`hc-${k}-price`} type="number" min={0} step={0.5} value={habits[k].price}
+                        onChange={(e) => set(k, { price: Math.max(0, Number(e.target.value) || 0) })}
+                        className="w-full bg-transparent font-mono text-ink tabular-nums focus:outline-none" />
+                    </span>
+                  </label>
                 ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-sm text-ink-soft">{t("multiply")}</p>
-          <p className="text-sm text-ink-soft">{t("caveat")}</p>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link href="/screener" className="rounded-full bg-brand px-5 py-2.5 font-semibold text-white hover:bg-brand-dark transition-colors">{t("ctaScreener")}</Link>
-            <Link href="/interactive/mouthful" className="rounded-full border border-brand/40 px-5 py-2.5 font-semibold text-brand hover:bg-brand-soft transition-colors">{t("ctaMouthful")}</Link>
-          </div>
-        </section>
+              </div>
+            </details>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+              <button type="button" className={btnInk} disabled={active.length === 0} onClick={() => go("pile")}>{t("next.tab")}</button>
+              {active.length === 0 && <p className="text-sm text-ink-soft">{t("needOne")}</p>}
+              {example && (
+                <p className="text-sm text-ink-soft">
+                  {t("example")}{" "}
+                  <button type="button" className="text-brand underline underline-offset-2"
+                    onClick={() => { setHabits((h) => Object.fromEntries(HABITS.map((k) => [k, { ...h[k], on: false }])) as typeof h); setExample(false); }}>
+                    {t("startZero")}
+                  </button>
+                </p>
+              )}
+            </div>
+            <p className="text-xs text-ink-soft">{t("private")}</p>
+          </>}
 
-        <p className="text-xs text-ink-soft leading-relaxed max-w-prose">
-          {t("sourceNote", { cases: fmt.whole(HABIT_ODDS_SOURCE.cases), controls: fmt.whole(HABIT_ODDS_SOURCE.controls) })}{" "}
-          <a href={HABIT_ODDS_SOURCE.url} target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">{t("readPaper")}</a>
-        </p>
-      </div>
+          {step === "pile" && shownHabit && <>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2 className="font-serif text-3xl text-ink">{sixty ? t("pileSixty") : t("pileNow")}</h2>
+              {canProject && (
+                <div role="group" aria-label={t("viewLabel")} className="inline-flex rounded-[10px] border border-ink/[0.10] bg-warm-dim/60 p-1 text-sm">
+                  {(["now", "sixty"] as const).map((v) => (
+                    <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}
+                      className={`h-8 rounded-[7px] px-3 transition-colors ${view === v ? "bg-warm text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)]" : "text-ink-soft hover:text-ink"}`}>
+                      {v === "now" ? t("viewNow") : t("viewSixty")}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            {active.length > 1 && (
+              <div role="tablist" aria-label={t("pileSwitch")} className="flex flex-wrap gap-2">
+                {active.map((k) => (
+                  <button key={k} type="button" role="tab" aria-selected={k === shownHabit} onClick={() => setFocus(k)}
+                    className={`h-9 inline-flex items-center gap-2 rounded-lg border px-3 text-sm transition-colors ${k === shownHabit ? "border-ink text-ink" : "border-ink/[0.10] text-ink-soft hover:text-ink"}`}>
+                    <Icon kind={k} scale={k === "cigs" ? 0.5 : 0.6} />{t(`habit.${k}.short`)}
+                  </button>
+                ))}
+              </div>
+            )}
+            {(() => {
+              const k = shownHabit, unit = pileUnit(k, totals[k]);
+              return (
+                <div key={`${k}-${view}`} className="flex flex-col gap-4">
+                  <p className="font-serif text-3xl sm:text-4xl text-ink leading-tight">
+                    {t.rich(`count.${k}`, { n: () => <Tween value={totals[k]} format={fmt.whole} /> })}
+                  </p>
+                  <Pile kind={k} total={totals[k]} unit={unit} />
+                  <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-ink-soft">
+                    <span>{t(`unit.${k}`, { unit })}</span>
+                    {k === "drinks" && totals.drinks > 0 && <>
+                      <span>{t("stacked", { m: fmt.whole(stackM), ft: fmt.whole(stackM * 3.281) })}</span>
+                      {landmark && <span className="text-ink">{t(`landmark.${landmark.key}`, { x: fmt.one(stackM / landmark.meters) })}</span>}
+                      <span>{t("pureAlcohol", { l: fmt.whole(totals.drinks * ALCOHOL_PER_DRINK_L) })}</span>
+                    </>}
+                    {k === "cigs" && totals.cigs > 0 && <>
+                      <span>{t("endToEnd", { km: fmt.one(km), mi: fmt.one(km * 0.6214) })}</span>
+                      <span>{t("laps", { n: fmt.whole((km * 1000) / 400) })}</span>
+                    </>}
+                  </div>
+                </div>
+              );
+            })()}
+            <dl className="grid grid-cols-2 gap-6 border-t border-ink/[0.08] pt-6 sm:grid-cols-3">
+              <div className="flex flex-col gap-1">
+                <dt className="text-sm text-ink-soft">{t("spent")}</dt>
+                <dd className="font-serif text-3xl text-ink tabular-nums"><Tween value={spent} format={fmt.money} /></dd>
+                <dd className="text-xs text-ink-soft">{t("spentNote")}</dd>
+              </div>
+              {hours > 0 && (
+                <div className="flex flex-col gap-1">
+                  <dt className="text-sm text-ink-soft">{t("hours")}</dt>
+                  <dd className="font-serif text-3xl text-ink tabular-nums"><Tween value={hours} format={fmt.whole} /></dd>
+                  <dd className="text-xs text-ink-soft">{t("hoursNote", { days: fmt.one(hours / 24) })}</dd>
+                </div>
+              )}
+              <div className="flex flex-col gap-1">
+                <dt className="text-sm text-ink-soft">{sixty ? t("byAge", { age: 60 }) : t("atAge")}</dt>
+                <dd className="font-serif text-3xl text-ink tabular-nums">{fmt.whole(until - earliest)}</dd>
+                <dd className="text-xs text-ink-soft">{sixty ? t("sixtyNote") : canProject ? t("nowNote") : t("pastSixty")}</dd>
+              </div>
+            </dl>
+            <div className="flex flex-wrap gap-3">
+              <button type="button" className={btnInk} onClick={() => go("mouth")}>{t("next.pile")}</button>
+              <button type="button" className={btnQuiet} onClick={() => go("tab")}>{t("edit")}</button>
+            </div>
+          </>}
+
+          {step === "mouth" && <>
+            <h2 className="font-serif text-3xl text-ink">{t("mouthTitle")}</h2>
+            <div className="flex flex-col divide-y divide-ink/[0.08] border-y border-ink/[0.08]">
+              {active.map((k) => (
+                <div key={k} className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-4 py-4">
+                  <div className="pt-1 flex justify-center"><Icon kind={k} scale={k === "cigs" ? 0.8 : 1} /></div>
+                  <div className="flex flex-col gap-2">
+                    <p className="text-ink leading-relaxed"><span className="font-semibold">{t(`mouth.${k}.title`)}.</span> {t(`mouth.${k}.short`)}</p>
+                    {k === "cigs" && habits.cigs.perWeek / 7 > HEAVY_SMOKING_PER_DAY && (
+                      <p className="text-ink leading-relaxed">{t("mouth.cigs.heavy")}</p>
+                    )}
+                    <details className="group">
+                      <summary className="cursor-pointer text-sm text-ink-soft hover:text-ink">{t("more")}</summary>
+                      <p className="mt-2 text-ink-soft leading-relaxed max-w-prose">{t(`mouth.${k}.body`)}</p>
+                      <p className="mt-2 text-xs text-ink-soft">
+                        {MOUTH_SOURCES[k].map((s, j) => (
+                          <span key={s.url}>{j > 0 && "; "}<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand">{s.name}</a></span>
+                        ))}
+                      </p>
+                    </details>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <button type="button" className={btnInk} onClick={() => go("research")}>{t("next.mouth")}</button>
+              <button type="button" className={btnQuiet} onClick={() => go("pile")}>{t("back")}</button>
+            </div>
+          </>}
+
+          {step === "research" && <>
+            <h2 className="font-serif text-3xl text-ink leading-tight">{t("researchTitle")}</h2>
+            <motion.p key={shown.join("-")} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: EASE }}
+              className="text-lg text-ink leading-relaxed max-w-prose">
+              {shown[0] === "never" && shown[1] === "never"
+                ? t("verdictBaseline", { who: isMine ? t("whoYou") : t("whoTapped") })
+                : t.rich("verdict", {
+                    who: isMine ? t("whoYou") : t("whoTapped"),
+                    group: t(`group.${shown[0]}.${shown[1]}`),
+                    or: () => <span className="font-serif text-3xl text-accent">{fmt.one(or)}×</span>,
+                  })}
+              {lo && hi && <span className="block text-sm text-ink-soft font-mono mt-1">{t("range", { lo: fmt.one(lo), hi: fmt.one(hi) })}</span>}
+            </motion.p>
+            {!habits.cigs.on && !habits.drinks.on && <p className="text-sm text-ink-soft max-w-prose">{t("noGridHabits")}</p>}
+            <div className="overflow-x-auto">
+              <table className="w-full border-separate border-spacing-1.5 tabular-nums">
+                <thead>
+                  <tr>
+                    <th className="sr-only">{t("tableCorner")}</th>
+                    {DRINK_BANDS.map((d) => <th key={d} className="pb-1 text-xs font-normal text-ink-soft">{t(`drinkBand.${d}`)}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {SMOKE_BANDS.map((s) => (
+                    <tr key={s}>
+                      <th scope="row" className="pr-2 text-right text-xs font-normal text-ink-soft whitespace-nowrap">{t(`smokeBand.${s}`)}</th>
+                      {DRINK_BANDS.map((d) => {
+                        const v = HABIT_ODDS[s][d][0];
+                        const k = Math.min(1, Math.log(v) / Math.log(14.23));
+                        const on = shown[0] === s && shown[1] === d;
+                        return (
+                          <td key={d} className="p-0">
+                            <button type="button" onClick={() => setPicked([s, d])} aria-pressed={on}
+                              aria-label={t("cellLabel", { s: t(`smokeBand.${s}`), d: t(`drinkBand.${d}`), v: fmt.one(v) })}
+                              className={`w-full h-14 rounded-[10px] font-serif text-2xl text-ink transition-[box-shadow,transform] active:scale-[0.98] ${on ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : ""}`}
+                              style={{ background: `color-mix(in srgb, var(--color-accent) ${Math.round(k * 78)}%, var(--color-warm-dim))` }}>
+                              {fmt.one(v)}
+                            </button>
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-ink-soft max-w-prose">{t("multiply")}</p>
+            <details>
+              <summary className="cursor-pointer text-sm text-ink-soft hover:text-ink">{t("caveatTitle")}</summary>
+              <p className="mt-2 text-sm text-ink-soft max-w-prose leading-relaxed">{t("caveat")}</p>
+              <p className="mt-2 text-xs leading-relaxed text-ink-soft max-w-prose">
+                {t("sourceNote", { cases: fmt.whole(HABIT_ODDS_SOURCE.cases), controls: fmt.whole(HABIT_ODDS_SOURCE.controls) })}{" "}
+                <a href={HABIT_ODDS_SOURCE.url} target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">{t("readPaper")}</a>
+              </p>
+            </details>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/screener" className={btnInk}>{t("ctaScreener")}</Link>
+              <Link href="/interactive" className={btnQuiet}>{t("ctaMore")}</Link>
+              <button type="button" className="h-11 px-2 text-sm text-ink-soft hover:text-ink transition-colors" onClick={() => go("tab")}>{t("startOver")}</button>
+            </div>
+          </>}
+        </motion.section>
+      </AnimatePresence>
     </div>
   );
 }
