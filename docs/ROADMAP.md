@@ -617,7 +617,7 @@ Update both together. See `AGENTS.md`.
       deepest answer anyone has given to the day's prompts, a streak flame with
       the last week, and "Share your chart" as a picture. Decided against: a
       hint after 15 seconds (Ian, 2 Dec: no hint). Broke and fixed the same afternoon: adding the Remotion project made
-      every site deploy fail for about 20 minutes (the site's type check picked
+      every site deploy fail for about an hour, ten failed deploys (the site's type check picked
       up `oralcheck-agent/remotion/remotion.config.ts`); the live site kept
       serving the previous version. Fixed by excluding `oralcheck-agent` in
       `tsconfig.json`; found by checking the deploy list after a push. Then, at Ian's
