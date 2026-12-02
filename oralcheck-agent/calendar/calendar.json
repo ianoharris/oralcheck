@@ -1745,7 +1745,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2026-12-21T16:00:00+00:00",
-      "status": "approved",
+      "status": "redo",
       "idea": {
         "title": "Mouth Notes: powers of ten, smile to DNA",
         "hook": "Let's zoom from your smile to a single strand of DNA.",
@@ -1777,12 +1777,15 @@
       "files": [
         "reel.mp4"
       ],
-      "review_note": "",
+      "review_note": "make it more anatomically and visually accurate, use Fal credits. 1.50 dollars max",
       "notes": [
         "21 Nov 2026: Mouth Notes ep. 3.",
-        "23 Nov 2026: approved in the Studio."
+        "23 Nov 2026: approved in the Studio.",
+        "2 Dec 2026: sent back in the Studio: make it more anatomically and visually accurate, use Fal credits. 1.50 dollars max"
       ],
-      "approved_at": "2026-11-23T17:51:15.890865+00:00"
+      "approved_at": "2026-11-23T17:51:15.890865+00:00",
+      "redo_from": "approved",
+      "redo_at": "2026-12-02T20:39:32.619749+00:00"
     },
     {
       "id": "2026-12-23_li_image",
