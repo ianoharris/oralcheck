@@ -2632,7 +2632,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-23T16:00:00+00:00",
-      "status": "built",
+      "status": "approved",
       "idea": {
         "title": "Checking the sides of your tongue, the most common cancer site",
         "hook": "Stick your tongue out as far as it goes and look to your left.",
@@ -2648,7 +2648,8 @@
       },
       "notes": [
         "22 Nov 2026: extend(), four posts a week. Short reel (about 12 s).",
-        "22 Nov 2026: REPLACE before building: repeats the 28 Nov tongue-sides short."
+        "22 Nov 2026: REPLACE before building: repeats the 28 Nov tongue-sides short.",
+        "2 Dec 2026: approved in the Studio."
       ],
       "folder": "2027-01-23_in_short",
       "version": 1,
@@ -2664,7 +2665,8 @@
       ],
       "files": [
         "reel.mp4"
-      ]
+      ],
+      "approved_at": "2026-12-02T20:40:57.148545+00:00"
     },
     {
       "id": "2027-01-25_in_mn13",
