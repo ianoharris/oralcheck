@@ -12,7 +12,8 @@
     "about": "Sobre",
     "openMenu": "Abrir menu",
     "closeMenu": "Fechar menu",
-    "language": "Idioma"
+    "language": "Idioma",
+    "interactive": "Interativo"
   },
   "Footer": {
     "tagline": "Uma ferramenta educativa gratuita para ajudar você a entender o risco de câncer bucal e encontrar o atendimento que precisa.",
@@ -2206,5 +2207,154 @@
     "screener": "Fazer a triagem →",
     "learn": "Ver Saiba Mais",
     "home": "Ir para o início"
+  },
+  "InteractiveMeta": {
+    "title": "Interativo",
+    "description": "Mouthful, um jogo diário sobre saúde bucal, e um contador de hábitos que soma o que você já fumou e bebeu e mostra o que a pesquisa encontrou."
+  },
+  "InteractivePage": {
+    "heading": "Interativo",
+    "subheading": "Jogue uma rodada, some seus hábitos e aprenda algo sobre sua boca no caminho. Nada do que você digita sai do seu aparelho.",
+    "back": "Voltar para Interativo",
+    "englishOnly": "Por enquanto, o Mouthful está em inglês. As respostas precisam ser escritas para cada idioma, não traduzidas.",
+    "mouthfulTag": "Jogo diário",
+    "mouthfulBody": "Sete perguntas por dia sobre a sua boca. Palavras comuns valem pouco; o termo técnico, ou a resposta em que ninguém pensa, vale muito.",
+    "mouthfulCta": "Jogar as sete de hoje",
+    "habitsTag": "Visualizador",
+    "habitsTitle": "Contador de hábitos",
+    "habitsBody": "Informe sua idade e o que você bebe e fuma em uma semana. Veja tudo o que já acumulou e o que um estudo com mais de 26.000 pessoas encontrou para hábitos como os seus.",
+    "habitsCta": "Fazer a conta"
+  },
+  "MouthfulMeta": {
+    "title": "Mouthful: o jogo diário da boca",
+    "description": "Sete perguntas por dia sobre a sua boca. Quanto menos óbvia a resposta, mais pontos. Grátis e sem cadastro."
+  },
+  "Mouthful": {
+    "kicker": "Um jogo diário da OralCheck",
+    "day": "Dia {day}",
+    "streak": "{count, plural, =0 {Nenhuma sequência ainda} one {Sequência de # dia} other {Sequência de # dias}}",
+    "introTitle": "Diga o nome. Quanto menos óbvio, mais vale.",
+    "introBody": "Sete perguntas sobre a sua boca, {seconds} segundos cada, uma resposta por pergunta. Erros de digitação não contam contra você. Palavras comuns valem pouco. O termo técnico, ou a resposta em que quase ninguém pensa, vale muito.",
+    "tier": {
+      "common": "Comum",
+      "good": "Boa",
+      "rare": "Rara",
+      "deep": "Raríssima"
+    },
+    "tierRange": {
+      "common": "1 a 2",
+      "good": "3 a 4",
+      "rare": "5 a 7",
+      "deep": "8 a 10"
+    },
+    "scaleExample": "Se a pergunta é um lugar que o dentista examina: tongue (língua) vale 1, gingiva (gengiva) 7 e oropharynx (orofaringe) 9.",
+    "start": "Começar as sete de hoje",
+    "introFoot": "Perguntas novas todo dia. Cada resposta vem com o que significa e de onde vem.",
+    "progress": "Pergunta {n} de {of}",
+    "pointsSoFar": "{total} pts",
+    "promptOf": "{n} de {of}",
+    "answerLabel": "Sua resposta",
+    "placeholder": "Digite uma resposta",
+    "answer": "Responder",
+    "notOnList": "Não está na lista de hoje. Tente outra.",
+    "timeUp": "Tempo",
+    "corrected": "(você digitou “{said}”)",
+    "deepest": "A resposta mais rara: {name}, {points} pontos.",
+    "next": "Próxima",
+    "seeScore": "Ver a pontuação de hoje",
+    "todayScore": "Pontuação do dia {day}",
+    "pointsOutOf": "pontos, de um máximo possível de {max}",
+    "tierCount": "{count} {tier}",
+    "copy": "Copiar meu resultado",
+    "copied": "Copiado.",
+    "copyFallback": "Selecione o texto abaixo e copie.",
+    "shareText": "Mouthful, dia {day}: {total} pontos, {deep} raríssimas, {rare} raras. oralcheck.org/pt/interactive/mouthful",
+    "reviewTitle": "Todas as respostas que valeram",
+    "youSaid": "Você disse {name}",
+    "noAnswer": "Sem resposta a tempo",
+    "source": "Fonte: {source}",
+    "comeBack": "Perguntas novas amanhã.",
+    "disclaimer": "O Mouthful ensina; não diagnostica. Uma ferida, mancha ou caroço que dura duas semanas deve ser examinado por um dentista ou médico.",
+    "ctaScreener": "Fazer a avaliação de risco de 2 minutos",
+    "ctaHabits": "Experimentar o contador de hábitos"
+  },
+  "HabitsMeta": {
+    "title": "Contador de hábitos: suas bebidas e cigarros em números",
+    "description": "Veja quantas bebidas e cigarros você já consumiu, empilhados, e o que um estudo conjunto com 26.000 pessoas encontrou para hábitos como os seus."
+  },
+  "Habits": {
+    "kicker": "Visualizador",
+    "title": "Seus hábitos, em números.",
+    "lede": "Informe sua idade e o que você bebe e fuma em uma semana normal. Veja tudo o que já acumulou e o que um estudo com mais de 26.000 pessoas encontrou para hábitos como os seus.",
+    "inputsLabel": "Seus hábitos",
+    "inputsTitle": "Sua conta",
+    "age": "Sua idade",
+    "drinksWeek": "Doses por semana",
+    "drinkHint": "Uma dose: uma cerveja de 350 mL, uma taça de vinho de 150 mL ou uma dose de destilado de 45 mL.",
+    "startedDrinking": "Começou a beber aos",
+    "cigsWeek": "Cigarros por semana",
+    "cigHint": "Um maço por dia são 140 por semana.",
+    "startedSmoking": "Começou a fumar aos",
+    "yearsAgo": "{age} ({years} anos)",
+    "example": "Um exemplo: 28 anos, uma dúzia de doses e meio maço por semana.",
+    "startZero": "Começar do zero",
+    "private": "Nada do que você digita sai desta página.",
+    "noDrinks": "Nenhuma bebida na sua conta.",
+    "noCigs": "Nenhum cigarro na sua conta.",
+    "drinksTotal": "Cerca de <n>0</n> doses até hoje.",
+    "canKey": "Cada lata é {unit, plural, =24 {uma caixa com 24} other {# doses}}. São {cases} caixas de cerveja.",
+    "stacked": "Empilhadas: {m} m ({ft} pés)",
+    "landmark": {
+      "liberty": "{x}× a Estátua da Liberdade, do chão à tocha",
+      "washington": "{x}× o Monumento a Washington",
+      "eiffel": "{x}× a Torre Eiffel",
+      "empire": "{x}× o teto do Empire State"
+    },
+    "pureAlcohol": "{l} litros de álcool puro",
+    "cigsTotal": "Cerca de <n>0</n> cigarros até hoje.",
+    "packKey": "Cada caixa é {unit, plural, =20 {um maço} =200 {um pacote com 10 maços} other {# cigarros}}. São {packs} maços.",
+    "endToEnd": "Enfileirados: {km} km ({mi} mi)",
+    "laps": "{n} voltas em uma pista de 400 m",
+    "researchTitle": "O que a pesquisa encontrou para hábitos como os seus",
+    "whoYou": "Para hábitos como os seus",
+    "whoTapped": "No quadro que você tocou",
+    "verdict": "{who} ({group}): cerca de <or>x</or> vezes a chance de câncer de boca, garganta ou laringe de quem não fuma nem bebe.",
+    "verdictBaseline": "{who}: quem não fuma nem bebe é a referência, 1.",
+    "range": "Faixa de 95%: {lo} a {hi}",
+    "group": {
+      "never": {
+        "never": "sem fumar, sem beber",
+        "light": "sem fumar, até 2 doses por dia",
+        "heavy": "sem fumar, 3 ou mais doses por dia"
+      },
+      "some": {
+        "never": "até um maço por dia, sem beber",
+        "light": "até um maço e até 2 doses por dia",
+        "heavy": "até um maço e 3 ou mais doses por dia"
+      },
+      "pack": {
+        "never": "mais de um maço por dia, sem beber",
+        "light": "mais de um maço e até 2 doses por dia",
+        "heavy": "mais de um maço e 3 ou mais doses por dia"
+      }
+    },
+    "tableCorner": "Cigarros por dia por doses por dia",
+    "drinkBand": {
+      "never": "Sem beber",
+      "light": "Até 2 por dia",
+      "heavy": "3 ou mais por dia"
+    },
+    "smokeBand": {
+      "never": "Nunca fumou",
+      "some": "Até um maço por dia",
+      "pack": "Mais de um maço"
+    },
+    "cellLabel": "{s}, {d}: cerca de {v} vezes a chance",
+    "multiply": "Toque em qualquer quadro para ler. Fumar e beber se multiplicam: muito dos dois dá cerca de 14 vezes, bem mais que 4 mais 2.",
+    "caveat": "O estudo agrupa as pessoas por quanto consomem por dia, não por quantos anos, então os anos aumentam sua pilha mas não mudam este número. É uma média de grupo, não o seu risco pessoal, e não é um diagnóstico. Menos de uma dose por dia entra no grupo mais próximo, até 2 por dia.",
+    "ctaScreener": "Fazer a avaliação completa de 2 minutos",
+    "ctaMouthful": "Jogar Mouthful",
+    "sourceNote": "Fonte: Hashibe e colegas, Cancer Epidemiology, Biomarkers and Prevention 2009, uma análise conjunta de 17 estudos ({cases} pessoas com câncer de cabeça e pescoço, {controls} sem), tabela 3, ajustada por idade, sexo, escolaridade, raça e centro do estudo. Lá, uma dose tem 15,6 mL de álcool, perto de uma dose padrão dos EUA; os grupos de tabaco incluem charutos, cachimbos e tabaco sem fumaça. Alturas e comprimentos consideram uma lata de 12,3 cm e um cigarro de 84 mm.",
+    "readPaper": "Ler o artigo"
   }
 }

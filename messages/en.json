@@ -12,7 +12,8 @@
     "about": "About",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "language": "Language"
+    "language": "Language",
+    "interactive": "Interactive"
   },
   "Footer": {
     "tagline": "A free educational tool to help you understand oral cancer risk and find the care you need.",
@@ -2206,5 +2207,154 @@
     "screener": "Take the screener →",
     "learn": "Browse learn",
     "home": "Go home"
+  },
+  "InteractiveMeta": {
+    "title": "Interactive",
+    "description": "Mouthful, a daily oral health naming game, and a habit counter that piles up what you have smoked and drunk and shows what the research found."
+  },
+  "InteractivePage": {
+    "heading": "Interactive",
+    "subheading": "Play a round, count up your habits, learn something about your mouth on the way. Nothing you enter leaves your device.",
+    "back": "Back to Interactive",
+    "englishOnly": "Mouthful is in English for now. Its answers have to be written for each language, not translated.",
+    "mouthfulTag": "Daily game",
+    "mouthfulBody": "Seven prompts a day about your mouth. Everyday words score a little; the real term, or the answer nobody thinks of, scores a lot.",
+    "mouthfulCta": "Play today's seven",
+    "habitsTag": "Visualizer",
+    "habitsTitle": "Habit counter",
+    "habitsBody": "Put in your age and what you drink and smoke in a week. See the whole pile so far, then what a study of more than 26,000 people found for habits like yours.",
+    "habitsCta": "Count it up"
+  },
+  "MouthfulMeta": {
+    "title": "Mouthful: the daily mouth game",
+    "description": "Seven prompts a day about your mouth. The less obvious the answer, the more it scores. Free, no account."
+  },
+  "Mouthful": {
+    "kicker": "A daily game by OralCheck",
+    "day": "Day {day}",
+    "streak": "{count, plural, =0 {No streak yet} one {# day streak} other {# day streak}}",
+    "introTitle": "Name it. The less obvious, the more it's worth.",
+    "introBody": "Seven prompts about your mouth, {seconds} seconds each, one answer per prompt. Typos are fine. Everyday words score a little. The real term, or the answer most people never think of, scores a lot.",
+    "tier": {
+      "common": "Common",
+      "good": "Good",
+      "rare": "Rare",
+      "deep": "Deep cut"
+    },
+    "tierRange": {
+      "common": "1 to 2",
+      "good": "3 to 4",
+      "rare": "5 to 7",
+      "deep": "8 to 10"
+    },
+    "scaleExample": "Asked for a place a dentist checks: tongue is 1, gingiva is 7, oropharynx is 9.",
+    "start": "Start today's seven",
+    "introFoot": "New prompts every day. Every answer comes with what it means and where it's from.",
+    "progress": "Prompt {n} of {of}",
+    "pointsSoFar": "{total} pts",
+    "promptOf": "{n} of {of}",
+    "answerLabel": "Your answer",
+    "placeholder": "Type an answer",
+    "answer": "Answer",
+    "notOnList": "Not on today's list. Try another.",
+    "timeUp": "Time",
+    "corrected": "(you typed “{said}”)",
+    "deepest": "Deepest answer: {name}, {points} points.",
+    "next": "Next",
+    "seeScore": "See today's score",
+    "todayScore": "Day {day} score",
+    "pointsOutOf": "points, out of a deepest possible {max}",
+    "tierCount": "{count} {tier}",
+    "copy": "Copy my result",
+    "copied": "Copied.",
+    "copyFallback": "Select the text below and copy it.",
+    "shareText": "Mouthful, day {day}: {total} points, {deep} deep cuts, {rare} rare. oralcheck.org/interactive/mouthful",
+    "reviewTitle": "Every answer that counted",
+    "youSaid": "You said {name}",
+    "noAnswer": "No answer in time",
+    "source": "Source: {source}",
+    "comeBack": "New prompts tomorrow.",
+    "disclaimer": "Mouthful teaches; it does not diagnose. A sore, patch or lump that lasts two weeks gets checked by a dentist or doctor.",
+    "ctaScreener": "Take the 2-minute risk check",
+    "ctaHabits": "Try the habit counter"
+  },
+  "HabitsMeta": {
+    "title": "Habit counter: your drinks and cigarettes, counted",
+    "description": "See how many drinks and cigarettes you have had so far, piled up, and what a pooled study of 26,000 people found for habits like yours."
+  },
+  "Habits": {
+    "kicker": "Visualizer",
+    "title": "Your habits, counted.",
+    "lede": "Put in your age and what you drink and smoke in a usual week. See the whole pile so far, then what a study of more than 26,000 people found for habits like yours.",
+    "inputsLabel": "Your habits",
+    "inputsTitle": "Your tab",
+    "age": "Your age",
+    "drinksWeek": "Drinks a week",
+    "drinkHint": "One drink: a 12 oz beer, a 5 oz glass of wine or a 1.5 oz shot.",
+    "startedDrinking": "Started drinking at",
+    "cigsWeek": "Cigarettes a week",
+    "cigHint": "A pack a day is 140 a week.",
+    "startedSmoking": "Started smoking at",
+    "yearsAgo": "{age} ({years} yrs)",
+    "example": "Showing an example: 28, a dozen drinks and half a pack a week.",
+    "startZero": "Start from zero",
+    "private": "Nothing you enter leaves this page.",
+    "noDrinks": "No drinks on your tab.",
+    "noCigs": "No cigarettes on your tab.",
+    "drinksTotal": "About <n>0</n> drinks so far.",
+    "canKey": "Each can is {unit, plural, =24 {one case of 24} other {# drinks}}. That is {cases} cases of beer.",
+    "stacked": "Stacked: {m} m ({ft} ft)",
+    "landmark": {
+      "liberty": "{x}× the Statue of Liberty, ground to torch",
+      "washington": "{x}× the Washington Monument",
+      "eiffel": "{x}× the Eiffel Tower",
+      "empire": "{x}× the Empire State Building's roof"
+    },
+    "pureAlcohol": "{l} liters of pure alcohol",
+    "cigsTotal": "About <n>0</n> cigarettes so far.",
+    "packKey": "Each box is {unit, plural, =20 {one pack} =200 {one carton} other {# cigarettes}}. That is {packs} packs.",
+    "endToEnd": "End to end: {km} km ({mi} mi)",
+    "laps": "{n} laps of a 400 m track",
+    "researchTitle": "What the research found for habits like yours",
+    "whoYou": "For habits like yours",
+    "whoTapped": "In the box you tapped",
+    "verdict": "{who} ({group}): about <or>x</or> the odds of mouth, throat or voice box cancer of people who neither smoke nor drink.",
+    "verdictBaseline": "{who}: people who neither smoke nor drink are the baseline, 1.",
+    "range": "95% range: {lo} to {hi}",
+    "group": {
+      "never": {
+        "never": "no smoking, no drinking",
+        "light": "no smoking, up to 2 drinks a day",
+        "heavy": "no smoking, 3 or more drinks a day"
+      },
+      "some": {
+        "never": "up to a pack a day, no drinking",
+        "light": "up to a pack and up to 2 drinks a day",
+        "heavy": "up to a pack and 3 or more drinks a day"
+      },
+      "pack": {
+        "never": "more than a pack a day, no drinking",
+        "light": "more than a pack and up to 2 drinks a day",
+        "heavy": "more than a pack and 3 or more drinks a day"
+      }
+    },
+    "tableCorner": "Cigarettes a day by drinks a day",
+    "drinkBand": {
+      "never": "No drinks",
+      "light": "Up to 2 a day",
+      "heavy": "3+ a day"
+    },
+    "smokeBand": {
+      "never": "Never smoked",
+      "some": "Up to a pack a day",
+      "pack": "More than a pack"
+    },
+    "cellLabel": "{s}, {d}: about {v} times the odds",
+    "multiply": "Tap any box to read it. Smoking and drinking multiply each other: heavy both is about 14, far more than 4 plus 2.",
+    "caveat": "The study groups people by how much a day, not for how many years, so the years grow your pile but do not change this number. It is a group average, not your personal risk, and not a diagnosis. Under one drink a day is placed in the nearest group, up to 2 a day.",
+    "ctaScreener": "Take the full 2-minute check",
+    "ctaMouthful": "Play Mouthful",
+    "sourceNote": "Source: Hashibe and colleagues, Cancer Epidemiology, Biomarkers and Prevention 2009, a pooled analysis of 17 studies ({cases} people with head and neck cancer, {controls} without), table 3, adjusted for age, sex, education, race and study center. A drink there is 15.6 mL of alcohol, close to a US standard drink; the tobacco groups include cigars, pipes and smokeless tobacco. Heights and lengths assume a 4.83 in (12.3 cm) can and an 84 mm cigarette.",
+    "readPaper": "Read the paper"
   }
 }

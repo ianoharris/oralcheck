@@ -15,6 +15,7 @@ export default function Nav() {
     { href: "/screener", label: t("screener") },
     { href: "/find-care", label: t("findCare") },
     { href: "/learn", label: t("learn") },
+    { href: "/interactive", label: t("interactive") },
     { href: "/for-clinicians", label: t("forClinicians") },
     { href: "/about", label: t("about") },
   ];

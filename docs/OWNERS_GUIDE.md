@@ -481,7 +481,35 @@ either baked in at build time or computed in the visitor's browser.
 /for-clinicians         embed code, flyer, the professional framing
 /about  /privacy  /terms  /press
 /qr                     printable QR generator for flyers
+/interactive            the Interactive section (built Dec 2026):
+  /mouthful             Mouthful, the daily naming game
+  /habits               the habit counter
 ```
+
+**The Interactive section** holds the two things people can play with.
+
+- **Mouthful** asks seven questions a day ("name a part of the tongue"), 30
+  seconds each. Every answer it accepts has a score set by hand for how rarely
+  people would say it: the everyday word is worth 1 or 2, the medical term or the
+  answer most people forget is worth up to 10 ("tongue" 1, "gingiva" 7,
+  "retromolar trigone" 10). It forgives typos and extra words, and says what it
+  corrected. After each answer it shows a one-line fact; at the end, every
+  accepted answer with its source. The scores and streak live only on the
+  visitor's phone, so the "stores nothing" promise holds. The questions and
+  answers are in `src/lib/mouthful/bank.ts`; it launched with 28 questions, four
+  days' worth, which then repeat, and needs about 100 and one clinician read. It
+  is English only, because accepted answers have to be written for each
+  language, not translated. The scores are guesses at rarity, the same way the
+  game it is modelled on (Krillion) builds its answer bank; scoring from what
+  players actually type would mean storing answers.
+- **The habit counter** takes age and drinks and cigarettes a week, piles up
+  the total so far as cans and packs, and shows the odds for that habit group
+  from one table: the INHANCE pooled analysis (Hashibe 2009, table 3), 1 for
+  neither up to about 14 for heavy both. The figures are in
+  `src/lib/habitOdds.ts` with the source. If asked: it shows odds for a group,
+  not anyone's personal risk; the study groups by how much a day, not how many
+  years, so years grow the pile but not the number; and it has no category for
+  under one drink a day, so light drinking is put in "up to 2 a day".
 
 `/methods` is the most important page on the site. It's what a sceptical
 clinician reads before deciding whether to take you seriously.

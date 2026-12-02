@@ -548,8 +548,19 @@ Update both together. See `AGENTS.md`.
       (`docs/prototypes/mouthful.html`,
       https://claude.ai/artifact/QnhaSpBztrfQLsU6EGuk1x). Needs about 100 prompts and one clinician read before
       launch; could later score from real anonymous answer counts, which would
-      mean storing those. **Blocked on Ian:** feedback on both prototypes; which
-      minigames next. Then they move into the site (all three languages).
+      mean storing those. **Built into the site 2 Dec (not pushed, at Ian's
+      request):** a new Interactive section (`/interactive`, in the nav), with
+      Mouthful (redesigned in the site's own style, 30-second clock, forgives
+      typos and extra words and says what it corrected, no emojis, subtle
+      motion, streak and today's game kept on the device, 28 questions to
+      start) and the habit counter (count-up totals, the pile animating in, the
+      odds grid). Page text in English, Spanish and Portuguese; Mouthful's
+      questions are English only, with a note on the other languages. Checked
+      on phone and desktop, light and dark, no errors. **Still to do:** grow the
+      Mouthful bank to about 100 questions and get one clinician read; set its
+      day 1 to the launch date (`EPOCH` in `src/lib/mouthful/bank.ts`, now 1
+      Dec). **Blocked on Ian:** review locally, then say push; the Instagram post
+      for each (on the tracker).
 
 - [ ] **Bring visitors back (Ian, 1 Dec 2026; superseded the same day by the
       new-concept item above, Ian: not this).** 77% of visitors leave before a
