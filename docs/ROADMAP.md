@@ -600,8 +600,19 @@ Update both together. See `AGENTS.md`.
       drawing made to standard anatomy (text prompts alone gave molars, a
       cigarette and a face), the incisor crown redrawn on top because the
       model kept drawing a cone, labels, camera moves, sores and recession.
-      Total fal spend $0.36. **Blocked on Ian:** watch v2; say whether
-      Remotion becomes the reel format and whether this one gets a slot.
+      Total fal spend $0.36. **v3, 2 Dec** (Ian: the camera should move with
+      the anatomy): one continuous camera path through the section. Checking
+      the source again showed the review does not support gum recession (it
+      excluded case reports; its one study tracking recession found no
+      change), so that beat became dry mouth and gum blisters, which it does
+      report, and the habit counter's pouch text was corrected and pushed the
+      same day. In the Studio in the 25 Feb Mouth Notes slot (`2027-02-25_in_mn22`,
+      built by `register_remotion.py`). **Also built 2 Dec: the Mouthful launch
+      reel** ("Name a bone in your face. Go.", demo prompt from day 4 so Day 1
+      is not spoiled, $0.03 of a $1.50 cap), in the Studio for Thu 3 Dec 9:00am
+      CT; Mouthful's Day 1 moved to 3 Dec and pushed. **Blocked on Ian:**
+      approve the Mouthful reel before 9:00 tomorrow; approve or change the
+      pouch reel.
 
 - [ ] **Bring visitors back (Ian, 1 Dec 2026; superseded the same day by the
       new-concept item above, Ian: not this).** 77% of visitors leave before a
