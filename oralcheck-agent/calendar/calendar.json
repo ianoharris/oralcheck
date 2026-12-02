@@ -2477,7 +2477,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-16T16:00:00+00:00",
-      "status": "built",
+      "status": "approved",
       "idea": {
         "title": "What you're looking for during a monthly mouth self-exam",
         "hook": "You're standing at the bathroom mirror before bed with good light.",
@@ -2492,7 +2492,8 @@
         "slug": "what-you-re-looking-for-during-a-monthly-mouth-self-exam"
       },
       "notes": [
-        "22 Nov 2026: extend(), four posts a week. Short reel (about 12 s)."
+        "22 Nov 2026: extend(), four posts a week. Short reel (about 12 s).",
+        "2 Dec 2026: approved in the Studio."
       ],
       "folder": "2027-01-16_in_short",
       "version": 1,
@@ -2508,7 +2509,8 @@
       ],
       "files": [
         "reel.mp4"
-      ]
+      ],
+      "approved_at": "2026-12-02T20:40:55.498920+00:00"
     },
     {
       "id": "2027-01-18_in_mn11",
