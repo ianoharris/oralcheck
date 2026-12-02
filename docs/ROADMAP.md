@@ -509,13 +509,30 @@ Update both together. See `AGENTS.md`.
       of the method, the Methods page. Proposed first paper: the tool's design and
       sensitivity analysis plus aggregate reach, needing no new human data; a
       validation study is a second, later paper (IRB, consent, clinical partner,
-      biostatistician). **Blocked on Ian:** which paper; journal tier and whether
-      to pay a publication fee; whom to invite as co-authors (only with their
-      written agreement and real contribution); the affiliation line, which
-      depends on the advisor's answer on whether UW considers this UW work; a
-      written IRB determination for using the aggregate analytics.
+      biostatistician). **Ian, 1 Dec: co-written with UW-Madison faculty.**
+      Co-author request to Dr. Jason Brant drafted
+      (`outreach-drafts/2026-12-01-Jason-Brant-COAUTHOR.md`); Dr. Louise Davies
+      is the other strong candidate (her September meeting offer: did it
+      happen?). A UW co-author brings UW affiliation and, most likely, the UW
+      IRB, so the advisor question becomes a pre-submission requirement; the
+      site's no-UW-name rule stands unless UW says otherwise. **Blocked on
+      Ian:** send the Brant request; the Davies meeting status; journal tier and
+      fee.
 
-- [ ] **Bring visitors back (Ian, 1 Dec 2026).** 77% of visitors leave before a
+- [ ] **A new concept for the website (Ian, 1 Dec 2026): something interactive,
+      daily, or a tool, from what works in other niches.** Researched 1 Dec:
+      England's Heart Age Test (about 5 million completions 2015 to 2020, JMIR
+      Cardio 2023); Wordle-style daily medical games (Doctordle, Synapses;
+      engagement claims are developers' own); a randomized study where a
+      gamified lesion quiz beat ABCDE teaching (74.2% vs 63.5%), against a Cancer
+      Research UK study where image training did not help people decide when to
+      see a doctor. Pitched: a daily "worry or wait?" game with a streak kept on
+      the device and a shareable result; the parked "what's this in my mouth?"
+      explorer as the search tool. Rejected: a "mouth age" score, since no
+      validated measure exists. **Blocked on Ian:** pick one.
+
+- [ ] **Bring visitors back (Ian, 1 Dec 2026; superseded the same day by the
+      new-concept item above, Ian: not this).** 77% of visitors leave before a
       result (247 of 1,064), and nothing invites anyone back. Ideas that keep the
       store-nothing promise: a 14-day sore check that lives only on the device,
       with a calendar reminder downloaded from the browser; a monthly self-exam
