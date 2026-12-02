@@ -2109,7 +2109,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-01T23:00:00+00:00",
-      "status": "built",
+      "status": "approved",
       "idea": {
         "title": "New Year's: the two-minute self-exam, once a month",
         "hook": "The easiest New Year's resolution to keep: two minutes, once a month.",
@@ -2144,11 +2144,12 @@
         "reel.mp4"
       ],
       "review_note": "",
-      "approved_at": "2026-11-23T17:51:30.399402+00:00",
+      "approved_at": "2026-12-02T20:40:42.994005+00:00",
       "notes": [
         "23 Nov 2026: approved in the Studio.",
         "24 Nov 2026: re-themed for New Year's at Ian's request; back to review after the rebuild.",
-        "24 Nov 2026: v4 (generated) cut the exam to three areas, so v5 is scripted by hand: all seven areas in order, no lesion drawn. Back for Ian's approval."
+        "24 Nov 2026: v4 (generated) cut the exam to three areas, so v5 is scripted by hand: all seven areas in order, no lesion drawn. Back for Ian's approval.",
+        "2 Dec 2026: approved in the Studio."
       ],
       "redo_from": "approved",
       "redo_at": "2026-11-24T08:00:00+00:00"
