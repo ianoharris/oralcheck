@@ -500,8 +500,9 @@ either baked in at build time or computed in the visitor's browser.
   2, the medical term or the forgotten answer up to 10 ("tongue" 1, "gingiva"
   7). The points start from hand-set guesses and move toward what players
   actually answer, counted anonymously; the guesses count as if 2,000 people had
-  already played, so a handful of early players cannot make "tongue" rare. Until
-  the answer store is set up in Vercel, it uses the guesses alone. It forgives
+  already played, so a handful of early players cannot make "tongue" rare. The
+  counts live in an Upstash store connected to the Vercel project (since 2 Dec
+  2026); if it is ever disconnected, the game quietly falls back to the guesses. It forgives
   typos and extra words and says what it corrected. Its look is built around a
   periodontal probe, the thin marked instrument a hygienist uses: it is the
   timer, it shows each answer's points, and the final score is a row of probes
