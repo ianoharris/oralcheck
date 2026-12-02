@@ -174,7 +174,7 @@ export default function Mouthful() {
             </figure>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <button type="button" onClick={start}
-                className="h-12 rounded-[10px] bg-ink px-6 font-semibold text-warm transition-colors hover:bg-ink/85 active:scale-[0.98]">
+                className="h-12 rounded-[10px] bg-brand px-6 font-semibold text-white transition-colors hover:bg-brand-dark active:scale-[0.98]">
                 {t("start")}
               </button>
               <p className="text-sm text-ink-soft max-w-sm">{t("introFoot")}</p>
@@ -200,7 +200,7 @@ export default function Mouthful() {
                     autoFocus autoComplete="off" autoCapitalize="off" spellCheck={false} enterKeyHint="go"
                     aria-label={t("answerLabel")} placeholder={t("placeholder")}
                     className="h-14 min-w-0 flex-1 rounded-[10px] border border-ink/[0.12] bg-warm px-4 text-xl text-ink placeholder:text-ink-soft/70 transition-colors focus:border-brand focus:outline-none" />
-                  <button type="submit" className="h-14 rounded-[10px] bg-ink px-6 font-semibold text-warm transition-colors hover:bg-ink/85 active:scale-[0.98]">
+                  <button type="submit" className="h-14 rounded-[10px] bg-brand px-6 font-semibold text-white transition-colors hover:bg-brand-dark active:scale-[0.98]">
                     {t("answer")}
                   </button>
                 </form>
@@ -231,7 +231,7 @@ export default function Mouthful() {
                   )}
                 </div>
                 <button autoFocus type="button" onClick={next}
-                  className="self-start h-11 rounded-[10px] bg-ink px-5 font-semibold text-warm transition-colors hover:bg-ink/85 active:scale-[0.98]">
+                  className="self-start h-11 rounded-[10px] bg-brand px-5 font-semibold text-white transition-colors hover:bg-brand-dark active:scale-[0.98]">
                   {i + 1 < prompts.length ? t("next") : t("seeScore")}
                 </button>
               </motion.div>
@@ -324,7 +324,7 @@ export default function Mouthful() {
               <p className="font-serif text-2xl text-ink">{t("comeBack")}</p>
               <p className="text-ink-soft max-w-prose">{t("disclaimer")}</p>
               <div className="flex flex-wrap gap-3">
-                <Link href="/screener" className="h-11 inline-flex items-center rounded-[10px] bg-ink px-5 font-semibold text-warm transition-colors hover:bg-ink/85">{t("ctaScreener")}</Link>
+                <Link href="/screener" className="h-11 inline-flex items-center rounded-[10px] bg-accent px-5 font-semibold text-white transition-colors hover:bg-accent-dark">{t("ctaScreener")}</Link>
                 <Link href="/interactive" className="h-11 inline-flex items-center rounded-[10px] border border-ink/[0.12] px-5 font-semibold text-ink transition-colors hover:bg-warm-dim/60">{t("ctaMore")}</Link>
               </div>
             </div>

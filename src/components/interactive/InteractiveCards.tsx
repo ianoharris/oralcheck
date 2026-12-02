@@ -62,7 +62,7 @@ export default function InteractiveCards() {
                 <p className="text-sm text-ink-soft">{c.tag}</p>
                 <h2 className="font-serif text-4xl text-ink">{c.title}</h2>
                 <p className="text-ink-soft leading-relaxed max-w-prose">{c.body}</p>
-                <span className="mt-1 self-start h-11 inline-flex items-center rounded-[10px] bg-ink px-5 font-semibold text-warm transition-colors group-hover:bg-ink/85">{c.cta}</span>
+                <span className="mt-1 self-start h-11 inline-flex items-center rounded-[10px] bg-brand px-5 font-semibold text-white transition-colors group-hover:bg-brand-dark">{c.cta}</span>
               </div>
             </Link>
           </motion.div>

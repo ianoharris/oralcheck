@@ -74,7 +74,7 @@ function Pile({ kind, total, unit }: { kind: HabitKind; total: number; unit: num
   );
 }
 
-const btnInk = "h-11 inline-flex items-center rounded-[10px] bg-ink px-5 font-semibold text-warm transition-colors hover:bg-ink/85 disabled:opacity-40 disabled:hover:bg-ink";
+const btnInk = "h-11 inline-flex items-center rounded-[10px] bg-brand px-5 font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-40 disabled:hover:bg-brand";
 const btnQuiet = "h-11 inline-flex items-center rounded-[10px] border border-ink/[0.12] px-5 font-semibold text-ink transition-colors hover:bg-warm-dim/60";
 
 export default function HabitCounter() {
@@ -157,7 +157,7 @@ export default function HabitCounter() {
             <div className="flex flex-wrap gap-2" role="group" aria-label={t("pickTitle")}>
               {HABITS.map((k) => (
                 <button key={k} type="button" aria-pressed={habits[k].on} onClick={() => set(k, { on: !habits[k].on })}
-                  className={`h-11 inline-flex items-center gap-2 rounded-[10px] border px-3.5 text-sm transition-colors ${habits[k].on ? "border-ink bg-ink/[0.04] text-ink" : "border-ink/[0.12] text-ink-soft hover:text-ink"}`}>
+                  className={`h-11 inline-flex items-center gap-2 rounded-[10px] border px-3.5 text-sm transition-colors ${habits[k].on ? "border-brand bg-brand-soft text-brand" : "border-ink/[0.12] text-ink-soft hover:text-ink"}`}>
                   <Icon kind={k} scale={k === "cigs" ? 0.6 : 0.75} />{t(`habit.${k}.short`)}
                 </button>
               ))}
@@ -238,7 +238,7 @@ export default function HabitCounter() {
               <div role="tablist" aria-label={t("pileSwitch")} className="flex flex-wrap gap-2">
                 {active.map((k) => (
                   <button key={k} type="button" role="tab" aria-selected={k === shownHabit} onClick={() => setFocus(k)}
-                    className={`h-9 inline-flex items-center gap-2 rounded-lg border px-3 text-sm transition-colors ${k === shownHabit ? "border-ink text-ink" : "border-ink/[0.10] text-ink-soft hover:text-ink"}`}>
+                    className={`h-9 inline-flex items-center gap-2 rounded-lg border px-3 text-sm transition-colors ${k === shownHabit ? "border-brand bg-brand-soft text-brand" : "border-ink/[0.10] text-ink-soft hover:text-ink"}`}>
                     <Icon kind={k} scale={k === "cigs" ? 0.5 : 0.6} />{t(`habit.${k}.short`)}
                   </button>
                 ))}
@@ -378,7 +378,7 @@ export default function HabitCounter() {
               </p>
             </details>
             <div className="flex flex-wrap gap-3">
-              <Link href="/screener" className={btnInk}>{t("ctaScreener")}</Link>
+              <Link href="/screener" className="h-11 inline-flex items-center rounded-[10px] bg-accent px-5 font-semibold text-white transition-colors hover:bg-accent-dark">{t("ctaScreener")}</Link>
               <Link href="/interactive" className={btnQuiet}>{t("ctaMore")}</Link>
               <button type="button" className="h-11 px-2 text-sm text-ink-soft hover:text-ink transition-colors" onClick={() => go("tab")}>{t("startOver")}</button>
             </div>
