@@ -528,10 +528,18 @@ Update both together. See `AGENTS.md`.
       Research UK study where image training did not help people decide when to
       see a doctor. Rejected: a "mouth age" score, since no validated measure
       exists; the daily "worry or wait?" game (Ian, 1 Dec: does not like it).
-      Pitched instead: mirror mode (front camera as a mirror, guided seven-area
-      self-exam, nothing recorded); a free or low-cost exam finder by ZIP code;
-      "you draw it" charts; the "what's this in my mouth?" explorer; a habit
-      counter. **Blocked on Ian:** pick one.
+      Pitched instead: mirror mode, an exam finder, "you draw it" charts, the
+      "what's this in my mouth?" explorer, a habit counter. **Ian, 1 Dec:** the
+      finder already exists (`/find-care`); the explorer is out; mirror mode is a
+      maybe; yes to small minigames like "you draw it", many of them on oral
+      topics; and the habit counter, his version: age and drinks and cigarettes
+      a week, the whole amount drawn as a pile, then the risk. **Prototype
+      built 1 Dec** (`docs/prototypes/habit-counter.html`, private link
+      https://claude.ai/artifact/Pd7j6kWhm15nkRJLpboSTM): cans and packs piled,
+      stacked height and distance, then the INHANCE grid (Hashibe 2009 Table 3,
+      head and neck cancer, cigarettes per day by drinks per day, 1 to 14.23)
+      with the matching box lit. **Blocked on Ian:** feedback on the prototype;
+      which minigames first. Then it moves into the site (all three languages).
 
 - [ ] **Bring visitors back (Ian, 1 Dec 2026; superseded the same day by the
       new-concept item above, Ian: not this).** 77% of visitors leave before a
@@ -2092,6 +2100,8 @@ Newest first.
   evidence was mixed anyway: a gamified lesion quiz beat ABCDE teaching in a
   randomized study, but Cancer Research UK found image training did not help
   people decide when to see a doctor.
+- **A "what's this in my mouth?" explorer (parked since October; dropped 1 Dec
+  2026).** Ian: not worth building.
 - **A "mouth age" score (1 Dec 2026).** Modelled on England's Heart Age Test,
   but no validated oral equivalent exists, so the number would be invented.
 
