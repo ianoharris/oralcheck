@@ -595,8 +595,13 @@ Update both together. See `AGENTS.md`.
       27.5 s, renders in about 16 s on the laptop. Two backgrounds from fal
       Qwen-Image, about $0.05 (`fal_spend.log`). Not in the calendar. Like
       counts cannot be hidden through Meta's API; app only (checked 2 Dec).
-      **Blocked on Ian:** watch it; say whether Remotion becomes the reel
-      format and whether this one gets a calendar slot.
+      **v2 the same day** (Ian: more realistic anatomy, $2 cap, keep 25 to
+      30 s): a realistic section rendered by nano-banana from a reference
+      drawing made to standard anatomy (text prompts alone gave molars, a
+      cigarette and a face), the incisor crown redrawn on top because the
+      model kept drawing a cone, labels, camera moves, sores and recession.
+      Total fal spend $0.36. **Blocked on Ian:** watch v2; say whether
+      Remotion becomes the reel format and whether this one gets a slot.
 
 - [ ] **Bring visitors back (Ian, 1 Dec 2026; superseded the same day by the
       new-concept item above, Ian: not this).** 77% of visitors leave before a
