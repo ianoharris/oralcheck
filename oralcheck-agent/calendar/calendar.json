@@ -3013,7 +3013,7 @@
       "status": "built",
       "idea": {
         "title": "Mouth Notes: a year of vaping, what is known and what is not",
-        "hook": "A year of vaping and your mouth: what is known, and what is not.",
+        "hook": "Your mouth after a year of vaping.",
         "brief": "Mouth Notes, season 2. Scene 'vape' in anim.py; sources in the scene file and the caption.",
         "topic": "tobacco_all_forms",
         "shape": "mouth_notes",
@@ -3028,12 +3028,13 @@
       },
       "notes": [
         "22 Nov 2026: extend(), four posts a week.",
-        "29 Nov 2026: built in a Claude session (scene vape)."
+        "29 Nov 2026: built in a Claude session (scene vape).",
+        "01 Dec 2026: built in a Claude session (scene vape)."
       ],
       "folder": "2027-02-15_in_mn19",
-      "version": 1,
+      "version": 2,
       "uploaded": false,
-      "hook": "A year of vaping and your mouth: what is known, and what is not.",
+      "hook": "Your mouth after a year of vaping.",
       "caption": "Mouth Notes, how it works: vaping and your mouth.\n\nKnown: the aerosol is not just water vapor. It can carry nicotine, flavorings, metals such as nickel, tin and lead, and some cancer-causing chemicals. It usually has fewer harmful chemicals than cigarette smoke, which is not the same as none. Studies link vaping to gum inflammation and gum disease, though most are short and small. Nicotine is highly addictive.\n\nNot known yet: the long-term risk, including for mouth cancer.\n\nThe CDC says young people should not vape at all; for adults who smoke, it may only help as a complete swap. Whatever you use, a sore or patch that lasts two weeks gets checked.\n\nSources: CDC, Health Effects of Vaping; Yang et al., systematic review of e-cigarettes and oral health (2020). Illustration for education, not to scale. Real photo used with permission, product name removed.\n\nFree, private risk check: oralcheck.org",
       "hashtags": [
         "vaping",
