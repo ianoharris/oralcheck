@@ -8,19 +8,20 @@ import { loadFont as loadSans } from "@remotion/google-fonts/SourceSans3";
 /**
  * Mouth Notes: nicotine pouches and your gums. Silent, captioned.
  * Source: "What is the impact of nicotine pouches on oral health: a systematic review",
- * BMC Oral Health 2024 (PMC11297755). Most reported side effects: oral lesions and sore mouth;
- * gum recession appears in case reports; long-term effects unknown.
+ * BMC Oral Health 2024 (PMC11297755). Lesions at the placement site were common; most reported: mouth lesions (48%) and
+ * sore mouth (37%); dry mouth and gingival blisters also reported; long-term effects and malignant potential unknown.
+ * (The review excluded case reports and found no change in gum recession, so the reel makes no recession claim.)
  */
 
-const { fontFamily: SERIF } = loadSerif();
-const { fontFamily: SANS } = loadSans("normal", { weights: ["400", "600"] });
+export const { fontFamily: SERIF } = loadSerif();
+export const { fontFamily: SANS } = loadSans("normal", { weights: ["400", "600"] });
 
-const C = { paper: "#f4f1ea", ink: "#14201f", soft: "#3f5453", teal: "#0d7377", tealLight: "#14a8ae", coral: "#e8634a", tooth: "#fbf9f5", root: "#ece3cf" };
-const EASE = Easing.bezier(0.16, 1, 0.3, 1);
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const C = { paper: "#f4f1ea", ink: "#14201f", soft: "#3f5453", teal: "#0d7377", tealLight: "#14a8ae", coral: "#e8634a", tooth: "#fbf9f5", root: "#ece3cf" };
+export const EASE = Easing.bezier(0.16, 1, 0.3, 1);
+export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 /** Captions: the words appear one at a time, in reading order, starting at `start` frames into the scene. */
-const Words: React.FC<{ text: string; start?: number; perWord?: number; size?: number; color?: string; font?: string; weight?: number; accent?: string[] }> = ({
+export const Words: React.FC<{ text: string; start?: number; perWord?: number; size?: number; color?: string; font?: string; weight?: number; accent?: string[] }> = ({
   text, start = 0, perWord = 4, size = 92, color = C.ink, font = SERIF, weight = 400, accent = [],
 }) => {
   const frame = useCurrentFrame();
@@ -42,7 +43,7 @@ const Words: React.FC<{ text: string; start?: number; perWord?: number; size?: n
 };
 
 /** Slow push-in on a still, so the picture keeps moving. */
-const Still: React.FC<{ src: string; from?: number; to?: number; dim?: number }> = ({ src, from = 1.04, to = 1.16, dim = 0 }) => {
+export const Still: React.FC<{ src: string; from?: number; to?: number; dim?: number }> = ({ src, from = 1.04, to = 1.16, dim = 0 }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   return (
@@ -53,7 +54,7 @@ const Still: React.FC<{ src: string; from?: number; to?: number; dim?: number }>
   );
 };
 
-const FadeIn: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const FadeIn: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const frame = useCurrentFrame();
   return <AbsoluteFill style={{ opacity: interpolate(frame, [0, 8], [0, 1], clamp) }}>{children}</AbsoluteFill>;
 };
@@ -66,8 +67,8 @@ const FadeIn: React.FC<{ children: React.ReactNode }> = ({ children }) => {
  * - a dashed ring on the contact spot (`ring` 0..1).
  * A camera (`zoom`, focus point in image pixels) moves over all layers together. Image space is 1080 x 1920.
  */
-const RealSection: React.FC<{ sores?: number; recede?: number; ring?: number; zoom?: number; fx?: number; fy?: number }> = ({
-  sores = 0, recede = 0, ring = 0, zoom = 1, fx = 540, fy = 1000,
+const RealSection: React.FC<{ sores?: number; recede?: number; blisters?: number; ring?: number; zoom?: number; fx?: number; fy?: number }> = ({
+  sores = 0, recede = 0, blisters = 0, ring = 0, zoom = 1, fx = 540, fy = 1000,
 }) => {
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
@@ -99,6 +100,11 @@ const RealSection: React.FC<{ sores?: number; recede?: number; ring?: number; zo
             return <ellipse key={i} cx={x} cy={y} rx={rr * 0.8 * k} ry={rr * 1.3 * k} fill="#c83c35" opacity={0.85} filter="url(#soft)" />;
           })}
           <ellipse cx={553} cy={1100} rx={9 * sores} ry={34 * sores} fill="#ffffff" opacity={0.75 * sores} filter="url(#softer)" />
+          {/* small blisters on the gum above the pouch */}
+          {[[521, 958, 11], [536, 990, 9], [512, 1000, 8], [530, 1022, 7]].map(([x, y, rr], i) => {
+            const k = Math.min(1, Math.max(0, blisters * 4 - i));
+            return <circle key={`b${i}`} cx={x} cy={y} r={rr * k} fill="#fff6f2" fillOpacity={0.85} stroke="#e98f88" strokeWidth={2} />;
+          })}
           {ring > 0 && <ellipse cx={530} cy={1130} rx={120} ry={170} fill="none" stroke={C.coral} strokeWidth={8} strokeDasharray="22 16" opacity={ring} />}
         </svg>
       </AbsoluteFill>
@@ -134,7 +140,7 @@ const Labels: React.FC<{ labels: number }> = ({ labels }) => {
 /** Paper fade at the top so captions read over the picture. */
 const TopFade = () => <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(244,241,234,0.96) 0%, rgba(244,241,234,0.9) 24%, rgba(244,241,234,0) 40%)" }} />;
 
-const Card: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, bg = C.paper }) => (
+export const Card: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, bg = C.paper }) => (
   <AbsoluteFill style={{ background: bg, padding: "150px 90px 120px", gap: 40, justifyContent: "space-between" }}>{children}</AbsoluteFill>
 );
 
@@ -150,29 +156,14 @@ const Hook = () => (
   </AbsoluteFill>
 );
 
-const SitsThere = () => {
+/** A caption block that fades out over its last 8 frames, so captions hand over while the camera keeps moving. */
+const Caption: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
   return (
-    <FadeIn>
-      <RealSection zoom={interpolate(frame, [0, 90], [1.0, 1.06], clamp)} />
-      <TopFade />
-      <Labels labels={interpolate(frame, [12, 60], [0, 1], clamp)} />
-      <AbsoluteFill style={{ padding: "150px 90px" }}><Words text="It sits in one spot, right against your gum." accent={["gum"]} size={88} /></AbsoluteFill>
-    </FadeIn>
-  );
-};
-
-const Sores = () => {
-  const frame = useCurrentFrame();
-  return (
-    <FadeIn>
-      <RealSection sores={interpolate(frame, [45, 105], [0, 1], clamp)} zoom={interpolate(frame, [0, 50], [1, 2.1], { ...clamp, easing: EASE })} fx={545} fy={1130} />
-      <TopFade />
-      <AbsoluteFill style={{ padding: "150px 90px", gap: 20 }}>
-        <Words text="The problem studies report most:" size={52} font={SANS} color={C.soft} perWord={3} />
-        <Words text="Sores right where it sits." start={24} accent={["Sores"]} size={104} />
-      </AbsoluteFill>
-    </FadeIn>
+    <AbsoluteFill style={{ padding: "150px 90px", gap: 22, opacity: interpolate(frame, [durationInFrames - 8, durationInFrames], [1, 0], clamp) }}>
+      {children}
+    </AbsoluteFill>
   );
 };
 
@@ -180,47 +171,62 @@ const SoreMouth = () => (
   <FadeIn>
     <Still src="pouch_single.jpg" from={1.1} to={1.2} dim={0.8} />
     <AbsoluteFill style={{ padding: "170px 90px" }}>
-      <Words text="Next most common: a sore mouth." accent={["sore", "mouth"]} size={104} />
+      <Words text="Ever had a sore mouth from one?" accent={["sore", "mouth"]} size={104} perWord={3} />
     </AbsoluteFill>
   </FadeIn>
 );
 
-const Recede = () => {
+/**
+ * One continuous camera move through the section: wide with labels, down to where the pouch presses as the sores
+ * appear, up to the gumline as it recedes, back out wide for "and cancer?", then in to the spot to check.
+ * Keyframes are in frames from the start of this scene; the camera never cuts.
+ */
+const Journey = () => {
   const frame = useCurrentFrame();
+  const keys = [0, 75, 120, 230, 275, 380, 425, 500, 545, 600];
+  const cam = (v: number[]) => interpolate(frame, keys, v, { ...clamp, easing: Easing.inOut(Easing.cubic) });
   return (
     <FadeIn>
-      <RealSection recede={interpolate(frame, [40, 85], [0, 1], { ...clamp, easing: EASE })} zoom={interpolate(frame, [0, 120], [1.2, 1.7], { ...clamp, easing: EASE })} fx={600} fy={950} />
+      <RealSection
+        zoom={cam([1.0, 1.06, 2.0, 2.05, 2.3, 2.35, 1.05, 1.07, 1.55, 1.6])}
+        fx={cam([540, 540, 545, 545, 528, 528, 540, 540, 540, 540])}
+        fy={cam([1000, 1000, 1130, 1130, 990, 990, 1050, 1050, 1130, 1130])}
+        sores={interpolate(frame, [140, 200], [0, 1], clamp)}
+        blisters={interpolate(frame, [285, 330], [0, 1], clamp)}
+        ring={interpolate(frame, [520, 540], [0, 1], clamp)}
+      />
       <TopFade />
-      <AbsoluteFill style={{ padding: "150px 90px", gap: 20 }}>
-        <Words text="Rarer, in case reports:" size={52} font={SANS} color={C.soft} perWord={3} />
-        <Words text="gums pulling back from the teeth." start={18} accent={["pulling", "back"]} size={100} />
+      <AbsoluteFill style={{ opacity: interpolate(frame, [95, 115], [1, 0], clamp) }}>
+        <Labels labels={interpolate(frame, [10, 60], [0, 1], clamp)} />
       </AbsoluteFill>
-    </FadeIn>
-  );
-};
-
-const Unknown = () => (
-  <FadeIn>
-    <Card bg={C.teal}>
-      <Words text="And cancer?" size={124} color={C.paper} />
-      <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-        <Words text="Nobody knows yet." start={30} size={124} color={C.paper} />
-        <Words text="Pouches are too new for long-term studies." start={52} size={60} font={SANS} color="#cfe6e5" perWord={3} />
-      </div>
-    </Card>
-  </FadeIn>
-);
-
-const Check = () => {
-  const frame = useCurrentFrame();
-  return (
-    <FadeIn>
-      <RealSection sores={0.6} ring={interpolate(frame, [18, 32], [0, 1], clamp)} zoom={interpolate(frame, [0, 100], [1.5, 1.6], clamp)} fx={540} fy={1130} />
-      <TopFade />
-      <AbsoluteFill style={{ padding: "150px 90px", gap: 24 }}>
-        <Words text="Check the spot where it sits." size={96} />
-        <Words text="A sore that lasts two weeks? Get it looked at." start={36} size={60} font={SANS} weight={600} color={C.teal} perWord={3} accent={["two", "weeks"]} />
-      </AbsoluteFill>
+      <Sequence name="It sits there"  durationInFrames={112}>
+        <Caption><Words text="It sits in one spot, right against your gum." accent={["gum"]} size={88} /></Caption>
+      </Sequence>
+      <Sequence name="Sores" from={112} durationInFrames={130}>
+        <Caption>
+          <Words text="Reported most in studies:" size={52} font={SANS} color={C.soft} perWord={3} />
+          <Words text="Sores right where it sits." start={18} accent={["Sores"]} size={104} />
+        </Caption>
+      </Sequence>
+      <Sequence name="Also reported" from={242} durationInFrames={150}>
+        <Caption>
+          <Words text="Also reported:" size={52} font={SANS} color={C.soft} perWord={3} />
+          <Words text="dry mouth and blisters on the gums." start={14} accent={["blisters"]} size={100} />
+        </Caption>
+      </Sequence>
+      <Sequence name="Unknown" from={392} durationInFrames={110}>
+        <Caption>
+          <Words text="And cancer?" size={110} />
+          <Words text="Nobody knows yet." start={22} size={110} accent={["Nobody", "knows", "yet"]} />
+          <Words text="Pouches are too new for long-term studies." start={44} size={54} font={SANS} color={C.soft} perWord={3} />
+        </Caption>
+      </Sequence>
+      <Sequence name="Check" from={502} durationInFrames={98}>
+        <Caption>
+          <Words text="Check the spot where it sits." size={96} />
+          <Words text="A sore that lasts two weeks? Get it looked at." start={30} size={60} font={SANS} weight={600} color={C.teal} perWord={3} accent={["two", "weeks"]} />
+        </Caption>
+      </Sequence>
     </FadeIn>
   );
 };
@@ -242,14 +248,10 @@ export const PouchGums: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: C.paper }}>
       <Track name="Scenes">
-        <Sequence name="Hook" from={0} durationInFrames={2.5 * fps}><Hook /></Sequence>
-        <Sequence name="Sits there" from={2.5 * fps} durationInFrames={3 * fps}><SitsThere /></Sequence>
-        <Sequence name="Sores" from={5.5 * fps} durationInFrames={4 * fps}><Sores /></Sequence>
-        <Sequence name="Sore mouth" from={9.5 * fps} durationInFrames={3 * fps}><SoreMouth /></Sequence>
-        <Sequence name="Recession" from={12.5 * fps} durationInFrames={4 * fps}><Recede /></Sequence>
-        <Sequence name="Unknown" from={16.5 * fps} durationInFrames={4 * fps}><Unknown /></Sequence>
-        <Sequence name="Check" from={20.5 * fps} durationInFrames={3.5 * fps}><Check /></Sequence>
-        <Sequence name="End" from={24 * fps} durationInFrames={3.5 * fps}><End /></Sequence>
+        <Sequence name="Hook"  durationInFrames={2.5 * fps}><Hook /></Sequence>
+        <Sequence name="Sore mouth" from={2.5 * fps} durationInFrames={2 * fps}><SoreMouth /></Sequence>
+        <Sequence name="Journey" from={4.5 * fps} durationInFrames={20 * fps}><Journey /></Sequence>
+        <Sequence name="End" from={24.5 * fps} durationInFrames={3.5 * fps}><End /></Sequence>
       </Track>
     </AbsoluteFill>
   );
