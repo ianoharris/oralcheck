@@ -59,37 +59,80 @@ const FadeIn: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 };
 
 /**
- * Side view of the front of the mouth: lip on the left, a lower front tooth, the gum over its root,
- * and the pouch tucked between lip and gum. `sores` 0..1 brings in the irritation where the pouch sits;
- * `recede` 0..1 pulls the gum line down the tooth.
+ * The realistic section (fal nano-banana render of RefDiagram, checked against anatomy), with deterministic layers on top:
+ * - the incisor crown redrawn as a chisel-shaped wedge (the model kept drawing a cone),
+ * - sores where the pouch presses on the gum lining (`sores` 0..1),
+ * - the gum edge on the lip side sliding down the tooth (`recede` 0..1),
+ * - a dashed ring on the contact spot (`ring` 0..1).
+ * A camera (`zoom`, focus point in image pixels) moves over all layers together. Image space is 1080 x 1920.
  */
-const Mouth: React.FC<{ pouch?: number; sores?: number; recede?: number; ring?: number }> = ({ pouch = 1, sores = 0, recede = 0, ring = 0 }) => {
-  const g = 540 + recede * 110; // gum line on the tooth
-  const label = { fontFamily: SANS, fontSize: 36, fill: C.soft } as const;
+const RealSection: React.FC<{ sores?: number; recede?: number; ring?: number; zoom?: number; fx?: number; fy?: number }> = ({
+  sores = 0, recede = 0, ring = 0, zoom = 1, fx = 540, fy = 1000,
+}) => {
   return (
-    <svg viewBox="0 0 900 1000" style={{ width: 900, height: 1000 }}>
-      {/* lower front tooth, side view: thin biting edge at the top, root below the gum */}
-      <path d="M560 230 C548 300 530 420 512 540 L540 900 C548 935 598 935 606 900 L642 540 C620 420 588 300 574 230 C570 218 564 218 560 230 Z" fill={C.root} stroke={C.soft} strokeWidth={4} />
-      <path d="M560 230 C548 300 530 420 512 540 L642 540 C620 420 588 300 574 230 C570 218 564 218 560 230 Z" fill={C.tooth} stroke={C.soft} strokeWidth={4} />
-      {/* gum; its edge slides down the tooth as it recedes */}
-      <path d={`M415 1000 L415 900 C432 780 470 ${g + 70} 512 ${g} C530 ${g - 12} 560 ${g + 16} 642 ${g} C700 ${g + 6} 800 ${g + 20} 900 ${g + 30} L900 1000 Z`} fill={C.teal} opacity={0.9} />
-      {/* irritation on the gum where the pouch sits */}
-      {[[482, 690, 24], [470, 770, 20], [494, 630, 15], [458, 840, 14]].map(([x, y, r], i) => (
-        <circle key={i} cx={x} cy={y} r={r * Math.min(1, Math.max(0, sores * 4 - i))} fill={C.coral} stroke={C.paper} strokeWidth={3} />
-      ))}
-      {/* the pouch, tucked between lip and gum */}
-      <rect x={378} y={640} width={78} height={200} rx={34} fill="#ffffff" stroke={C.soft} strokeWidth={3} opacity={pouch} transform="rotate(-6 417 740)" />
-      {/* lower lip, curling down into the fold where it meets the gum */}
-      <path d="M80 380 C200 360 330 380 380 470 C400 520 380 640 372 760 C366 860 390 930 415 1000 L0 1000 L0 390 Z" fill={C.tealLight} opacity={0.3} />
-      <path d="M80 380 C200 360 330 380 380 470 C400 520 380 640 372 760 C366 860 390 930 415 1000" fill="none" stroke={C.teal} strokeWidth={5} />
-      {ring > 0 && <circle cx={440} cy={740} r={130} fill="none" stroke={C.coral} strokeWidth={8} strokeDasharray="20 16" opacity={ring} />}
-      <text x={170} y={600} {...label}>lip</text>
-      <text x={730} y={g + 150} {...label} fill={C.paper}>gum</text>
-      <text x={660} y={330} {...label}>tooth</text>
-      {pouch > 0.5 && ring === 0 && <text x={300} y={610} {...label}>pouch</text>}
-    </svg>
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <AbsoluteFill style={{ scale: String(zoom), transformOrigin: `${fx}px ${fy}px` }}>
+        <Img src={staticFile("xs_real2.png")} style={{ width: 1080, height: 1920 }} />
+        {recede > 0 && <Img src={staticFile("xs_recede.png")} style={{ position: "absolute", inset: 0, width: 1080, height: 1920, opacity: recede }} />}
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, width: 1080, height: 1920 }}>
+          <defs>
+            <linearGradient id="enamel" x1="0" x2="1">
+              <stop offset="0" stopColor="#dfe3e3" /><stop offset=".3" stopColor="#ffffff" /><stop offset=".7" stopColor="#f6f6f3" /><stop offset="1" stopColor="#d6dad9" />
+            </linearGradient>
+            <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#d5e3e6" stopOpacity={0.9} /><stop offset=".25" stopColor="#ffffff" stopOpacity={0} />
+            </linearGradient>
+            <filter id="soft"><feGaussianBlur stdDeviation="3" /></filter>
+            <filter id="softer"><feGaussianBlur stdDeviation="6" /></filter>
+          </defs>
+          {/* recession: the lip-side gum collar gives way, leaving the root surface open to the mouth */}
+
+          {/* incisor crown: chisel-shaped wedge, nearly straight lip side, gently concave tongue side with a cingulum */}
+          <path d="M598 546 L644 550 C660 640 688 740 708 800 C732 826 750 860 742 900 C690 912 600 912 522 900 C540 800 566 660 598 546 Z" fill="url(#enamel)" stroke="#c9cdcb" strokeWidth={3} />
+          <path d="M598 546 L644 550 C650 570 654 590 656 610 L590 600 Z" fill="url(#edge)" />
+          <path d="M600 600 C590 680 575 780 560 880" stroke="#ffffff" strokeWidth={10} strokeLinecap="round" opacity={0.7} filter="url(#soft)" />
+          {/* the gum collar redrawn over the crown's neck so the crown sits behind it */}
+          <path opacity={1 - recede} d="M510 905 C530 880 560 878 600 890 C640 900 690 894 744 900 L744 915 L510 915 Z" fill="#f7cfc9" filter="url(#soft)" />
+          {/* sores where the pouch presses */}
+          {[[552, 1060, 13], [558, 1135, 15], [550, 1205, 11], [560, 1180, 8]].map(([x, y, rr], i) => {
+            const k = Math.min(1, Math.max(0, sores * 4 - i));
+            return <ellipse key={i} cx={x} cy={y} rx={rr * 0.8 * k} ry={rr * 1.3 * k} fill="#c83c35" opacity={0.85} filter="url(#soft)" />;
+          })}
+          <ellipse cx={553} cy={1100} rx={9 * sores} ry={34 * sores} fill="#ffffff" opacity={0.75 * sores} filter="url(#softer)" />
+          {ring > 0 && <ellipse cx={530} cy={1130} rx={120} ry={170} fill="none" stroke={C.coral} strokeWidth={8} strokeDasharray="22 16" opacity={ring} />}
+        </svg>
+      </AbsoluteFill>
+    </AbsoluteFill>
   );
 };
+
+/** Labels with leader lines, drawn above the caption backdrop. */
+const Labels: React.FC<{ labels: number }> = ({ labels }) => {
+  const lab = (x: number, y: number, tx: number, ty: number, text: string, i: number) => {
+    const k = Math.min(1, Math.max(0, labels * 5 - i));
+    return (
+      <g key={text} opacity={k}>
+        <line x1={x} y1={y} x2={x + (tx - x) * k} y2={y + (ty - y) * k} stroke={C.ink} strokeWidth={2.5} />
+        <circle cx={x} cy={y} r={7} fill={C.ink} />
+        <text x={tx + (tx < x ? -12 : 12)} y={ty + 12} textAnchor={tx < x ? "end" : "start"} fontFamily={SANS} fontWeight={600} fontSize={42} fill={C.ink} stroke={C.paper} strokeWidth={10} paintOrder="stroke">{text}</text>
+      </g>
+    );
+  };
+  return (
+    <AbsoluteFill>
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, width: 1080, height: 1920 }}>
+          {lab(260, 760, 330, 520, "lip", 0)}
+          {lab(470, 1180, 230, 1420, "pouch", 1)}
+          {lab(800, 1000, 900, 1110, "gum", 2)}
+          {lab(640, 700, 860, 600, "tooth", 3)}
+          {lab(700, 1500, 820, 1660, "jawbone", 4)}
+        </svg>
+    </AbsoluteFill>
+  );
+};
+
+/** Paper fade at the top so captions read over the picture. */
+const TopFade = () => <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(244,241,234,0.96) 0%, rgba(244,241,234,0.9) 24%, rgba(244,241,234,0) 40%)" }} />;
 
 const Card: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, bg = C.paper }) => (
   <AbsoluteFill style={{ background: bg, padding: "150px 90px 120px", gap: 40, justifyContent: "space-between" }}>{children}</AbsoluteFill>
@@ -111,12 +154,10 @@ const SitsThere = () => {
   const frame = useCurrentFrame();
   return (
     <FadeIn>
-      <Card>
-        <Words text="It sits in one spot, right against your gum." accent={["gum"]} />
-        <div style={{ alignSelf: "center", translate: interpolate(frame, [0, 40], ["0px 40px", "0px 0px"], { ...clamp, easing: EASE }) }}>
-          <Mouth pouch={interpolate(frame, [10, 30], [0, 1], clamp)} />
-        </div>
-      </Card>
+      <RealSection zoom={interpolate(frame, [0, 90], [1.0, 1.06], clamp)} />
+      <TopFade />
+      <Labels labels={interpolate(frame, [12, 60], [0, 1], clamp)} />
+      <AbsoluteFill style={{ padding: "150px 90px" }}><Words text="It sits in one spot, right against your gum." accent={["gum"]} size={88} /></AbsoluteFill>
     </FadeIn>
   );
 };
@@ -125,13 +166,12 @@ const Sores = () => {
   const frame = useCurrentFrame();
   return (
     <FadeIn>
-      <Card>
-        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <Words text="The problem studies report most:" size={56} font={SANS} color={C.soft} perWord={3} />
-          <Words text="Sores right where it sits." start={24} accent={["Sores"]} size={110} />
-        </div>
-        <div style={{ alignSelf: "center" }}><Mouth sores={interpolate(frame, [40, 100], [0, 1], clamp)} /></div>
-      </Card>
+      <RealSection sores={interpolate(frame, [45, 105], [0, 1], clamp)} zoom={interpolate(frame, [0, 50], [1, 2.1], { ...clamp, easing: EASE })} fx={545} fy={1130} />
+      <TopFade />
+      <AbsoluteFill style={{ padding: "150px 90px", gap: 20 }}>
+        <Words text="The problem studies report most:" size={52} font={SANS} color={C.soft} perWord={3} />
+        <Words text="Sores right where it sits." start={24} accent={["Sores"]} size={104} />
+      </AbsoluteFill>
     </FadeIn>
   );
 };
@@ -149,13 +189,12 @@ const Recede = () => {
   const frame = useCurrentFrame();
   return (
     <FadeIn>
-      <Card>
-        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <Words text="Rarer, in case reports:" size={56} font={SANS} color={C.soft} perWord={3} />
-          <Words text="gums pulling back from the teeth." start={18} accent={["pulling", "back"]} size={104} />
-        </div>
-        <div style={{ alignSelf: "center" }}><Mouth recede={interpolate(frame, [40, 110], [0, 1], { ...clamp, easing: EASE })} /></div>
-      </Card>
+      <RealSection recede={interpolate(frame, [40, 85], [0, 1], { ...clamp, easing: EASE })} zoom={interpolate(frame, [0, 120], [1.2, 1.7], { ...clamp, easing: EASE })} fx={600} fy={950} />
+      <TopFade />
+      <AbsoluteFill style={{ padding: "150px 90px", gap: 20 }}>
+        <Words text="Rarer, in case reports:" size={52} font={SANS} color={C.soft} perWord={3} />
+        <Words text="gums pulling back from the teeth." start={18} accent={["pulling", "back"]} size={100} />
+      </AbsoluteFill>
     </FadeIn>
   );
 };
@@ -176,15 +215,12 @@ const Check = () => {
   const frame = useCurrentFrame();
   return (
     <FadeIn>
-      <Card>
-        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-          <Words text="Check the spot where it sits." size={100} />
-          <Words text="A sore that lasts two weeks? Get it looked at." start={36} size={64} font={SANS} weight={600} color={C.teal} perWord={3} accent={["two", "weeks"]} />
-        </div>
-        <div style={{ alignSelf: "center" }}>
-          <Mouth pouch={interpolate(frame, [0, 20], [1, 0], clamp)} sores={0.5} ring={interpolate(frame, [20, 34], [0, 1], clamp)} />
-        </div>
-      </Card>
+      <RealSection sores={0.6} ring={interpolate(frame, [18, 32], [0, 1], clamp)} zoom={interpolate(frame, [0, 100], [1.5, 1.6], clamp)} fx={540} fy={1130} />
+      <TopFade />
+      <AbsoluteFill style={{ padding: "150px 90px", gap: 24 }}>
+        <Words text="Check the spot where it sits." size={96} />
+        <Words text="A sore that lasts two weeks? Get it looked at." start={36} size={60} font={SANS} weight={600} color={C.teal} perWord={3} accent={["two", "weeks"]} />
+      </AbsoluteFill>
     </FadeIn>
   );
 };
