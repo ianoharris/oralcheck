@@ -610,7 +610,14 @@ Update both together. See `AGENTS.md`.
       built by `register_remotion.py`). **Also built 2 Dec: the Mouthful launch
       reel** ("Name a bone in your face. Go.", demo prompt from day 4 so Day 1
       is not spoiled, $0.03 of a $1.50 cap), in the Studio for Thu 3 Dec 9:00am
-      CT; Mouthful's Day 1 moved to 3 Dec and pushed. **Blocked on Ian:**
+      CT; Mouthful's Day 1 moved to 3 Dec and pushed. Both reels then got
+      music and sound (generated bed plus the house taps and glides). Ian
+      approved the GTA short (posted 2 Dec). **Mouthful additions, live 2 Dec**
+      (Ian picked from the pitch): what share of players gave your answer, the
+      deepest answer anyone has given to the day's prompts, a streak flame with
+      the last week, and "Share your chart" as a picture. Decided against: a
+      hint after 15 seconds (Ian, 2 Dec: no hint). Not picked yet: the probe
+      reveal flash and friend codes. **Blocked on Ian:**
       approve the Mouthful reel before 9:00 tomorrow; approve or change the
       pouch reel.
 
