@@ -577,10 +577,13 @@ Update both together. See `AGENTS.md`.
       a time, your mouth in one line each, the research). `/interactive` is a
       chooser with the three next ideas listed as coming next. Privacy page
       updated for the anonymous answer counts. Before/after screenshots in
-      `docs/unslop-compare/`. **Blocked on Ian:** create the Upstash store
-      (Vercel, Storage, Upstash for Redis, connect to the project; the env vars
-      appear by themselves); review locally, then say push; the Instagram post
-      for each (on the tracker). **Next (Ian, 2 Dec):** "you draw it" charts,
+      `docs/unslop-compare/`. Buttons teal (screener button coral) and the
+      habit objects in OralCheck colors at Ian's note. **Pushed and live 2 Dec
+      (005c698).** Ian created the Upstash store 2 Dec, but it is not yet
+      connected to the project (no KV or Upstash env vars; `/api/mouthful`
+      reports `enabled: false`), so Mouthful runs on the hand-set points.
+      **Blocked on Ian:** connect the store to the oralcheck project, then one
+      redeploy; the Instagram post for each (on the tracker). **Next (Ian, 2 Dec):** "you draw it" charts,
       the quit slider, and "out of 100 people", after these two are done.
 
 - [ ] **Bring visitors back (Ian, 1 Dec 2026; superseded the same day by the
