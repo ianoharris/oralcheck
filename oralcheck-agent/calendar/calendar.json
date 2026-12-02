@@ -1059,7 +1059,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2026-12-02T16:00:00+00:00",
-      "status": "built",
+      "status": "approved",
       "idea": {
         "title": "GTA 6 took 13 years. A mouth sore gets two weeks.",
         "hook": "Waited thirteen years for GTA 6?",
@@ -1084,14 +1084,16 @@
         "oralcheck"
       ],
       "notes": [
-        "30 Nov 2026: timely short built in a Claude session at Ian's request (scene gta)."
+        "30 Nov 2026: timely short built in a Claude session at Ian's request (scene gta).",
+        "2 Dec 2026: approved in the Studio."
       ],
       "folder": "2026-12-02_in_short",
       "version": 1,
       "uploaded": false,
       "files": [
         "reel.mp4"
-      ]
+      ],
+      "approved_at": "2026-12-02T20:36:31.718472+00:00"
     },
     {
       "id": "2026-12-03_in_mouthful",
