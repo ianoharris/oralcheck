@@ -538,8 +538,18 @@ Update both together. See `AGENTS.md`.
       https://claude.ai/artifact/Pd7j6kWhm15nkRJLpboSTM): cans and packs piled,
       stacked height and distance, then the INHANCE grid (Hashibe 2009 Table 3,
       head and neck cancer, cigarettes per day by drinks per day, 1 to 14.23)
-      with the matching box lit. **Blocked on Ian:** feedback on the prototype;
-      which minigames first. Then it moves into the site (all three languages).
+      with the matching box lit. **Also 1 Dec: Mouthful**, an oral-health daily
+      trivia game modelled on Krillion's mechanic (Ian's idea): seven timed
+      prompts, one answer each, rarer correct answers score more, so the
+      clinical term beats the everyday word (tongue 1, gingiva 7, oropharynx 9).
+      Points are set by hand in an answer bank, every answer with a one-line
+      fact and a source; streak kept on the device, spoiler-free share text,
+      nothing stored. Prototype with one day's seven prompts
+      (`docs/prototypes/mouthful.html`, https://claude.ai/artifact/ the link in
+      the tracker). Needs about 100 prompts and one clinician read before
+      launch; could later score from real anonymous answer counts, which would
+      mean storing those. **Blocked on Ian:** feedback on both prototypes; which
+      minigames next. Then they move into the site (all three languages).
 
 - [ ] **Bring visitors back (Ian, 1 Dec 2026; superseded the same day by the
       new-concept item above, Ian: not this).** 77% of visitors leave before a

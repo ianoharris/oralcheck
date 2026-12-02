@@ -1,0 +1,302 @@
+<title>Mouthful</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: one-screen daily game. A prompt card with a draining timer bar, an answer field, then a results ledger. */
+:root{
+  --paper:#f5f3f0; --card:#fbfaf8; --ink:#15201f; --soft:#4a5958; --muted:#7d8a89; --hair:#dcd8d0;
+  --teal:#0d7377; --teal-bg:#e3efef; --coral:#e8634a; --coral-bg:#fbe5df; --gold:#b7862b;
+  --display:"DM Serif Display",Georgia,serif; --body:"Source Sans 3",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0d1a1b; --card:#132526; --ink:#e8e4de; --soft:#b8cfd1; --muted:#7f9a9b; --hair:#22393a;
+  --teal:#4fc3c7; --teal-bg:#10302f; --coral:#f08163; --coral-bg:#3a201b; --gold:#e0b45c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0d1a1b; --card:#132526; --ink:#e8e4de; --soft:#b8cfd1; --muted:#7f9a9b; --hair:#22393a;
+  --teal:#4fc3c7; --teal-bg:#10302f; --coral:#f08163; --coral-bg:#3a201b; --gold:#e0b45c; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-size:38px;line-height:1}
+.logo small{font-family:var(--body);font-size:13px;font-weight:700;color:var(--teal);margin-left:8px;letter-spacing:.04em}
+.meta{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--hair);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.k{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.04em;text-transform:uppercase}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.08}
+h2{font-size:24px;line-height:1.15}
+p{margin:0}
+.soft{color:var(--soft)}
+.small{font-size:14px;color:var(--muted)}
+.tiers{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--teal-bg);color:var(--teal);white-space:nowrap}
+.tag.t3{background:var(--coral-bg);color:var(--coral)}
+.tag.t4{background:var(--ink);color:var(--paper)}
+.tag.t0{background:transparent;color:var(--muted);border:1px solid var(--hair)}
+button.go{font:inherit;font-weight:700;background:var(--teal);color:var(--paper);border:0;border-radius:999px;padding:13px 22px;cursor:pointer;align-self:flex-start}
+button.go:focus-visible,button.ghost:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+button.ghost{font:inherit;font-weight:600;color:var(--teal);background:none;border:1px solid var(--hair);border-radius:999px;padding:10px 16px;cursor:pointer}
+.timer{height:6px;border-radius:3px;background:var(--hair);overflow:hidden}
+.timer i{display:block;height:100%;background:var(--teal);width:100%}
+.timer.low i{background:var(--coral)}
+.dots{display:flex;gap:6px}
+.dots span{width:24px;height:6px;border-radius:3px;background:var(--hair)}
+.dots span.done{background:var(--teal)}
+.dots span.now{background:var(--ink)}
+form{display:flex;gap:8px}
+input[type=text]{flex:1;min-width:0;font:inherit;font-size:20px;padding:12px 14px;border-radius:12px;border:1px solid var(--hair);background:var(--paper);color:var(--ink)}
+.msg{min-height:24px;font-size:15px;color:var(--coral);font-weight:600}
+.hit{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pts{font-family:var(--display);font-size:44px;line-height:1;color:var(--teal);font-variant-numeric:tabular-nums}
+.ledger{display:flex;flex-direction:column;gap:18px}
+.q{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--hair)}
+.q:first-child{border-top:0;padding-top:0}
+.yours{font-weight:600}
+.yours b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--teal)}
+details summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:15px}
+.bank{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bank li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;font-size:15px}
+.bank li .p{font-family:var(--display);font-size:20px;color:var(--teal);text-align:right;font-variant-numeric:tabular-nums}
+.bank li.me{background:var(--teal-bg);border-radius:8px;padding:4px 6px;margin:0 -6px}
+.bank li em{font-style:normal;font-weight:700}
+.total{font-family:var(--display);font-size:64px;line-height:1;color:var(--teal)}
+.share{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--paper);border:1px dashed var(--hair);border-radius:10px;padding:10px 12px;white-space:pre-wrap;user-select:all}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.src{font-size:12px;color:var(--muted)}
+.proto{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);font-weight:700}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="logo">Mouthful<small>by OralCheck</small></div>
+    <div class="meta"><span class="proto">prototype</span> · Day 1 · <span id="streak"></span></div>
+  </header>
+
+  <section class="card" id="intro">
+    <div class="k">Today’s seven</div>
+    <h1>Name it. The less obvious, the more it’s worth.</h1>
+    <p class="soft">Seven prompts about your mouth, 20 seconds each, one answer per prompt. Everyday words score a little. The real term, or the answer most people would never think of, scores a lot. “Tongue” is 1 point. “Gingiva” is 7.</p>
+    <div class="tiers"><span class="tag t0">common 1 to 2</span><span class="tag">good 3 to 4</span><span class="tag t3">rare 5 to 7</span><span class="tag t4">deep cut 8 to 10</span></div>
+    <button class="go" type="button" id="start">Start today’s seven</button>
+    <p class="small">After each round you see every answer that counted, with what it means and where it comes from.</p>
+  </section>
+
+  <section class="card" id="play" hidden>
+    <div class="row" style="justify-content:space-between"><div class="dots" id="dots"></div><div class="meta" id="clock">20</div></div>
+    <div class="timer" id="timer"><i id="bar"></i></div>
+    <div class="k" id="qk"></div>
+    <h1 id="qt"></h1>
+    <form id="f" autocomplete="off"><input type="text" id="a" aria-label="Your answer" placeholder="Type an answer"><button class="go" type="submit">Go</button></form>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div id="after" hidden>
+      <div class="hit"><span class="pts" id="gotPts"></span><span class="tag" id="gotTag"></span></div>
+      <p id="gotFact" class="soft"></p>
+      <button class="go" type="button" id="next">Next</button>
+    </div>
+  </section>
+
+  <section class="card" id="done" hidden>
+    <div class="k">Today’s score</div>
+    <div class="row"><span class="total" id="total"></span><span class="soft" id="outOf"></span></div>
+    <div class="share" id="shareTxt"></div>
+    <div class="row"><button class="ghost" type="button" id="copy">Copy result</button><span class="small" id="copied" role="status"></span></div>
+    <div class="ledger" id="ledger"></div>
+    <p class="small">Mouthful teaches; it does not diagnose. A sore, patch or lump that lasts two weeks gets checked by a dentist or doctor. <a href="https://oralcheck.org/screener" style="color:var(--teal);font-weight:600">Take the 2-minute risk check</a>.</p>
+  </section>
+</div>
+
+<script>
+// Answer bank. Points are set by hand for how rarely people would say each answer (an everyday word low, the
+// clinical term or the overlooked answer high). Every fact checked against the source named on its prompt.
+const DAY = [
+ {k:"Your mouth", t:"Name a place in your mouth or neck a dentist checks for cancer.",
+  src:"NIDCR (NIH), The Oral Cancer Exam; StatPearls, Anatomy, Head and Neck, Oral Cavity",
+  a:[
+   [["tongue"],1,"Tongue","The sides of the tongue are one of the most common places for mouth cancer."],
+   [["lips","lip"],1,"Lips","The lower lip gets the most sun, and sun is a lip-cancer risk."],
+   [["gums","gum"],2,"Gums","Checked all the way around, front and back."],
+   [["gingiva","gingivae"],7,"Gingiva","The clinical word for the gums."],
+   [["cheeks","cheek","inside of cheek","inside cheeks","inner cheek"],2,"Inside the cheeks","Pulled out to see the lining."],
+   [["buccal mucosa","buccal"],9,"Buccal mucosa","The lining inside the cheeks."],
+   [["roof of mouth","roof of the mouth","roof","palate"],3,"Roof of the mouth (palate)","Front is the hard palate, back is the soft palate."],
+   [["hard palate","soft palate"],6,"Hard or soft palate","The two halves of the roof of the mouth."],
+   [["floor of mouth","floor of the mouth","under tongue","under the tongue","underneath tongue"],5,"Floor of the mouth","Under the tongue, and one of the higher-risk spots."],
+   [["sides of tongue","side of tongue","sides of the tongue","edges of tongue"],5,"Sides of the tongue","Pulled out with gauze to see both edges."],
+   [["lateral tongue","lateral border","lateral borders","lateral border of tongue"],9,"Lateral border of the tongue","The clinical name for the sides, one of the most common cancer sites."],
+   [["throat","back of throat","back of the throat"],2,"Throat","The part you can see when you say ahh."],
+   [["oropharynx"],9,"Oropharynx","The middle of the throat: tonsils, back of the tongue and soft palate. Where most HPV-linked throat cancers start."],
+   [["tonsils","tonsil"],4,"Tonsils","Part of the oropharynx."],
+   [["uvula"],5,"Uvula","The tag hanging at the back of the soft palate."],
+   [["neck","lymph nodes","lymph node","glands","neck glands"],4,"Neck and lymph nodes","Felt for lumps on both sides."],
+   [["jaw","jawline"],3,"Jaw","Felt along the jawline."],
+   [["salivary glands","salivary gland","parotid","submandibular"],8,"Salivary glands","Felt under the jaw and in front of the ears."],
+   [["retromolar trigone","retromolar"],10,"Retromolar trigone","The small patch behind the last lower molar. Easy to miss."]]},
+ {k:"Risk", t:"Name a known risk factor for mouth or throat cancer.",
+  src:"American Cancer Society, Risk Factors for Oral Cavity and Oropharyngeal Cancers",
+  a:[
+   [["smoking","cigarettes","cigarette","smoke","tobacco"],1,"Smoking / tobacco","The best-known one."],
+   [["alcohol","drinking","booze","beer","liquor"],2,"Alcohol","Risk rises with how much you drink, and multiplies with smoking."],
+   [["hpv","human papillomavirus","papillomavirus"],3,"HPV","The main cause of throat (oropharyngeal) cancers in the US."],
+   [["chewing tobacco","dip","chew","snuff","smokeless tobacco"],4,"Smokeless tobacco","Linked to cancers of the cheek, gums and lips."],
+   [["cigars","cigar","pipe","pipes"],5,"Cigars and pipes","Pipe smoking is linked to cancer of the lip area that touches the stem."],
+   [["betel","betel quid","areca","areca nut","paan","pan","gutka","gutkha"],8,"Betel quid / areca nut","Widely used in South and Southeast Asia; raises risk with or without tobacco."],
+   [["sun","sunlight","uv","sun exposure","sunburn"],7,"Sun on the lips","Cancer of the lip, mostly the lower lip, is linked to sun."],
+   [["immunosuppression","immunocompromised","immunodeficiency"],9,"Immunosuppression","The clinical term for a weakened immune system."],
+   [["weak immune system","weakened immune system","immune system","transplant","organ transplant"],7,"A weakened immune system","Including medicines taken after an organ transplant."],
+   [["age","getting older","old age"],4,"Age","The typical age at diagnosis is the mid-60s, though younger people get it too."],
+   [["male","being male","men","sex"],6,"Being male","Men are diagnosed more than twice as often as women."],
+   [["poor diet","diet","low fruit","not eating vegetables","nutrition"],7,"A diet low in fruit and vegetables","Linked to higher risk in studies."],
+   [["graft versus host disease","graft-versus-host disease","gvhd"],10,"Graft-versus-host disease","A complication after a stem cell transplant."],
+   [["fanconi anemia","dyskeratosis congenita"],10,"Fanconi anemia / dyskeratosis congenita","Rare inherited conditions with a very high risk of mouth cancer."]]},
+ {k:"Look-alikes", t:"Name something that can cause a white patch in the mouth.",
+  src:"Cleveland Clinic (Oral thrush; Leukoplakia; Oral lichen planus); American Cancer Society",
+  a:[
+   [["thrush","oral thrush","yeast","yeast infection"],2,"Thrush (yeast)","Usually wipes off, leaving a red spot underneath."],
+   [["candida","candidiasis","oral candidiasis"],7,"Candidiasis","The clinical name for thrush, a Candida yeast overgrowth."],
+   [["cheek biting","biting","bite","biting cheek","rubbing"],4,"Cheek biting or rubbing","A white line or rough patch where the teeth meet the cheek."],
+   [["linea alba"],9,"Linea alba","The white line along the cheek where the back teeth meet. Harmless."],
+   [["burn","pizza burn","hot food"],4,"A burn","From hot food or drink; heals within days."],
+   [["leukoplakia"],6,"Leukoplakia","A white patch that will not scrape off. Some can turn into cancer, so it gets checked."],
+   [["lichen planus","oral lichen planus"],7,"Lichen planus","Lacy white lines, often on both cheeks."],
+   [["aphthous","aphthous ulcer","aphthous stomatitis"],8,"Aphthous ulcer","The clinical name for a canker sore."],
+   [["canker sore","canker","ulcer","mouth ulcer"],3,"A canker sore","White or yellow center with a red ring; heals in one to two weeks."],
+   [["smokers palate","smoker's palate","nicotinic stomatitis"],9,"Smoker’s palate","White roof of the mouth with red dots, from pipe or cigar heat."],
+   [["leukoedema"],10,"Leukoedema","A filmy grey-white lining on both cheeks that fades when stretched. Harmless."],
+   [["cancer","oral cancer","mouth cancer"],5,"Cancer","Rarely, but it is why a white patch that lasts two weeks gets checked."]]},
+ {k:"HPV", t:"Name a cancer the HPV vaccine helps prevent.",
+  src:"CDC, HPV Vaccine: Reasons to Get Vaccinated; CDC, Cancers Caused by HPV",
+  a:[
+   [["cervical","cervical cancer","cervix"],1,"Cervical","The best-known one."],
+   [["throat","throat cancer","mouth","oral","oral cancer","head and neck"],4,"Throat","HPV now causes most throat cancers in the US."],
+   [["oropharyngeal","oropharyngeal cancer","oropharynx"],8,"Oropharyngeal","The medical name for the throat cancers HPV causes."],
+   [["anal","anal cancer"],6,"Anal","HPV causes most anal cancers."],
+   [["penile","penile cancer","penis"],8,"Penile","Less common, and HPV causes many of them."],
+   [["vulvar","vulvar cancer","vulva"],7,"Vulvar","Many are caused by HPV."],
+   [["vaginal","vaginal cancer","vagina"],7,"Vaginal","Most are caused by HPV."]]},
+ {k:"Warning signs", t:"Name a warning sign of mouth or throat cancer.",
+  src:"American Cancer Society, Signs and Symptoms of Oral Cavity and Oropharyngeal Cancers",
+  a:[
+   [["sore","sore that won't heal","mouth sore","ulcer","sore that doesnt heal"],2,"A sore that won’t heal","The most common sign. Two weeks is the line."],
+   [["lump","bump","lump in mouth","thickening"],2,"A lump or thickening",""],
+   [["white patch","white spot"],3,"A white patch","Gets checked if it will not scrape off or lasts two weeks."],
+   [["leukoplakia"],7,"Leukoplakia","A white patch that will not scrape off."],
+   [["red patch","red spot"],5,"A red patch","Less common than white patches, and more often serious."],
+   [["erythroplakia"],9,"Erythroplakia","The clinical name for a red patch."],
+   [["neck lump","lump in neck","swollen lymph node","lump in the neck"],4,"A lump in the neck","Often the first sign of HPV throat cancer."],
+   [["sore throat","persistent sore throat","throat pain"],3,"A sore throat that won’t go away",""],
+   [["trouble swallowing","hard to swallow","difficulty swallowing","painful swallowing"],4,"Trouble swallowing",""],
+   [["dysphagia","odynophagia"],9,"Dysphagia","The clinical word for trouble swallowing (odynophagia: painful swallowing)."],
+   [["bleeding","mouth bleeding"],4,"Bleeding",""],
+   [["numbness","numb","numb tongue","numb lip"],6,"Numbness","In the tongue, lip or another part of the mouth."],
+   [["loose teeth","loose tooth","teeth loosening"],6,"Loose teeth",""],
+   [["dentures dont fit","denture","dentures"],8,"Dentures that stop fitting",""],
+   [["ear pain","earache","ear ache"],7,"Pain in one ear","Pain can travel along shared nerves."],
+   [["hoarse","hoarseness","voice change","voice changes"],5,"Voice changes or hoarseness",""],
+   [["jaw pain","jaw swelling","stiff jaw"],6,"Jaw pain, swelling or stiffness",""],
+   [["trismus","lockjaw"],10,"Trismus","Trouble opening the mouth fully."],
+   [["weight loss","losing weight"],6,"Weight loss",""]]},
+ {k:"Tobacco", t:"Name a tobacco or nicotine product.",
+  src:"CDC, Smoking and Tobacco Use (Tobacco product types); American Cancer Society",
+  a:[
+   [["cigarettes","cigarette","cigs"],1,"Cigarettes",""],
+   [["vape","vapes","e cigarette","e-cigarette","ecig","vaping","juul"],1,"Vapes / e-cigarettes","Long-term mouth effects are not known yet."],
+   [["cigar","cigars","cigarillo","cigarillos"],3,"Cigars and cigarillos",""],
+   [["chewing tobacco","chew","dip","snuff","smokeless"],3,"Chewing tobacco, dip, snuff","Held against the gum and cheek."],
+   [["nicotine pouches","pouches","zyn","nicotine pouch"],4,"Nicotine pouches","Tobacco-free; their long-term effects are still being studied."],
+   [["pipe","pipes","pipe tobacco"],4,"Pipe",""],
+   [["hookah","shisha","waterpipe","water pipe"],5,"Hookah","A session can mean far more smoke than a single cigarette."],
+   [["snus"],7,"Snus","A moist Swedish snuff. Studies of Swedish snus show no clear rise in mouth cancer; other smokeless products differ."],
+   [["bidi","bidis","beedi"],9,"Bidis","Thin hand-rolled cigarettes from South Asia."],
+   [["kretek","clove cigarettes","clove"],9,"Kreteks (clove cigarettes)",""],
+   [["gutka","gutkha","paan","betel quid with tobacco"],9,"Gutka / paan with tobacco","Areca nut mixtures with tobacco."]]},
+ {k:"Tongue", t:"Name a part of the tongue.",
+  src:"StatPearls, Anatomy, Head and Neck, Tongue (NCBI Bookshelf)",
+  a:[
+   [["tip","tip of tongue"],1,"Tip",""],
+   [["apex"],8,"Apex","The anatomical name for the tip."],
+   [["taste buds","taste bud"],2,"Taste buds",""],
+   [["back","back of tongue","base","base of tongue","root"],3,"Back / base","The base is part of the oropharynx."],
+   [["sides","side","edges"],4,"Sides","One of the most common places mouth cancer starts."],
+   [["lateral border","lateral borders","lateral margin"],8,"Lateral borders","The anatomical name for the sides."],
+   [["underside","bottom","under"],4,"Underside","Thin lining with visible veins."],
+   [["ventral","ventral surface"],9,"Ventral surface","The anatomical name for the underside."],
+   [["frenulum","lingual frenulum"],8,"Frenulum","The fold that ties the tongue to the floor of the mouth."],
+   [["papillae","bumps"],6,"Papillae","The bumps on top."],
+   [["filiform","filiform papillae"],9,"Filiform papillae","The tiny cones that make it rough. No taste buds."],
+   [["fungiform","fungiform papillae"],9,"Fungiform papillae","Mushroom-shaped bumps that do have taste buds."],
+   [["circumvallate","circumvallate papillae","vallate"],10,"Circumvallate papillae","The big V-shaped row at the back."],
+   [["top","top of tongue"],2,"Top",""],
+   [["dorsum","dorsal surface"],9,"Dorsum","The anatomical name for the top."],
+   [["median sulcus","midline groove","groove"],9,"Median sulcus","The groove down the middle."],
+   [["muscle","muscles","genioglossus"],7,"Its muscles","Eight of them, working together."]]}
+];
+const TIER = p => p<=2?["common","t0"]:p<=4?["good",""]:p<=7?["rare","t3"]:["deep cut","t4"];
+const norm = s => s.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 -]/g," ").replace(/\b(the|a|an|my|your)\b/g," ").replace(/\s+/g," ").trim();
+function lookup(q, s){
+  const n = norm(s); if(!n) return null;
+  const forms = new Set([n, n.replace(/s$/,""), n+"s"]);
+  for (const [al,p,name,fact] of q.a) for (const x of al) if (forms.has(norm(x))) return {p,name,fact};
+  return null;
+}
+const $ = id => document.getElementById(id);
+let i=0, got=[], t0=0, raf=0, locked=false;
+const LIMIT = 20;
+
+function store(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null} }
+$("streak").textContent = "streak " + (+(store("mf_streak")||0));
+
+function dots(){ $("dots").innerHTML = DAY.map((_,j)=>`<span class="${j<i?"done":j===i?"now":""}"></span>`).join(""); }
+function ask(){
+  const q = DAY[i]; locked=false;
+  $("qk").textContent = `${i+1} of 7 · ${q.k}`; $("qt").textContent = q.t;
+  $("a").value=""; $("a").disabled=false; $("msg").textContent=""; $("after").hidden=true; $("f").hidden=false;
+  dots(); $("a").focus(); t0=performance.now(); tick();
+}
+function tick(){
+  const left = Math.max(0, LIMIT - (performance.now()-t0)/1000);
+  $("bar").style.width = (left/LIMIT*100)+"%"; $("timer").classList.toggle("low", left<6);
+  $("clock").textContent = Math.ceil(left);
+  if(left<=0){ finish(null); return; }
+  raf = requestAnimationFrame(tick);
+}
+function finish(hit){
+  if(locked) return; locked=true; cancelAnimationFrame(raf);
+  got[i] = hit; $("a").disabled=true; $("f").hidden=true; $("msg").textContent="";
+  $("after").hidden=false;
+  if(hit){ const [w,c]=TIER(hit.p); $("gotPts").textContent="+"+hit.p; $("gotTag").textContent=w; $("gotTag").className="tag "+c;
+    $("gotFact").textContent = hit.name + (hit.fact? ". "+hit.fact : ""); }
+  else { $("gotPts").textContent="0"; $("gotTag").textContent="time"; $("gotTag").className="tag t0";
+    const top=[...DAY[i].a].sort((x,y)=>y[1]-x[1])[0]; $("gotFact").textContent = `Deepest answer: ${top[2]}. ${top[3]}`; }
+  $("next").textContent = i===DAY.length-1 ? "See today’s score" : "Next"; $("next").focus();
+}
+$("f").addEventListener("submit", e => { e.preventDefault(); if(locked) return;
+  const hit = lookup(DAY[i], $("a").value);
+  if(hit) finish(hit); else { $("msg").textContent = $("a").value.trim() ? "Not in today’s list. Try another." : ""; $("a").select(); } });
+$("start").addEventListener("click", () => { $("intro").hidden=true; $("play").hidden=false; i=0; got=[]; ask(); });
+$("next").addEventListener("click", () => { i++; if(i<DAY.length) ask(); else results(); });
+
+function results(){
+  $("play").hidden=true; $("done").hidden=false;
+  const total = got.reduce((s,h)=>s+(h?h.p:0),0), best = DAY.reduce((s,q)=>s+Math.max(...q.a.map(x=>x[1])),0);
+  $("total").textContent = total; $("outOf").textContent = `points · deepest possible ${best}`;
+  const sq = got.map(h=>!h?"⬜":h.p<=2?"🟦":h.p<=4?"🟩":h.p<=7?"🟧":"🟥").join("");
+  $("shareTxt").textContent = `Mouthful · Day 1\n${sq}  ${total} pts\noralcheck.org`;
+  const s = +(store("mf_streak")||0)+1; store("mf_streak", String(s)); $("streak").textContent = "streak " + s;
+  $("ledger").innerHTML = DAY.map((q,j)=>{
+    const h=got[j], sorted=[...q.a].sort((x,y)=>x[1]-y[1]);
+    return `<div class="q"><div class="k">${j+1} · ${q.k}</div><h2>${q.t}</h2>
+      <p class="yours">${h?`You said <b>${h.name}</b> · ${h.p} pt${h.p>1?"s":""}`:"No answer in time"}</p>
+      <details><summary>All ${q.a.length} answers that counted</summary><ul class="bank">${sorted.map(x=>
+        `<li class="${h&&h.name===x[2]?"me":""}"><span class="p">${x[1]}</span><span><em>${x[2]}</em>${x[3]?" · "+x[3]:""}</span></li>`).join("")}</ul>
+        <p class="src">Source: ${q.src}</p></details></div>`; }).join("");
+}
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("shareTxt").textContent); $("copied").textContent="Copied."; }
+  catch(e){ const r=document.createRange(); r.selectNodeContents($("shareTxt")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); $("copied").textContent="Selected. Copy it from here."; }
+});
+</script>
