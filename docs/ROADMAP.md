@@ -512,8 +512,8 @@ Update both together. See `AGENTS.md`.
       biostatistician). **Ian, 1 Dec: co-written with UW-Madison faculty.**
       Co-author request to Dr. Jason Brant drafted
       (`outreach-drafts/2026-12-01-Jason-Brant-COAUTHOR.md`); Dr. Louise Davies
-      is the other strong candidate (her September meeting offer: did it
-      happen?). A UW co-author brings UW affiliation and, most likely, the UW
+      is the other strong candidate; Ian will reach out to her again after
+      finals (1 Dec). A UW co-author brings UW affiliation and, most likely, the UW
       IRB, so the advisor question becomes a pre-submission requirement; the
       site's no-UW-name rule stands unless UW says otherwise. **Blocked on
       Ian:** send the Brant request; the Davies meeting status; journal tier and
@@ -526,10 +526,12 @@ Update both together. See `AGENTS.md`.
       engagement claims are developers' own); a randomized study where a
       gamified lesion quiz beat ABCDE teaching (74.2% vs 63.5%), against a Cancer
       Research UK study where image training did not help people decide when to
-      see a doctor. Pitched: a daily "worry or wait?" game with a streak kept on
-      the device and a shareable result; the parked "what's this in my mouth?"
-      explorer as the search tool. Rejected: a "mouth age" score, since no
-      validated measure exists. **Blocked on Ian:** pick one.
+      see a doctor. Rejected: a "mouth age" score, since no validated measure
+      exists; the daily "worry or wait?" game (Ian, 1 Dec: does not like it).
+      Pitched instead: mirror mode (front camera as a mirror, guided seven-area
+      self-exam, nothing recorded); a free or low-cost exam finder by ZIP code;
+      "you draw it" charts; the "what's this in my mouth?" explorer; a habit
+      counter. **Blocked on Ian:** pick one.
 
 - [ ] **Bring visitors back (Ian, 1 Dec 2026; superseded the same day by the
       new-concept item above, Ian: not this).** 77% of visitors leave before a
@@ -2084,6 +2086,14 @@ Newest first.
 ---
 
 ## Decided against (for now)
+
+- **A daily "worry or wait?" mouth game (1 Dec 2026).** One scenario a day, pick
+  harmless, wait or get checked, streak on the device. Ian did not like it. The
+  evidence was mixed anyway: a gamified lesion quiz beat ABCDE teaching in a
+  randomized study, but Cancer Research UK found image training did not help
+  people decide when to see a doctor.
+- **A "mouth age" score (1 Dec 2026).** Modelled on England's Heart Age Test,
+  but no validated oral equivalent exists, so the number would be invented.
 
 - **Player photos on the Brewers post (2026-10-26).** Ian offered to take the
   liability, but the problem is not his risk: a real player's face beside
