@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, animate, motion, useAnimate } from "framer-motion";
-import { CaretDown } from "@phosphor-icons/react";
+import { CaretDown, Fire, ShareNetwork } from "@phosphor-icons/react";
 import { Link } from "@/i18n/navigation";
 import { PER_DAY, TIME_LIMIT_S, dayNumber, promptsForDay, tierOf, type MouthfulPrompt, type Tier } from "@/lib/mouthful/bank";
 import { localize } from "@/lib/mouthful/localize";
@@ -61,6 +61,17 @@ export default function Mouthful() {
     return [p.id, Object.fromEntries(p.answers.map((a) => [a.name, byKey[a.key ?? a.name] ?? a.points]))];
   })) as Record<string, Record<string, number>>, [prompts, counts]);
 
+  // Live counts of everyone's answers. Until they arrive (or if the tally is off) the hand-set points stand.
+  const ids = prompts.map((p) => p.id).join(",");
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/mouthful?locale=${locale}&ids=${ids}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { counts?: Record<string, Counts> } | null) => { if (live && d?.counts) setCounts(d.counts); })
+      .catch(() => {});
+    return () => { live = false; };
+  }, [locale, ids]);
+
   const [phaseState, setPhase] = useState<Phase>("intro");
   const phase: Phase = phaseState === "intro" && saved && saved.length === PER_DAY ? "done" : phaseState;
   const [i, setI] = useState(0);
@@ -100,11 +111,6 @@ export default function Mouthful() {
 
   function start() {
     setI(0); setPlayed([]); setValue(""); setMiss(""); setPhase("play");
-    // Live points from everyone's answers; until they arrive (or if the tally is off) the hand-set points stand.
-    fetch(`/api/mouthful?locale=${locale}&ids=${prompts.map((p) => p.id).join(",")}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { counts?: Record<string, Counts> } | null) => { if (d?.counts) setCounts(d.counts); })
-      .catch(() => {});
   }
 
   function submit(e: React.FormEvent) {
@@ -140,6 +146,80 @@ export default function Mouthful() {
     try { await navigator.clipboard.writeText(shareText); setCopied(t("copied")); } catch { setCopied(t("copyFallback")); }
   }
 
+  /** What share of players gave this answer: real counts only (the baseline is not people), plus this player's own. */
+  function saidLine(p: MouthfulPrompt, name: string): string | null {
+    const a = p.answers.find((x) => x.name === name);
+    if (!a) return null;
+    const c = counts[p.id] ?? {};
+    const all = Object.values(c).reduce((s2, n) => s2 + n, 0) + 1;
+    const mine = (c[a.key ?? a.name] ?? 0) + 1;
+    if (all < 10) return t("saidFew", { n: all });
+    const pct = (mine / all) * 100;
+    return pct < 1 ? t("saidUnder1", { name }) : t("saidPct", { pct: Math.round(pct), name });
+  }
+
+  /** The deepest answer anyone gave today: the highest-scoring answer with at least one count, yours included. */
+  const dayDeepest = useMemo(() => {
+    let best: { name: string; points: number; prompt: string } | null = null;
+    for (const p of prompts) {
+      const c = counts[p.id] ?? {};
+      const mine = results.find((r) => r.id === p.id)?.name;
+      for (const a of p.answers) {
+        const given = (c[a.key ?? a.name] ?? 0) > 0 || mine === a.name;
+        const pts = ptsOf(p, a.name);
+        if (given && (!best || pts > best.points)) best = { name: a.name, points: pts, prompt: p.prompt };
+      }
+    }
+    return best;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prompts, counts, results, points]);
+
+  /** The last seven days, filled where the streak covers them (the streak is a run of consecutive days ending at `last`). */
+  const streakSaved = parse<{ last: number; streak: number }>(streakRaw);
+  const week = Array.from({ length: 7 }, (_, k) => day - 6 + k).map((d) =>
+    !!streakSaved && streak > 0 && d <= streakSaved.last && d > streakSaved.last - streakSaved.streak);
+  const flame = streak >= 30 ? "text-brand" : streak >= 7 ? "text-accent" : streak >= 3 ? "text-accent/80" : "text-ink-soft";
+  const [shareNote, setShareNote] = useState("");
+
+  /** Draws the day's gum chart as a picture (no answers, so it spoils nothing) and shares or downloads it. */
+  async function shareImage() {
+    const W = 1080, H = 1350, cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const g = cv.getContext("2d");
+    if (!g) return;
+    const css = getComputedStyle(document.documentElement);
+    const serif = getComputedStyle(document.querySelector(".font-serif") ?? document.body).fontFamily;
+    const sans = getComputedStyle(document.body).fontFamily;
+    const col = (v: string, d: string) => css.getPropertyValue(v).trim() || d;
+    const paper = "#f4f1ea", ink = "#14201f", soft = "#3f5453", brand = col("--color-brand", "#0d7377"), accent = col("--color-accent", "#e8634a");
+    g.fillStyle = paper; g.fillRect(0, 0, W, H);
+    g.fillStyle = ink; g.font = `96px ${serif}`; g.fillText("Mouthful", 90, 190);
+    g.fillStyle = soft; g.font = `40px ${sans}`; g.fillText(t("imgDay", { day }), 90, 260);
+    g.fillStyle = ink; g.font = `150px ${serif}`; g.fillText(String(total), 90, 440);
+    const tw = g.measureText(String(total)).width;
+    g.fillStyle = soft; g.font = `44px ${sans}`; g.fillText(t("imgPoints", { max: maxTotal }), 110 + tw, 440);
+    const top = 540, bottom = 1060, bw = 56, gap = (W - 180 - bw * 7) / 6;
+    prompts.forEach((p, k) => {
+      const v = results.find((r) => r.id === p.id)?.points ?? 0;
+      const x = 90 + k * (bw + gap), h = bottom - top;
+      g.fillStyle = "rgba(20,32,31,0.08)"; g.beginPath(); g.roundRect(x, top, bw, h, bw / 2); g.fill();
+      g.fillStyle = "rgba(20,32,31,0.10)"; g.fillRect(x, bottom - h * 0.5, bw, h * 0.1); g.fillRect(x, bottom - h, bw, h * 0.1);
+      if (v > 0) { g.fillStyle = v >= 7 ? accent : brand; g.beginPath(); g.roundRect(x, bottom - (h * v) / 10, bw, (h * v) / 10, bw / 2); g.fill(); }
+      g.fillStyle = ink; g.font = `44px ${serif}`; g.textAlign = "center"; g.fillText(String(v), x + bw / 2, bottom + 70); g.textAlign = "left";
+    });
+    if (streak > 1) { g.fillStyle = accent; g.font = `600 40px ${sans}`; g.fillText(t("imgStreak", { count: streak }), 90, 1210); }
+    g.fillStyle = brand; g.font = `44px ${serif}`; g.fillText("oralcheck.org/interactive/mouthful", 90, 1280);
+    const blob: Blob | null = await new Promise((res) => cv.toBlob(res, "image/png"));
+    if (!blob) return;
+    const file = new File([blob], `mouthful-day-${day}.png`, { type: "image/png" });
+    try {
+      if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], text: shareText }); setShareNote(t("shared")); return; }
+    } catch { return; /* the person closed the share sheet */ }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    setShareNote(t("savedImage"));
+  }
+
   const low = left <= 8;
   const example = [{ w: t("exampleTongue"), p: 1 }, { w: t("exampleGingiva"), p: 7 }, { w: t("exampleOropharynx"), p: 9 }];
 
@@ -147,9 +227,18 @@ export default function Mouthful() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
         <h1 className="font-serif text-5xl sm:text-6xl leading-none tracking-[-0.02em] text-ink">Mouthful</h1>
-        <p className="text-sm text-ink-soft tabular-nums">
-          {t("day", { day })}<span aria-hidden> · </span>{t("streak", { count: streak })}
-        </p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-soft tabular-nums">
+          <span>{t("day", { day })}</span>
+          <span aria-hidden>·</span>
+          <motion.span key={streak} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.35, ease: EASE }}
+            className="inline-flex items-center gap-1.5">
+            <Fire size={streak >= 7 ? 20 : 17} weight={streak >= 3 ? "fill" : "regular"} aria-hidden className={flame} />
+            <span className={streak >= 3 ? "text-ink" : ""}>{t("streak", { count: streak })}</span>
+          </motion.span>
+          <span className="inline-flex items-center gap-1" role="img" aria-label={t("lastWeek")}>
+            {week.map((on, k) => <span key={k} className={`h-2 w-2 rounded-full ${on ? "bg-accent" : "bg-ink/[0.10]"}`} />)}
+          </span>
+        </div>
       </header>
 
       <AnimatePresence mode="wait" initial={false}>
@@ -225,6 +314,9 @@ export default function Mouthful() {
                       {current.corrected && <span className="text-ink-soft"> {t("corrected", { said: current.said ?? "" })}</span>}
                     </p>
                   )}
+                  {current.name && (() => { const line = saidLine(prompt, current.name); return line ? (
+                    <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.3 }} className="text-sm text-ink tabular-nums">{line}</motion.p>
+                  ) : null; })()}
                   {(() => { const a = prompt.answers.find((x) => x.name === current.name); return a?.fact ? <p className="leading-relaxed text-ink-soft max-w-prose">{a.fact}</p> : null; })()}
                   {deepest && deepest.name !== current.name && (
                     <p className="text-sm text-ink-soft">{t("deepest", { name: deepest.name, points: ptsOf(prompt, deepest.name) })}</p>
@@ -269,15 +361,26 @@ export default function Mouthful() {
                   );
                 })}
               </div>
-              <div className="flex flex-col gap-2 border-t border-ink/[0.08] pt-6">
-                <p className="text-sm text-ink select-all">{shareText}</p>
-                <div className="flex items-center gap-4">
+              {dayDeepest && (
+                <div className="flex flex-col gap-1 border-t border-ink/[0.08] pt-6">
+                  <p className="text-sm text-ink-soft">{t("deepestTodayLabel")}</p>
+                  <p className="font-serif text-3xl text-ink">{dayDeepest.name} <span className="text-accent">{dayDeepest.points}</span></p>
+                  <p className="text-sm text-ink-soft">{t("deepestTodayFor", { prompt: dayDeepest.prompt })}</p>
+                </div>
+              )}
+              <div className="flex flex-col gap-3 border-t border-ink/[0.08] pt-6">
+                <div className="flex flex-wrap items-center gap-3">
+                  <button type="button" onClick={shareImage}
+                    className="h-11 inline-flex items-center gap-2 rounded-[10px] bg-brand px-5 font-semibold text-white transition-colors hover:bg-brand-dark active:scale-[0.98]">
+                    <ShareNetwork size={18} weight="bold" aria-hidden />{t("shareImage")}
+                  </button>
                   <button type="button" onClick={copy}
-                    className="h-10 rounded-[10px] border border-ink/[0.12] bg-warm-dim/60 px-4 text-sm font-semibold text-ink transition-colors hover:bg-warm-dim">
+                    className="h-11 rounded-[10px] border border-ink/[0.12] px-4 text-sm font-semibold text-ink transition-colors hover:bg-warm-dim/60">
                     {t("copy")}
                   </button>
-                  <span className="text-sm text-ink-soft" role="status">{copied}</span>
+                  <span className="text-sm text-ink-soft" role="status">{shareNote || copied}</span>
                 </div>
+                <p className="text-sm text-ink-soft select-all">{shareText}</p>
               </div>
             </div>
 

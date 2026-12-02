@@ -508,7 +508,7 @@ either baked in at build time or computed in the visitor's browser.
   timer, it shows each answer's points, and the final score is a row of probes
   like a gum chart. The questions are in `src/lib/mouthful/bank.ts` (English)
   with `bank.es.ts` and `bank.pt.ts` for the other languages; 28 questions for
-  now. Day 1 was Thursday 3 December 2026, launch day, announced in a reel that morning. Ian decided it needs no clinician read: it is a game.
+  now. Day 1 was Thursday 3 December 2026, launch day, announced in a reel that morning. After each answer it says what share of players gave the same answer (from the real counts only; with fewer than ten answers it just says how many there are). The end screen shows the deepest answer anyone has given to that day's prompts, a flame for the streak that warms at 3, 7 and 30 days with dots for the last week (all kept in the visitor's browser), and a "Share your chart" button that makes a picture of the day's probes with no answers on it, so it spoils nothing. Ian decided it needs no clinician read: it is a game.
 - **The habit counter** is four short steps. First you pick what is on your
   tab (drinks, cigarettes, vapes, dip, nicotine pouches) and how much a week.
   Then the pile, one habit at a time, each drawn as the real object, so far or
