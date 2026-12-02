@@ -502,6 +502,28 @@ Update both together. See `AGENTS.md`.
 
 ### Product and credibility
 
+- [ ] **New goal (Ian, 1 Dec 2026): write a paper and get it published.** The
+      1,000-visitor goal is met (1,064 on 1 Dec, 54 countries, 247 reached a
+      result). What exists: the poster abstract (`docs/poster/abstract.md`), the
+      sensitivity analysis (`docs/SENSITIVITY_ANALYSIS.md`), two clinician reviews
+      of the method, the Methods page. Proposed first paper: the tool's design and
+      sensitivity analysis plus aggregate reach, needing no new human data; a
+      validation study is a second, later paper (IRB, consent, clinical partner,
+      biostatistician). **Blocked on Ian:** which paper; journal tier and whether
+      to pay a publication fee; whom to invite as co-authors (only with their
+      written agreement and real contribution); the affiliation line, which
+      depends on the advisor's answer on whether UW considers this UW work; a
+      written IRB determination for using the aggregate analytics.
+
+- [ ] **Bring visitors back (Ian, 1 Dec 2026).** 77% of visitors leave before a
+      result (247 of 1,064), and nothing invites anyone back. Ideas that keep the
+      store-nothing promise: a 14-day sore check that lives only on the device,
+      with a calendar reminder downloaded from the browser; a monthly self-exam
+      reminder (.ics); a yearly re-check prompt on the result page; posts linking
+      to specific site pages rather than the homepage. An email list would break
+      "stores nothing" unless kept clearly separate. **Blocked on Ian:** which to
+      build.
+
 - [ ] **Research poster and abstract: built 2026-11-02, blocked on Ian.**
       `docs/poster/` holds a 48 × 36 in poster (PDF, preview PNG, HTML) and a
       246-word abstract, describing how the screener was designed. It makes no
