@@ -502,8 +502,8 @@ export const PROMPTS: MouthfulPrompt[] = [
 
 export const PER_DAY = 7;
 export const TIME_LIMIT_S = 30;
-/** Day 1 is this date (local time). */
-export const EPOCH = new Date(2026, 11, 1);
+/** Day 1 is this date (local time): 3 Dec 2026, launch day (Ian, 2 Dec). Before it, the game shows day 1. */
+export const EPOCH = new Date(2026, 11, 3);
 
 export function dayNumber(now = new Date()): number {
   const start = new Date(EPOCH.getFullYear(), EPOCH.getMonth(), EPOCH.getDate()).getTime();

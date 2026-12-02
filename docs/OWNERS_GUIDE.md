@@ -508,7 +508,7 @@ either baked in at build time or computed in the visitor's browser.
   timer, it shows each answer's points, and the final score is a row of probes
   like a gum chart. The questions are in `src/lib/mouthful/bank.ts` (English)
   with `bank.es.ts` and `bank.pt.ts` for the other languages; 28 questions for
-  now. Ian decided it needs no clinician read: it is a game.
+  now. Day 1 was Thursday 3 December 2026, launch day, announced in a reel that morning. Ian decided it needs no clinician read: it is a game.
 - **The habit counter** is four short steps. First you pick what is on your
   tab (drinks, cigarettes, vapes, dip, nicotine pouches) and how much a week.
   Then the pile, one habit at a time, each drawn as the real object, so far or
