@@ -585,6 +585,19 @@ Update both together. See `AGENTS.md`.
       **Blocked on Ian:** the Instagram post for each (on the tracker). **Next (Ian, 2 Dec):** "you draw it" charts,
       the quit slider, and "out of 100 people", after these two are done.
 
+- [ ] **Remotion test reel (Ian, 2 Dec 2026).** After researching reel
+      tools, Ian asked for Remotion with its official Claude skills, one new
+      reel with captions and no audio, and a fal image model test under a $0.50
+      cap (no GPU, so local video models are out). Built in
+      `oralcheck-agent/remotion/`: "Pouch under your lip right now?", nicotine
+      pouches and your gums (BMC Oral Health 2024 review: sores where the pouch
+      sits, sore mouth, recession in case reports, long-term effects unknown),
+      27.5 s, renders in about 16 s on the laptop. Two backgrounds from fal
+      Qwen-Image, about $0.05 (`fal_spend.log`). Not in the calendar. Like
+      counts cannot be hidden through Meta's API; app only (checked 2 Dec).
+      **Blocked on Ian:** watch it; say whether Remotion becomes the reel
+      format and whether this one gets a calendar slot.
+
 - [ ] **Bring visitors back (Ian, 1 Dec 2026; superseded the same day by the
       new-concept item above, Ian: not this).** 77% of visitors leave before a
       result (247 of 1,064), and nothing invites anyone back. Ideas that keep the
