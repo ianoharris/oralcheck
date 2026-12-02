@@ -2827,7 +2827,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-01T16:00:00+00:00",
-      "status": "built",
+      "status": "approved",
       "idea": {
         "title": "Mouth Notes: why does your tongue look furry?",
         "hook": "Stick out your tongue. See a white coat?",
@@ -2846,7 +2846,8 @@
       "notes": [
         "22 Nov 2026: extend(), four posts a week.",
         "29 Nov 2026: built in a Claude session (scene furry).",
-        "01 Dec 2026: built in a Claude session (scene furry)."
+        "01 Dec 2026: built in a Claude session (scene furry).",
+        "2 Dec 2026: approved in the Studio."
       ],
       "folder": "2027-02-01_in_mn15",
       "version": 2,
@@ -2862,7 +2863,8 @@
       ],
       "files": [
         "reel.mp4"
-      ]
+      ],
+      "approved_at": "2026-12-02T20:40:58.820118+00:00"
     },
     {
       "id": "2027-02-03_in_carousel",
