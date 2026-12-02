@@ -2487,6 +2487,13 @@
     "pileSwitch": "Show the pile for",
     "noGridHabits": "This study counted cigarettes and drinks only, so the habits on your tab are not in this grid.",
     "caveatTitle": "About these numbers",
-    "startOver": "Start over"
+    "startOver": "Start over",
+    "toCome": {
+      "drinks": "Lighter: {n} more drinks still to come by 60",
+      "cigs": "Lighter: {n} more cigarettes still to come by 60",
+      "vapes": "Lighter: {n} more vapes still to come by 60",
+      "dip": "Lighter: {n} more tins still to come by 60",
+      "pouches": "Lighter: {n} more pouches still to come by 60"
+    }
   }
 }

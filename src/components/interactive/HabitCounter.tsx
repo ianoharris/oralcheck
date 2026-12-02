@@ -59,18 +59,47 @@ function pileUnit(kind: HabitKind, total: number) {
   return units.find((u) => total / u <= MAX_MARKS[kind]) ?? units[units.length - 1];
 }
 
-/** One pile: objects drawn, one per `unit`, dropping in with a short stagger. Objects are drawn larger than in the inputs. */
-function Pile({ kind, total, unit }: { kind: HabitKind; total: number; unit: number }) {
-  const n = Math.min(MAX_MARKS[kind] + 30, Math.ceil(total / unit - 1e-9));
+/** One pile: objects drawn, one per `unit`, dropping in with a short stagger. Objects past `split` (the years still
+ * to come, in the By 60 view) are drawn lighter so the pile visibly grows from what is already there. */
+function Pile({ kind, total, unit, split, cap }: { kind: HabitKind; total: number; unit: number; split?: number; cap: number }) {
+  const n = Math.min(cap, Math.ceil(total / unit - 1e-9));
   const i = ICON[kind];
   const s = kind === "cigs" ? 1.25 : 1.15;
+  const cut = split ?? n;
   return (
     <div className={`flex flex-wrap ${kind === "cigs" ? "gap-x-1.5 gap-y-2" : "gap-1.5"}`} aria-hidden>
       {Array.from({ length: n }, (_, k) => (
-        <span key={k} className="pile-item block bg-no-repeat bg-contain"
-          style={{ width: i.w * s, height: i.h * s, backgroundImage: i.bg, ["--d" as string]: `${Math.min(k * 4, 700)}ms` }} />
+        // The wrapper carries the lighter shade: the drop-in animation sets the item's own opacity.
+        <span key={k} className="block" style={{ opacity: k < cut ? 1 : 0.4 }}>
+          <span className="pile-item block bg-no-repeat bg-contain"
+            style={{ width: i.w * s, height: i.h * s, backgroundImage: i.bg,
+              ["--d" as string]: `${k < cut ? Math.min(k * 3, 450) : 450 + Math.min((k - cut) * 3, 900)}ms` }} />
+        </span>
       ))}
     </div>
+  );
+}
+
+/**
+ * A number box you can clear and retype: what you type is kept as text while you edit, and the value is checked
+ * (clamped to min..max) when you leave the box or press Enter. Fixes the box snapping back to its minimum mid-typing.
+ */
+function NumberBox({ id, value, min, max, decimals = false, onCommit, className }: {
+  id: string; value: number; min: number; max: number; decimals?: boolean; onCommit: (v: number) => void; className?: string;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const commit = () => {
+    if (draft === null) return;
+    const v = decimals ? parseFloat(draft) : parseInt(draft, 10);
+    if (!Number.isNaN(v)) onCommit(Math.max(min, Math.min(max, v)));
+    setDraft(null);
+  };
+  return (
+    <input id={id} type="text" inputMode={decimals ? "decimal" : "numeric"} value={draft ?? String(value)}
+      onFocus={(e) => e.currentTarget.select()}
+      onChange={(e) => setDraft(e.target.value.replace(decimals ? /[^0-9.]/g : /[^0-9]/g, ""))}
+      onBlur={commit} onKeyDown={(e) => { if (e.key === "Enter") { commit(); e.currentTarget.blur(); } }}
+      className={className} />
   );
 }
 
@@ -106,6 +135,10 @@ export default function HabitCounter() {
     const h = habits[k], start = Math.min(h.start, age);
     return [k, h.on ? h.perWeek * WEEKS_PER_YEAR * Math.max(0, until - start) : 0];
   })) as Record<HabitKind, number>, [habits, age, until]);
+  const nowTotals = useMemo(() => Object.fromEntries(HABITS.map((k) => {
+    const h = habits[k], start = Math.min(h.start, age);
+    return [k, h.on ? h.perWeek * WEEKS_PER_YEAR * Math.max(0, age - start) : 0];
+  })) as Record<HabitKind, number>, [habits, age]);
   const spent = HABITS.reduce((s, k) => s + (totals[k] / HABIT_SPEC[k].perPrice) * habits[k].price, 0);
   const hours = HABITS.reduce((s, k) => { const m = HABIT_SPEC[k].minutes; return s + (m ? (totals[k] * m) / 60 : 0); }, 0);
   const earliest = active.length ? Math.min(...active.map((k) => Math.min(habits[k].start, age))) : age;
@@ -150,8 +183,8 @@ export default function HabitCounter() {
             </div>
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
               <label htmlFor="hc-age" className="text-ink">{t("age")}</label>
-              <input id="hc-age" type="number" min={16} max={90} value={age}
-                onChange={(e) => { setAge(Math.max(16, Math.min(90, Number(e.target.value) || 16))); setExample(false); }}
+              <NumberBox id="hc-age" min={16} max={90} value={age}
+                onCommit={(v) => { setAge(v); setExample(false); }}
                 className="h-10 w-20 rounded-lg border border-ink/[0.12] bg-warm px-3 font-mono text-ink tabular-nums focus:border-brand focus:outline-none" />
             </div>
             <div className="flex flex-wrap gap-2" role="group" aria-label={t("pickTitle")}>
@@ -178,8 +211,8 @@ export default function HabitCounter() {
                         <p className="text-xs text-ink-soft">{t(`habit.${k}.hint`)}</p>
                         <label className="flex items-center gap-2 text-sm text-ink-soft">
                           {t("startedAt")}
-                          <input id={`hc-${k}-start`} type="number" min={10} max={age} value={start}
-                            onChange={(e) => set(k, { start: Math.max(10, Math.min(age, Number(e.target.value) || 10)) })}
+                          <NumberBox id={`hc-${k}-start`} min={10} max={age} value={start}
+                            onCommit={(v) => set(k, { start: v })}
                             className="h-9 w-16 rounded-lg border border-ink/[0.12] bg-warm px-2 font-mono text-ink tabular-nums focus:border-brand focus:outline-none" />
                         </label>
                       </div>
@@ -196,8 +229,8 @@ export default function HabitCounter() {
                     <span>{t(`habit.${k}.price`)}</span>
                     <span className="flex items-center gap-1 rounded-lg border border-ink/[0.12] bg-warm px-2 h-9">
                       <span>$</span>
-                      <input id={`hc-${k}-price`} type="number" min={0} step={0.5} value={habits[k].price}
-                        onChange={(e) => set(k, { price: Math.max(0, Number(e.target.value) || 0) })}
+                      <NumberBox id={`hc-${k}-price`} min={0} max={1000} decimals value={habits[k].price}
+                        onCommit={(v) => set(k, { price: v })}
                         className="w-full bg-transparent font-mono text-ink tabular-nums focus:outline-none" />
                     </span>
                   </label>
@@ -245,15 +278,22 @@ export default function HabitCounter() {
               </div>
             )}
             {(() => {
-              const k = shownHabit, unit = pileUnit(k, totals[k]);
+              // By 60 keeps the So far unit when the bigger pile still fits (up to 5x as many objects), so switching
+              // views grows the same pile instead of redrawing it coarser.
+              const k = shownHabit;
+              const nowUnit = pileUnit(k, nowTotals[k]);
+              const unit = sixty && totals[k] / nowUnit > MAX_MARKS[k] * 5 ? pileUnit(k, totals[k] / 5) : nowUnit;
+              const cap = sixty ? MAX_MARKS[k] * 5 + 30 : MAX_MARKS[k] + 30;
+              const split = sixty ? Math.ceil(nowTotals[k] / unit - 1e-9) : undefined;
               return (
                 <div key={`${k}-${view}`} className="flex flex-col gap-4">
                   <p className="font-serif text-3xl sm:text-4xl text-ink leading-tight">
                     {t.rich(`count.${k}`, { n: () => <Tween value={totals[k]} format={fmt.whole} /> })}
                   </p>
-                  <Pile kind={k} total={totals[k]} unit={unit} />
+                  <Pile kind={k} total={totals[k]} unit={unit} split={split} cap={cap} />
                   <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-ink-soft">
                     <span>{t(`unit.${k}`, { unit })}</span>
+                    {sixty && totals[k] > nowTotals[k] && <span className="text-ink">{t(`toCome.${k}`, { n: fmt.whole(totals[k] - nowTotals[k]) })}</span>}
                     {k === "drinks" && totals.drinks > 0 && <>
                       <span>{t("stacked", { m: fmt.whole(stackM), ft: fmt.whole(stackM * 3.281) })}</span>
                       {landmark && <span className="text-ink">{t(`landmark.${landmark.key}`, { x: fmt.one(stackM / landmark.meters) })}</span>}

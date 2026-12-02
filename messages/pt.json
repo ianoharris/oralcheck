@@ -2487,6 +2487,13 @@
     "pileSwitch": "Mostrar a pilha de",
     "noGridHabits": "Este estudo contou só cigarros e bebida, então os hábitos da sua conta não estão nesta tabela.",
     "caveatTitle": "Sobre estes números",
-    "startOver": "Começar de novo"
+    "startOver": "Começar de novo",
+    "toCome": {
+      "drinks": "Mais claro: mais {n} doses até os 60",
+      "cigs": "Mais claro: mais {n} cigarros até os 60",
+      "vapes": "Mais claro: mais {n} vapes até os 60",
+      "dip": "Mais claro: mais {n} latas até os 60",
+      "pouches": "Mais claro: mais {n} sachês até os 60"
+    }
   }
 }

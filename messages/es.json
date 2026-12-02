@@ -2487,6 +2487,13 @@
     "pileSwitch": "Mostrar el montón de",
     "noGridHabits": "Este estudio contó solo cigarrillos y bebidas, así que los hábitos de tu cuenta no están en esta tabla.",
     "caveatTitle": "Sobre estos números",
-    "startOver": "Empezar de nuevo"
+    "startOver": "Empezar de nuevo",
+    "toCome": {
+      "drinks": "En claro: {n} bebidas más por venir hasta los 60",
+      "cigs": "En claro: {n} cigarrillos más por venir hasta los 60",
+      "vapes": "En claro: {n} vapers más por venir hasta los 60",
+      "dip": "En claro: {n} latas más por venir hasta los 60",
+      "pouches": "En claro: {n} bolsitas más por venir hasta los 60"
+    }
   }
 }

@@ -71,10 +71,10 @@ export const HABITS: HabitKind[] = ["drinks", "cigs", "vapes", "dip", "pouches"]
  */
 export const HABIT_SPEC: Record<HabitKind, { max: number; step: number; price: number; perPrice: number; minutes: number | null; units: number[] }> = {
   drinks: { max: 70, step: 1, price: 3, perPrice: 1, minutes: null, units: [1, 6, 24, 120, 240, 1200] },
-  cigs: { max: 420, step: 5, price: 9, perPrice: 20, minutes: 6, units: [1, 5, 20, 100, 200, 1000, 2000] },
+  cigs: { max: 420, step: 1, price: 9, perPrice: 20, minutes: 6, units: [1, 5, 20, 100, 200, 1000, 2000] },
   vapes: { max: 14, step: 1, price: 8, perPrice: 1, minutes: null, units: [1, 2, 5, 10, 25] },
   dip: { max: 14, step: 1, price: 6, perPrice: 1, minutes: null, units: [1, 2, 5, 10, 25] },
-  pouches: { max: 280, step: 5, price: 6, perPrice: 20, minutes: 30, units: [1, 5, 20, 100, 200, 1000] },
+  pouches: { max: 280, step: 1, price: 6, perPrice: 20, minutes: 30, units: [1, 5, 20, 100, 200, 1000] },
 };
 
 /**

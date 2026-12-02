@@ -620,7 +620,11 @@ Update both together. See `AGENTS.md`.
       every site deploy fail for about 20 minutes (the site's type check picked
       up `oralcheck-agent/remotion/remotion.config.ts`); the live site kept
       serving the previous version. Fixed by excluding `oralcheck-agent` in
-      `tsconfig.json`; found by checking the deploy list after a push. Not picked yet: the probe
+      `tsconfig.json`; found by checking the deploy list after a push. Then, at Ian's
+      notes: By 60 keeps the So far unit and grows the same pile (up to five
+      times as many objects), with the years still to come drawn lighter and
+      counted; cigarettes and pouches move one at a time; the age, start and
+      price boxes can be cleared and retyped (checked when you leave the box). Not picked yet: the probe
       reveal flash and friend codes. **Blocked on Ian:**
       approve the Mouthful reel before 9:00 tomorrow; approve or change the
       pouch reel.
