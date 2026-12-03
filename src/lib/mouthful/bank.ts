@@ -520,9 +520,15 @@ export function calendarDay(now = new Date()): number {
   return Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
 }
 
+/**
+ * Which set of seven each day plays, in order. Day 1 (3 Dec 2026) opens on set 2: set 1 was played on 2 Dec while
+ * the game showed Day 1 early, and set 4 (the face bones) is the one the launch reel shows, so it comes last.
+ */
+const SET_ORDER = [1, 2, 0, 3];
+
 export function promptsForDay(day: number): MouthfulPrompt[] {
   const days = Math.floor(PROMPTS.length / PER_DAY);
-  const d = (day - 1) % days;
+  const d = SET_ORDER.length === days ? SET_ORDER[(day - 1) % days] : (day - 1) % days;
   return PROMPTS.slice(d * PER_DAY, d * PER_DAY + PER_DAY);
 }
 

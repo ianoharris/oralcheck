@@ -628,7 +628,10 @@ Update both together. See `AGENTS.md`.
       morning:** Mouthful had not reset for Ian. Before Day 1 the day number was
       clamped to 1, so anyone who played on 2 Dec was saved as Day 1 and the real
       Day 1 showed as done. Games and streaks are now keyed by calendar date
-      (storage key v3), so this cannot recur; v2 saves are ignored. Not picked yet: the probe
+      (storage key v3), so this cannot recur; v2 saves are ignored. It also served the
+      same seven as 2 Dec, so the sets now play in the order 2, 3, 1, 4
+      (`SET_ORDER` in `bank.ts`): Day 1 is a set nobody saw, and the face bones
+      set shown in the launch reel comes last. Not picked yet: the probe
       reveal flash and friend codes. **Blocked on Ian:**
       approve the Mouthful reel before 9:00 tomorrow; approve or change the
       pouch reel.

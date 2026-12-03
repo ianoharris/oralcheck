@@ -50,13 +50,15 @@ export default function Mouthful() {
   const today = useSyncExternalStore(noop, () => calendarDay(), () => 0);
   const savedRaw = useSyncExternalStore(subscribe, () => raw(`${KEY}:${locale}:date:${today}`), () => null);
   const streakRaw = useSyncExternalStore(subscribe, () => raw(`${KEY}:streak`), () => null);
-  const saved = useMemo(() => parse<Result[]>(savedRaw), [savedRaw]);
+  const savedAny = useMemo(() => parse<Result[]>(savedRaw), [savedRaw]);
   const streak = useMemo(() => {
     const s = parse<{ last: number; streak: number }>(streakRaw);
     return s && s.last >= today - 1 ? s.streak : 0;
   }, [streakRaw, today]);
 
   const prompts = useMemo(() => localize(promptsForDay(day), locale), [day, locale]);
+  // A saved game only counts if it was for today's prompts (the day's set changed on launch morning).
+  const saved = useMemo(() => (savedAny && savedAny.every((r) => prompts.some((p) => p.id === r.id)) ? savedAny : null), [savedAny, prompts]);
   const [counts, setCounts] = useState<Record<string, Counts>>({});
   const points = useMemo(() => Object.fromEntries(prompts.map((p) => {
     const byKey = livePoints({ ...p, answers: p.answers.map((a) => ({ ...a, name: a.key ?? a.name })) }, counts[p.id]);
