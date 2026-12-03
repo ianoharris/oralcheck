@@ -511,6 +511,15 @@ export function dayNumber(now = new Date()): number {
   return Math.max(1, Math.round((today - start) / 86400000) + 1);
 }
 
+/**
+ * The local calendar day as a running count (days since 1 Jan 1970, local midnight). Saves and streaks use this, not
+ * dayNumber: before Day 1, dayNumber is clamped to 1, so a game played early was saved as Day 1 and blocked the real
+ * Day 1 (found 3 Dec 2026).
+ */
+export function calendarDay(now = new Date()): number {
+  return Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+}
+
 export function promptsForDay(day: number): MouthfulPrompt[] {
   const days = Math.floor(PROMPTS.length / PER_DAY);
   const d = (day - 1) % days;

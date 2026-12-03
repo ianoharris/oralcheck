@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, animate, motion, useAnimate } from "framer-motion";
 import { CaretDown, Fire, ShareNetwork } from "@phosphor-icons/react";
 import { Link } from "@/i18n/navigation";
-import { PER_DAY, TIME_LIMIT_S, dayNumber, promptsForDay, tierOf, type MouthfulPrompt, type Tier } from "@/lib/mouthful/bank";
+import { PER_DAY, TIME_LIMIT_S, calendarDay, dayNumber, promptsForDay, tierOf, type MouthfulPrompt, type Tier } from "@/lib/mouthful/bank";
 import { localize } from "@/lib/mouthful/localize";
 import { matchAnswer } from "@/lib/mouthful/match";
 import { livePoints, type Counts } from "@/lib/mouthful/scoring";
@@ -14,7 +14,8 @@ import Probe from "./Probe";
 type Result = { id: string; said: string | null; name: string | null; points: number; corrected: boolean };
 type Phase = "intro" | "play" | "reveal" | "done";
 
-const KEY = "mouthful:v2";
+// v3: games and streaks are keyed by calendar day (v2 used the game day number, see calendarDay in bank.ts).
+const KEY = "mouthful:v3";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const CHANGED = "mouthful:changed";
 
@@ -46,13 +47,14 @@ export default function Mouthful() {
   const t = useTranslations("Mouthful");
   const locale = useLocale();
   const day = useSyncExternalStore(noop, () => dayNumber(), () => 1);
-  const savedRaw = useSyncExternalStore(subscribe, () => raw(`${KEY}:${locale}:day:${day}`), () => null);
+  const today = useSyncExternalStore(noop, () => calendarDay(), () => 0);
+  const savedRaw = useSyncExternalStore(subscribe, () => raw(`${KEY}:${locale}:date:${today}`), () => null);
   const streakRaw = useSyncExternalStore(subscribe, () => raw(`${KEY}:streak`), () => null);
   const saved = useMemo(() => parse<Result[]>(savedRaw), [savedRaw]);
   const streak = useMemo(() => {
     const s = parse<{ last: number; streak: number }>(streakRaw);
-    return s && s.last >= day - 1 ? s.streak : 0;
-  }, [streakRaw, day]);
+    return s && s.last >= today - 1 ? s.streak : 0;
+  }, [streakRaw, today]);
 
   const prompts = useMemo(() => localize(promptsForDay(day), locale), [day, locale]);
   const [counts, setCounts] = useState<Record<string, Counts>>({});
@@ -132,10 +134,10 @@ export default function Mouthful() {
 
   function next() {
     if (i + 1 < prompts.length) { setI(i + 1); setValue(""); setMiss(""); setPhase("play"); return; }
-    save(`${KEY}:${locale}:day:${day}`, played);
+    save(`${KEY}:${locale}:date:${today}`, played);
     const s = parse<{ last: number; streak: number }>(raw(`${KEY}:streak`));
-    const n = s && s.last === day - 1 ? s.streak + 1 : s && s.last === day ? s.streak : 1;
-    save(`${KEY}:streak`, { last: day, streak: n });
+    const n = s && s.last === today - 1 ? s.streak + 1 : s && s.last === today ? s.streak : 1;
+    save(`${KEY}:streak`, { last: today, streak: n });
     setPhase("done");
   }
 
@@ -176,7 +178,7 @@ export default function Mouthful() {
 
   /** The last seven days, filled where the streak covers them (the streak is a run of consecutive days ending at `last`). */
   const streakSaved = parse<{ last: number; streak: number }>(streakRaw);
-  const week = Array.from({ length: 7 }, (_, k) => day - 6 + k).map((d) =>
+  const week = Array.from({ length: 7 }, (_, k) => today - 6 + k).map((d) =>
     !!streakSaved && streak > 0 && d <= streakSaved.last && d > streakSaved.last - streakSaved.streak);
   const flame = streak >= 30 ? "text-brand" : streak >= 7 ? "text-accent" : streak >= 3 ? "text-accent/80" : "text-ink-soft";
   const [shareNote, setShareNote] = useState("");

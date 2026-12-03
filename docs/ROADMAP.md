@@ -624,7 +624,11 @@ Update both together. See `AGENTS.md`.
       notes: By 60 keeps the So far unit and grows the same pile (up to five
       times as many objects), with the years still to come drawn lighter and
       counted; cigarettes and pouches move one at a time; the age, start and
-      price boxes can be cleared and retyped (checked when you leave the box). Not picked yet: the probe
+      price boxes can be cleared and retyped (checked when you leave the box). **3 Dec, launch
+      morning:** Mouthful had not reset for Ian. Before Day 1 the day number was
+      clamped to 1, so anyone who played on 2 Dec was saved as Day 1 and the real
+      Day 1 showed as done. Games and streaks are now keyed by calendar date
+      (storage key v3), so this cannot recur; v2 saves are ignored. Not picked yet: the probe
       reveal flash and friend codes. **Blocked on Ian:**
       approve the Mouthful reel before 9:00 tomorrow; approve or change the
       pouch reel.
