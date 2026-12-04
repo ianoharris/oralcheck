@@ -5,6 +5,8 @@ import { localizedAlternates } from "@/lib/pageMetadata";
 import { QUESTION_SKELETON } from "@/lib/questions";
 import { SEER } from "@/lib/seerStats";
 import Icon, { type IconName } from "@/components/Icon";
+import { INTERACTION_BONUS, TIER_BOUNDS, computeMaxScore } from "@/lib/riskEngine";
+import { BandScale, CombinedPoints, PointsCurve, ScoreWalkthrough, WeightBars, type Band, type CurveDot, type Profile } from "@/components/methods/MethodsVisuals";
 
 // Reuse the screener's own icons so a reader recognizes each rationale as the
 // question they just answered. Derived from the skeleton rather than restated,
@@ -39,35 +41,37 @@ type FactorRow = {
   or: string;
   source: string;
   formula?: number;
+  /** The odds ratio the weight was computed from (the midpoint where a range is published), for the curve. */
+  orValue?: number;
 };
 
 const factors: FactorRow[] = [
-  { id: "age65", q: "age", opt: "65plus", or: "~4.0× (adjusted)", source: "SEER, NCI; multivariable-adjusted" },
-  { id: "age55", q: "age", opt: "55to64", or: "~2.5×", source: "SEER, NCI" },
-  { id: "age35", q: "age", opt: "35to54", or: "~1.5×", source: "SEER, NCI" },
-  { id: "sexMale", q: "sex", opt: "male", or: "~2.0× (conservative)", source: `SEER, NCI (${SEER.incidencePer100k.male} vs ${SEER.incidencePer100k.female} per 100,000)` },
+  { id: "age65", q: "age", opt: "65plus", or: "~4.0× (adjusted)", source: "SEER, NCI; multivariable-adjusted", orValue: 4 },
+  { id: "age55", q: "age", opt: "55to64", or: "~2.5×", source: "SEER, NCI", orValue: 2.5 },
+  { id: "age35", q: "age", opt: "35to54", or: "~1.5×", source: "SEER, NCI", orValue: 1.5 },
+  { id: "sexMale", q: "sex", opt: "male", or: "~2.0× (conservative)", source: `SEER, NCI (${SEER.incidencePer100k.male} vs ${SEER.incidencePer100k.female} per 100,000)`, orValue: 2 },
   { id: "sexUnstated", q: "sex", opt: "preferNotToSay", or: "population average", source: "SEER, NCI" },
-  { id: "tobaccoDaily", q: "tobacco", opt: "daily", or: "2.5 – 6.0×", source: "Gandini et al., Int J Cancer, 2008" },
-  { id: "tobaccoOccasional", q: "tobacco", opt: "occasional", or: "~3.0×", source: "Gandini et al., Int J Cancer, 2008" },
-  { id: "tobaccoFormer", q: "tobacco", opt: "former", or: "~1.5×", source: "Gandini et al., Int J Cancer, 2008" },
-  { id: "alcoholDaily", q: "alcohol", opt: "daily", or: "~3.0×", source: "Bagnardi et al., Br J Cancer, 2015" },
-  { id: "alcoholWeekly", q: "alcohol", opt: "weekly", or: "~2.0×", source: "Bagnardi et al., Br J Cancer, 2015" },
-  { id: "alcoholRarely", q: "alcohol", opt: "rarely", or: "~1.2×", source: "Bagnardi et al., Br J Cancer, 2015" },
-  { id: "betelCurrent", q: "betel", opt: "current", or: "7 – 10×", source: "IARC Monograph 85, 2004", formula: 10 },
-  { id: "betelPast", q: "betel", opt: "past", or: "~2.5×", source: "IARC Monograph 85, 2004" },
-  { id: "hpvHistory", q: "hpv", opt: "history", or: "3 – 5× (blended)", source: "D'Souza et al., NEJM, 2007", formula: 6 },
-  { id: "hpvUnvaccinated", q: "hpv", opt: "neither", or: "~1.5× (proxy)", source: "D'Souza et al., NEJM, 2007; population exposure estimate" },
-  { id: "hpvUnknown", q: "hpv", opt: "unknown", or: "~1.2× (proxy)", source: "D'Souza et al., NEJM, 2007; population exposure estimate" },
-  { id: "sunExposure", q: "sun", opt: "daily", or: "2 – 3×", source: "Perea-Milla López et al., Br J Cancer, 2003", formula: 4 },
-  { id: "sunRegular", q: "sun", opt: "regular", or: "~1.5×", source: "Perea-Milla López et al., Br J Cancer, 2003", formula: 2 },
+  { id: "tobaccoDaily", q: "tobacco", opt: "daily", or: "2.5 – 6.0×", source: "Gandini et al., Int J Cancer, 2008", orValue: 6 },
+  { id: "tobaccoOccasional", q: "tobacco", opt: "occasional", or: "~3.0×", source: "Gandini et al., Int J Cancer, 2008", orValue: 3 },
+  { id: "tobaccoFormer", q: "tobacco", opt: "former", or: "~1.5×", source: "Gandini et al., Int J Cancer, 2008", orValue: 1.5 },
+  { id: "alcoholDaily", q: "alcohol", opt: "daily", or: "~3.0×", source: "Bagnardi et al., Br J Cancer, 2015", orValue: 3 },
+  { id: "alcoholWeekly", q: "alcohol", opt: "weekly", or: "~2.0×", source: "Bagnardi et al., Br J Cancer, 2015", orValue: 2 },
+  { id: "alcoholRarely", q: "alcohol", opt: "rarely", or: "~1.2×", source: "Bagnardi et al., Br J Cancer, 2015", orValue: 1.2 },
+  { id: "betelCurrent", q: "betel", opt: "current", or: "7 – 10×", source: "IARC Monograph 85, 2004", formula: 10, orValue: 8.5 },
+  { id: "betelPast", q: "betel", opt: "past", or: "~2.5×", source: "IARC Monograph 85, 2004", orValue: 2.5 },
+  { id: "hpvHistory", q: "hpv", opt: "history", or: "3 – 5× (blended)", source: "D'Souza et al., NEJM, 2007", formula: 6, orValue: 4 },
+  { id: "hpvUnvaccinated", q: "hpv", opt: "neither", or: "~1.5× (proxy)", source: "D'Souza et al., NEJM, 2007; population exposure estimate", orValue: 1.5 },
+  { id: "hpvUnknown", q: "hpv", opt: "unknown", or: "~1.2× (proxy)", source: "D'Souza et al., NEJM, 2007; population exposure estimate", orValue: 1.2 },
+  { id: "sunExposure", q: "sun", opt: "daily", or: "2 – 3×", source: "Perea-Milla López et al., Br J Cancer, 2003", formula: 4, orValue: 2.5 },
+  { id: "sunRegular", q: "sun", opt: "regular", or: "~1.5×", source: "Perea-Milla López et al., Br J Cancer, 2003", formula: 2, orValue: 1.5 },
   { id: "symptomPresent", q: "symptom", opt: "yes", or: "override", source: "Napier & Speight, J Oral Pathol Med, 2008" },
   { id: "symptomUnsure", q: "symptom", opt: "unsure", or: "override", source: "Napier & Speight, J Oral Pathol Med, 2008" },
-  { id: "familyHistory", q: "family", opt: "yes", or: "~2.0×", source: "Negri et al., Eur J Cancer Prev, 2009" },
-  { id: "familyDistant", q: "family", opt: "distant", or: "~1.3×", source: "Negri et al., Eur J Cancer Prev, 2009" },
-  { id: "systemicYes", q: "systemic", opt: "yes", or: "2 – 4× (blended)", source: "Engels et al., JAMA, 2011; Grulich et al., Lancet, 2007" },
-  { id: "systemicUnsure", q: "systemic", opt: "unsure", or: "~1.2× (proxy)", source: "Engels et al., JAMA, 2011; population exposure estimate" },
-  { id: "dietLow", q: "diet", opt: "rarely", or: "~2.0×", source: "Pavia et al., Am J Clin Nutr, 2006" },
-  { id: "dietWeekly", q: "diet", opt: "weekly", or: "~1.3×", source: "Pavia et al., Am J Clin Nutr, 2006" },
+  { id: "familyHistory", q: "family", opt: "yes", or: "~2.0×", source: "Negri et al., Eur J Cancer Prev, 2009", orValue: 2 },
+  { id: "familyDistant", q: "family", opt: "distant", or: "~1.3×", source: "Negri et al., Eur J Cancer Prev, 2009", orValue: 1.3 },
+  { id: "systemicYes", q: "systemic", opt: "yes", or: "2 – 4× (blended)", source: "Engels et al., JAMA, 2011; Grulich et al., Lancet, 2007", orValue: 3 },
+  { id: "systemicUnsure", q: "systemic", opt: "unsure", or: "~1.2× (proxy)", source: "Engels et al., JAMA, 2011; population exposure estimate", orValue: 1.2 },
+  { id: "dietLow", q: "diet", opt: "rarely", or: "~2.0×", source: "Pavia et al., Am J Clin Nutr, 2006", orValue: 2 },
+  { id: "dietWeekly", q: "diet", opt: "weekly", or: "~1.3×", source: "Pavia et al., Am J Clin Nutr, 2006", orValue: 1.3 },
   { id: "dentalNever", q: "dental", opt: "never", or: "detection proxy", source: "SEER stage-at-diagnosis distribution" },
   { id: "dentalLongAgo", q: "dental", opt: "longago", or: "detection proxy", source: "SEER stage-at-diagnosis distribution" },
   { id: "dentalFewYears", q: "dental", opt: "fewyears", or: "detection proxy", source: "SEER stage-at-diagnosis distribution" },
@@ -195,14 +199,40 @@ export default async function MethodsPage({ params }: Props) {
 
   const rationaleTitle = Object.fromEntries(rationale.map((r) => [r.id, r.title]));
 
-  // Same colours as the results gauge: a light tint behind the strong shade,
-  // which carries the text at 5.3 to 5.6:1.
-  const tiers = [
-    { label: t("tierLow"), range: "≤ 4", tint: "--color-low", strong: "--color-low-strong" },
-    { label: t("tierModerate"), range: "5 – 13", tint: "--color-mid", strong: "--color-mid-strong" },
-    { label: t("tierElevated"), range: "14 – 22", tint: "--color-elevated", strong: "--color-elevated-strong" },
-    { label: t("tierHigh"), range: "≥ 23", tint: "--color-high", strong: "--color-high-strong" },
+  // ---- Data for the pictures, all read from the screener's own weights and bounds ----
+  const v = t.raw("visual") as {
+    glanceHeading: string; glanceIntro: string; pick: string; answers: string; points: string; total: string; band: string;
+    zeroNote: string; symptomNote: string; profiles: { tab: string; who: string }[]; bonusLabel: string;
+    mostHeading: string; mostIntro: string; overrideNote: string; detailHeading: string; detailIntro: string;
+    curveIntro: string; xAxis: string; yAxis: string; reads: string; judged: string; anchor: string; tapHint: string;
+    tableToggle: string; smoke: string; drink: string; multiplied: string; measured: string; bonusNote: string;
+    bandsIntro: string; marks: string[]; bandOverride: string;
+  };
+  const max = computeMaxScore();
+  const tint = { low: ["--color-low", "--color-low-strong"], moderate: ["--color-mid", "--color-mid-strong"],
+    elevated: ["--color-elevated", "--color-elevated-strong"], high: ["--color-high", "--color-high-strong"] } as const;
+  const tierLabel = { low: t("tierLow"), moderate: t("tierModerate"), elevated: t("tierElevated"), high: t("tierHigh") };
+  const bands: Band[] = (Object.keys(TIER_BOUNDS) as (keyof typeof TIER_BOUNDS)[]).map((key) => ({
+    key, label: tierLabel[key], from: TIER_BOUNDS[key][0], to: TIER_BOUNDS[key][1], tint: tint[key][0], strong: tint[key][1],
+  }));
+  const w = (id: string) => weightOf(factors.find((f) => f.id === id)!);
+  const row = (id: string) => ({ label: factorNames[id], points: w(id) });
+  const bonusRow = { label: v.bonusLabel, points: INTERACTION_BONUS, bonus: true };
+  const profileRows = [
+    [row("age55"), row("sexMale"), row("tobaccoDaily"), row("alcoholWeekly"), bonusRow],
+    [row("hpvUnvaccinated"), row("alcoholRarely")],
+    [row("age35"), row("betelCurrent"), row("tobaccoDaily"), row("alcoholDaily"), bonusRow],
   ];
+  const profiles: Profile[] = v.profiles.map((p, i) => ({ ...p, rows: profileRows[i] }));
+  const bars = factorGroups.map((g) => ({
+    id: g.id, label: rationaleTitle[g.id] ?? g.id, answer: factorNames[g.rows[0].id], points: g.rows[0].weight,
+    or: g.rows[0].or, override: g.id === "symptom",
+  })).sort((a, b) => b.points - a.points);
+  const dots: CurveDot[] = factors.filter((f) => f.orValue !== undefined)
+    .map((f) => ({ label: factorNames[f.id], or: f.orValue!, points: weightOf(f), formula: f.formula }));
+  const markScores = [w("sexMale"), w("tobaccoDaily"), w("tobaccoDaily") + w("alcoholDaily") + INTERACTION_BONUS,
+    w("betelCurrent") + w("tobaccoDaily") + w("alcoholDaily") + INTERACTION_BONUS, max];
+  const marks = markScores.map((score, i) => ({ score, label: v.marks[i] }));
 
   const h2 = "font-serif text-2xl sm:text-3xl text-ink mb-4";
   const body = "text-ink-soft leading-relaxed";
@@ -227,6 +257,26 @@ export default async function MethodsPage({ params }: Props) {
         <span className="text-ink font-semibold">{t("lastReviewedDate")}</span>
       </p>
 
+      {/* Layer one, for anyone: a worked example and what counts most */}
+      <section className="mb-16">
+        <h2 className={h2}>{v.glanceHeading}</h2>
+        <p className={`${body} mb-6`}>{v.glanceIntro}</p>
+        <ScoreWalkthrough profiles={profiles} bands={bands} max={max}
+          text={{ answers: v.answers, points: v.points, total: v.total, band: v.band, zeroNote: v.zeroNote, symptomNote: v.symptomNote, pick: v.pick }} />
+      </section>
+
+      <section className="mb-16">
+        <h2 className={h2}>{v.mostHeading}</h2>
+        <p className={`${body} mb-6`}>{v.mostIntro}</p>
+        <WeightBars bars={bars} overrideNote={v.overrideNote} />
+      </section>
+
+      {/* Layer two, for clinicians and reviewers */}
+      <div className="mb-12 border-t border-warm-dim pt-10">
+        <p className="text-xs uppercase tracking-wider text-brand font-semibold mb-2">{v.detailHeading}</p>
+        <p className={body}>{v.detailIntro}</p>
+      </div>
+
       {/* Weight derivation */}
       <section className="mb-16">
         <h2 className={h2}>{t("weightDerivationHeading")}</h2>
@@ -236,6 +286,11 @@ export default async function MethodsPage({ params }: Props) {
             {t("weightFormula")}
           </div>
           <p>{t.rich("weightP2", { i: (c) => <em>{c}</em> })}</p>
+          <div className="rounded-2xl border border-warm-dim bg-warm p-4 sm:p-6 flex flex-col gap-3">
+            <p className="text-sm text-ink-soft">{v.curveIntro}</p>
+            <PointsCurve dots={dots} k={4.47}
+              text={{ xAxis: v.xAxis, yAxis: v.yAxis, tapHint: v.tapHint, judged: v.judged, anchor: v.anchor, reads: v.reads }} />
+          </div>
           <p>{t("weightP3")}</p>
           {t.has("weightDepartures") && <p>{t("weightDepartures")}</p>}
         </div>
@@ -244,6 +299,11 @@ export default async function MethodsPage({ params }: Props) {
       {/* Factor table, grouped by question */}
       <section className="mb-16">
         <h2 className={h2}>{t("factorTableHeading")}</h2>
+        <details className="group">
+        <summary className="mb-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] border border-ink/[0.12] px-4 text-sm font-semibold text-ink hover:bg-warm-dim/60">
+          {v.tableToggle}
+          <span aria-hidden className="transition-transform group-open:rotate-180">▾</span>
+        </summary>
         <div className="rounded-2xl border border-warm-dim overflow-hidden">
           <table className="w-full text-sm">
             <thead>
@@ -295,6 +355,7 @@ export default async function MethodsPage({ params }: Props) {
             ))}
           </table>
         </div>
+        </details>
       </section>
 
       {/* Per-question rationale */}
@@ -319,6 +380,10 @@ export default async function MethodsPage({ params }: Props) {
       {/* Interaction term */}
       <section className="mb-16">
         <h2 className={h2}>{t("interactionHeading")}</h2>
+        <div className="mb-6 rounded-2xl border border-warm-dim bg-warm p-4 sm:p-6">
+          <CombinedPoints tobacco={w("tobaccoDaily")} alcohol={w("alcoholDaily")} bonus={INTERACTION_BONUS}
+            text={{ smoke: v.smoke, drink: v.drink, multiplied: v.multiplied, measured: v.measured, bonus: v.bonusNote }} />
+        </div>
         <div className={`${body} space-y-4`}>
           <p>{t.rich("interactionP1Rest", { b: (c) => <strong className="text-ink">{c}</strong> })}</p>
           <p>{t("interactionP2")}</p>
@@ -331,21 +396,9 @@ export default async function MethodsPage({ params }: Props) {
       {/* Tier thresholds */}
       <section className="mb-16">
         <h2 className={h2}>{t("tierThresholdsHeading")}</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-          {tiers.map((tier) => (
-            <div
-              key={tier.label}
-              className="rounded-xl border p-4 text-center"
-              style={{
-                backgroundColor: `color-mix(in srgb, var(${tier.tint}) 14%, transparent)`,
-                borderColor: `color-mix(in srgb, var(${tier.tint}) 45%, transparent)`,
-                color: `var(${tier.strong})`,
-              }}
-            >
-              <div className="font-semibold text-sm">{tier.label}</div>
-              <div className="font-mono text-lg font-bold mt-1 tabular-nums">{tier.range}</div>
-            </div>
-          ))}
+        <p className={`${body} mb-6`}>{v.bandsIntro}</p>
+        <div className="mb-6 rounded-2xl border border-warm-dim bg-warm p-4 sm:p-6">
+          <BandScale bands={bands} max={max} marks={marks} overrideNote={v.bandOverride} />
         </div>
         <div className={`${body} space-y-4`}>
           <p>{t("tierP1")}</p>

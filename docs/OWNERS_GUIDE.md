@@ -532,6 +532,18 @@ either baked in at build time or computed in the visitor's browser.
 `/methods` is the most important page on the site. It's what a sceptical
 clinician reads before deciding whether to take you seriously.
 
+Since 4 December 2026 it reads in two layers. The top is for anyone: a worked
+example (pick one of three example people and watch their answers turn into
+points, add up, and land in a band) and a bar chart of the heaviest answer to
+each question. Below a "The full method" line is the part for clinicians: a
+chart of every answer's published odds ratio against its points, with the
+formula's line through it and the four judgment-set weights in coral; the full
+table, folded behind a button; a picture of the smoking and drinking bonus
+(8 + 5 = 13 if the risks only multiplied, 16 with the +3); and the 0 to 61
+scale with the reference profiles marked. Every number in the pictures is read
+from the screener's own weights, so changing a weight changes the pictures too.
+The words and sources did not change.
+
 **The home page's third number is live.** Under the hero, the three figures
 are new US cases a year, survival when caught early, and **visitors since
 launch** (labelled "people reached" until 2 November 2026; it counts GA users,

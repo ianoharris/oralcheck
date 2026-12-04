@@ -1510,7 +1510,60 @@
     "siteBody2": "Por eso la puntuación se mantuvo completa y la explicación cambió. Cada pregunta está etiquetada según la enfermedad a la que realmente corresponde: tabaco, alcohol, betel, dieta y exposición solar a la cavidad oral; VPH a la orofaringe. La edad, el sexo, los antecedentes familiares, el historial inmunitario, los síntomas y la asistencia al dentista aumentan el riesgo en ambos sitios, por lo que se excluyen de la comparación en su totalidad, en lugar de inclinar todos los perfiles hacia el sitio que tenga más preguntas asociadas. Se nombra un sitio solo cuando su peso es al menos el doble del otro; por debajo de eso, la página indica que el perfil abarca ambos, porque fabricar una inclinación a partir de una diferencia de un punto sería peor que no decir nada.",
     "siteBody3": "Este es un cambio en lo que la herramienta explica, no en lo que calcula. Los pesos no se modificaron, y la pregunta abierta, que corresponde a los médicos y no a esta página, es si el peso del VPH debería aumentar ahora que quien lee puede ver que la puntuación combina ambos sitios.",
     "weightDepartures": "Cuatro pesos se apartan de la fórmula, y la tabla muestra junto a cada uno el valor que da la fórmula. El betel actual usa el extremo inferior de su rango de 7 a 10×: 9, cuando el punto medio da 10. Los antecedentes de VPH tienen un peso de 5, no de 6, porque el estado de vacunación y los antecedentes reportados son indicadores de conducta, no el resultado de una prueba. Los dos pesos de exposición al sol son la mitad del valor de la fórmula (2 y 1, no 4 y 2), porque el odds ratio describe solo el cáncer de labio, una parte pequeña de los cánceres que cubre esta puntuación. Los cuatro se fijaron por criterio y figuran en la lista para la próxima revisión clínica. Algunas filas no tienen odds ratio: las respuestas sobre síntomas (una anulación), la frecuencia de visitas al dentista (un indicador de detección) y \"prefiero no decirlo\" en sexo (un promedio de la población).",
-    "formulaGives": "fórmula: {n}"
+    "formulaGives": "fórmula: {n}",
+    "visual": {
+      "glanceHeading": "Cómo se calcula una puntuación, en un minuto",
+      "glanceIntro": "Cada respuesta vale un número fijo de puntos. Los puntos se suman y el total cae en uno de cuatro niveles. Elige una persona de ejemplo.",
+      "pick": "Personas de ejemplo",
+      "answers": "Sus respuestas",
+      "points": "Puntos",
+      "total": "Total",
+      "band": "Queda en:",
+      "zeroNote": "Todas sus demás respuestas sumaron 0.",
+      "symptomNote": "Una respuesta funciona distinto: un síntoma actual, como una llaga o mancha que dura dos semanas, lleva cualquier resultado a Consulta a un dentista pronto, sea cual sea el total.",
+      "profiles": [
+        {
+          "tab": "Fuma y bebe",
+          "who": "Un hombre de 58 años que fuma todos los días y bebe casi todas las semanas."
+        },
+        {
+          "tab": "Bebe poco",
+          "who": "Una mujer de 30 años, sin vacuna contra el VPH, que bebe de vez en cuando."
+        },
+        {
+          "tab": "Betel, tabaco, alcohol",
+          "who": "Una persona de 45 años que mastica betel, fuma y bebe todos los días."
+        }
+      ],
+      "bonusLabel": "Fumar y beber a la vez",
+      "mostHeading": "Lo que más cuenta",
+      "mostIntro": "La respuesta de más peso de cada una de las doce preguntas, en puntos. En casi todas, más puntos significa un riesgo publicado mayor.",
+      "overrideNote": "además lleva el resultado a Consulta a un dentista pronto",
+      "detailHeading": "El método completo",
+      "detailIntro": "Para profesionales clínicos y revisores: cada peso, de dónde sale y dónde el modelo es débil.",
+      "curveIntro": "Cada punto es una respuesta: su razón de probabilidades publicada en horizontal y sus puntos en vertical. La línea es la fórmula. Toca un punto para leerlo.",
+      "xAxis": "Razón de probabilidades publicada",
+      "yAxis": "Puntos",
+      "reads": "razón de probabilidades de unas {or}×, puntúa {points}.",
+      "judged": "Fijado por criterio: la fórmula da {n}. El círculo vacío marca el valor de la fórmula.",
+      "anchor": "El ancla: el tabaco diario, 6,0×, vale 8 puntos, y todos los demás pesos se escalan a partir de él.",
+      "tapHint": "Los puntos coral son los cuatro pesos fijados por criterio y no por la fórmula.",
+      "tableToggle": "Mostrar cada respuesta, su razón de probabilidades y su fuente",
+      "smoke": "Fuma a diario",
+      "drink": "Bebe a diario",
+      "multiplied": "Ambos, si los riesgos solo se multiplicaran",
+      "measured": "Ambos, según los datos",
+      "bonusNote": "+3 por hacer ambas cosas. En esta escala sumar puntos multiplica riesgos, y datos agrupados de 17 estudios hallaron que juntos elevan el riesgo cerca del doble aún (Hashibe 2009).",
+      "bandsIntro": "Los cuatro niveles en la escala de 0 a 61, con los perfiles de referencia marcados.",
+      "marks": [
+        "Hombre, nada más",
+        "Fuma a diario, nada más",
+        "Fuma y bebe a diario",
+        "Betel, tabaco y alcohol, todo a diario",
+        "Todas las respuestas más altas"
+      ],
+      "bandOverride": "Un síntoma actual lleva cualquier puntuación a Consulta a un dentista pronto."
+    }
   },
   "ContactForm": {
     "sentTitle": "Recibido, gracias por escribir.",

@@ -1510,7 +1510,60 @@
     "siteBody2": "So the score stayed whole and the explanation changed. Each question is tagged with the disease it actually speaks to: tobacco, alcohol, betel, diet and sun exposure to the oral cavity; HPV to the oropharynx. Age, sex, family history, immune history, symptoms and dental attendance raise risk at both sites, so they are excluded from the comparison entirely rather than dragging every profile toward whichever site has more questions attached to it. A site is named only when its weight is at least twice the other's; below that the page says the profile spans both, because manufacturing a lean out of a one-point difference would be worse than saying nothing.",
     "siteBody3": "This is a change to what the tool explains, not to what it computes. The weights are untouched, and the open question, which belongs to the clinicians and not to this page, is whether the HPV weight should rise now that a reader can see the score is site-blended.",
     "weightDepartures": "Four weights depart from the formula, and the table shows the formula's value beside each one. Current betel quid uses the low end of its 7 to 10× range: 9, where the midpoint gives 10. HPV history is set at 5, not 6, because vaccination status and reported history are behavioral proxies, not a test result. The two sun-exposure weights are half the formula's value (2 and 1, not 4 and 2), because the odds ratio describes lip cancer alone, a small share of the cancers this score covers. All four were set by judgment and are listed for the next clinical review. A few rows have no odds ratio at all: the symptom answers (an override), dental-visit recency (a detection proxy) and \"prefer not to say\" for sex (a population average).",
-    "formulaGives": "formula: {n}"
+    "formulaGives": "formula: {n}",
+    "visual": {
+      "glanceHeading": "How a score is built, in one minute",
+      "glanceIntro": "Every answer is worth a set number of points. The points add up, and the total lands in one of four bands. Pick an example person.",
+      "pick": "Example people",
+      "answers": "Their answers",
+      "points": "Points",
+      "total": "Total",
+      "band": "Lands in:",
+      "zeroNote": "Every other answer they gave scored 0.",
+      "symptomNote": "One answer works differently: a current symptom, like a sore or patch that has lasted two weeks, sends any result to See a dentist soon, whatever the total.",
+      "profiles": [
+        {
+          "tab": "Smokes and drinks",
+          "who": "A 58-year-old man who smokes every day and drinks most weeks."
+        },
+        {
+          "tab": "Light drinker",
+          "who": "A 30-year-old woman, not vaccinated against HPV, who has a drink now and then."
+        },
+        {
+          "tab": "Betel, smoking, drinking",
+          "who": "A 45-year-old who chews betel quid, smokes and drinks every day."
+        }
+      ],
+      "bonusLabel": "Smoking and drinking together",
+      "mostHeading": "What counts most",
+      "mostIntro": "The heaviest answer to each of the twelve questions, in points. For most questions, more points means a larger published risk.",
+      "overrideNote": "also sends the result to See a dentist soon",
+      "detailHeading": "The full method",
+      "detailIntro": "For clinicians and reviewers: every weight, where it comes from, and where the model is weak.",
+      "curveIntro": "Each dot is one answer: its published odds ratio across, its points up. The line is the formula. Tap a dot to read it.",
+      "xAxis": "Published odds ratio",
+      "yAxis": "Points",
+      "reads": "odds ratio about {or}×, scored {points} points.",
+      "judged": "Set by judgment: the formula gives {n}. The open circle marks the formula's value.",
+      "anchor": "The anchor: daily tobacco at 6.0× is fixed at 8 points, and every other weight is scaled from it.",
+      "tapHint": "Coral dots are the four weights set by judgment rather than by the formula.",
+      "tableToggle": "Show every answer, its odds ratio and its source",
+      "smoke": "Smokes daily",
+      "drink": "Drinks daily",
+      "multiplied": "Both, if the risks only multiplied",
+      "measured": "Both, as measured",
+      "bonusNote": "+3 for doing both. On this scale adding points multiplies risks, and pooled data from 17 studies found the two together raise risk about twice as much again (Hashibe 2009).",
+      "bandsIntro": "The four bands on the 0 to 61 scale, with the reference profiles marked.",
+      "marks": [
+        "Male, nothing else",
+        "Smokes daily, nothing else",
+        "Smokes and drinks daily",
+        "Betel quid, tobacco and alcohol, all daily",
+        "Every highest answer"
+      ],
+      "bandOverride": "A current symptom moves any score to See a dentist soon."
+    }
   },
   "ContactForm": {
     "sentTitle": "Got it, thanks for reaching out.",

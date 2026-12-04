@@ -643,11 +643,16 @@ Update both together. See `AGENTS.md`.
       approve the Mouthful reel before 9:00 tomorrow; approve or change the
       pouch reel.
 
-- [ ] **Make the methodology page more visual (Ian, 4 Dec 2026).** `/methods`
-      explains every question, weight and source in text and tables; Ian wants
-      it to make sense at a glance: how one answer becomes points, how points
-      add up to a band, where each weight comes from. Facts and sources stay as
-      they are. Not started.
+- [x] **Make the methodology page more visual (Ian, 4 Dec 2026; shipped 4 Dec 2026).**
+      Ian's calls: two layers (visitors first, clinicians below), all four
+      pictures, light motion, keep the text behind the pictures. Built: a
+      worked example with three example people (answers, points, total, band),
+      the heaviest answer per question as bars, odds ratio against points with
+      the formula's curve and the four judgment-set weights marked, the
+      smoking and drinking bonus as stacked bars, and the 0 to 61 band scale
+      with the reference profiles. The full table is folded behind a button.
+      All numbers come from `QUESTION_SKELETON` and `TIER_BOUNDS`. English,
+      Spanish, Portuguese. `src/components/methods/MethodsVisuals.tsx`.
 
 - [x] **New on OralCheck band on the home page (shipped 4 Dec 2026, removed the same day).** Decided against: Ian did not like it once live (4 Dec), so the home page is back to how it was. Ian first
       pitched a rotating hero; he then chose scrolling, so the hero keeps the

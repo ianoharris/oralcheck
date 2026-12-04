@@ -77,7 +77,7 @@ function getQuestionsTranslator(locale: string) {
 }
 
 /** Points added when tobacco and alcohol are both used at meaningful levels. */
-const INTERACTION_BONUS = 3;
+export const INTERACTION_BONUS = 3;
 
 /**
  * Which of the two diseases each question actually speaks to.
