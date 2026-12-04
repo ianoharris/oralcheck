@@ -411,8 +411,13 @@ individual is ever obtained.
 One exception, since December 2026: **Mouthful** counts which answers people
 give, so points can follow how rare an answer really is. It adds one to a tally
 for the matched answer's name (never what was typed, nothing about the person),
-kept with Upstash. The screener and the habit counter still send nothing. The
-privacy page says this.
+kept with Upstash. Since 4 Dec 2026 it also counts each finished game's total
+for the day (a number from 0 to 70 and nothing else), so players can see how
+they compare. And when someone types an answer the game's own list does not
+recognize, that typed text, and nothing else, goes to Claude Haiku (Anthropic)
+to check whether it is correct; the verdict is kept with the text for 90 days
+so the same answer scores the same for everyone and is only checked once. The
+screener and the habit counter still send nothing. The privacy page says this.
 
 ### 6.8 Why the product is still called a "risk screener"
 
@@ -508,7 +513,7 @@ either baked in at build time or computed in the visitor's browser.
   timer, it shows each answer's points, and the final score is a row of probes
   like a gum chart. The questions are in `src/lib/mouthful/bank.ts` (English)
   with `bank.es.ts` and `bank.pt.ts` for the other languages; 28 questions for
-  now. Day 1 was Thursday 3 December 2026, launch day, announced in a reel that morning. After each answer it says what share of players gave the same answer (from the real counts only; with fewer than ten answers it just says how many there are). The end screen shows the deepest answer anyone has given to that day's prompts, a flame for the streak that warms at 3, 7 and 30 days with dots for the last week (all kept in the visitor's browser), and a "Share your chart" button that makes a picture of the day's probes with no answers on it, so it spoils nothing. Ian decided it needs no clinician read: it is a game.
+  now. Day 1 was Thursday 3 December 2026, launch day, announced in a reel that morning. After each answer it says what share of players gave the same answer (from the real counts only; with fewer than ten answers it just says how many there are). The end screen shows the deepest answer anyone has given to that day's prompts, a flame for the streak that warms at 3, 7 and 30 days with dots for the last week (all kept in the visitor's browser), and a "Share your chart" button that makes a picture of the day's probes with no answers on it, so it spoils nothing. Since 4 Dec 2026 two more things: an answer the list does not know is checked by AI (Claude Haiku, the cheapest Claude model, through `src/app/api/mouthful/judge/route.ts`). It decides whether the answer means the same as a listed one ("throat pain" counts as "a sore throat that won't go away"), is correct but missing from the list (scored 1 to 8 for how rarely people would say it, with a note saying an AI checked it), or is wrong. Each answer is checked once and remembered, so the cost is a fraction of a cent per new answer. If the check is down, the game just says the answer is not on the list. And the end screen shows how everyone scored that day as a row of bars, with yours in coral and "you scored higher than X% of today's players" once ten people have played. Ian decided it needs no clinician read: it is a game.
 - **The habit counter** is four short steps. First you pick what is on your
   tab (drinks, cigarettes, vapes, dip, nicotine pouches) and how much a week.
   Then the pile, one habit at a time, each drawn as the real object, so far or

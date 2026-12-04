@@ -343,9 +343,9 @@ export const PROMPTS: MouthfulPrompt[] = [
     id: "throat-cancer-signs", topic: "HPV", prompt: "Name a symptom of throat cancer.",
     source: "American Cancer Society, Signs and Symptoms of Oral Cavity and Oropharyngeal Cancers",
     answers: [
-      A(["sore throat"], 2, "A sore throat that won't go away"),
-      A(["lump in neck", "neck lump", "swollen lymph node"], 3, "A lump in the neck", "Often the first sign of HPV throat cancer."),
-      A(["trouble swallowing", "hard to swallow", "difficulty swallowing"], 4, "Trouble swallowing"),
+      A(["sore throat", "throat pain", "pain in throat", "throat hurts", "painful throat", "throat ache"], 2, "A sore throat that won't go away"),
+      A(["lump in neck", "neck lump", "swollen lymph node", "swollen glands", "neck swelling", "swollen neck"], 3, "A lump in the neck", "Often the first sign of HPV throat cancer."),
+      A(["trouble swallowing", "hard to swallow", "difficulty swallowing", "pain swallowing", "painful swallowing", "hurts to swallow"], 4, "Trouble swallowing"),
       A(["dysphagia"], 9, "Dysphagia"),
       A(["hoarse", "hoarseness", "voice change"], 5, "Hoarseness"),
       A(["ear pain", "earache"], 6, "Pain in one ear"),

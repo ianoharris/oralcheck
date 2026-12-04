@@ -631,7 +631,14 @@ Update both together. See `AGENTS.md`.
       (storage key v3), so this cannot recur; v2 saves are ignored. It also served the
       same seven as 2 Dec, so the sets now play in the order 2, 3, 1, 4
       (`SET_ORDER` in `bank.ts`): Day 1 is a set nobody saw, and the face bones
-      set shown in the launch reel comes last. Not picked yet: the probe
+      set shown in the launch reel comes last. **4 Dec (Ian: "throat pain is
+      definitely a symptom of throat cancer", add a score distribution):**
+      answers the list does not know now go to Claude Haiku, which matches them
+      to a listed answer, accepts them as a new correct answer (1 to 8 points,
+      marked "checked by AI"), or rejects them; each verdict is cached 90 days.
+      More synonyms in the bank too (throat pain, swollen glands, pain
+      swallowing). The end screen shows today's score spread with the player's
+      bar highlighted. Privacy page updated in all three languages. Not picked yet: the probe
       reveal flash and friend codes. **Blocked on Ian:**
       approve the Mouthful reel before 9:00 tomorrow; approve or change the
       pouch reel.

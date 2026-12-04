@@ -1266,7 +1266,7 @@
     "shortVersion": [
       "No name, email, or identifying information collected",
       "Screener answers are never stored. They disappear when you close the page",
-      "Mouthful counts answers, anonymously. The habit counter stores nothing",
+      "Mouthful counts answers and daily scores, anonymously. The habit counter stores nothing",
       "Google Analytics tracks anonymous usage only (pages visited, country, device)",
       "No data is sold or shared with third parties"
     ],
@@ -1281,7 +1281,7 @@
       },
       {
         "heading": "Interactive: what Mouthful counts",
-        "body": "When you play Mouthful, each answer the game accepts adds one to an anonymous tally for that prompt, so the points can reflect how rare each answer really is. Only the name of the matched answer is counted, never what you typed, and nothing that identifies you. The tally is kept with Upstash, our database provider. Your score and streak stay in your own browser. The habit counter sends nothing anywhere."
+        "body": "When you play Mouthful, each answer the game accepts adds one to an anonymous tally for that prompt, so the points can reflect how rare each answer really is. When you finish, your total for the day is added to an anonymous count of scores, so you can see how you compare. If you type an answer the game's list does not recognize, that answer's text, and nothing else, is sent to Anthropic's Claude to check whether it is correct. The verdict is saved with the answer's text so the same answer scores the same for everyone. Nothing that identifies you is sent or stored. The tallies are kept with Upstash, our database provider. Your score and streak stay in your own browser. The habit counter sends nothing anywhere."
       },
       {
         "heading": "Google Analytics",
@@ -2306,7 +2306,15 @@
     "imgDay": "Day {day}",
     "imgPoints": "points out of {max}",
     "imgStreak": "{count}-day streak",
-    "lastWeek": "Days played in the last week"
+    "lastWeek": "Days played in the last week",
+    "checking": "Checking that answer...",
+    "notRight": "That doesn't fit this one. Try another.",
+    "aiChecked": "Not on our list, but correct. Checked by AI and scored by how rarely people would say it.",
+    "distTitle": "How today's players scored",
+    "distBeat": "You scored higher than {pct}% of today's players.",
+    "distFew": "{n, plural, one {You're the first player today} other {# players so far today}}. Check back later to see where you land.",
+    "distLabel": "Today's scores, from 0 to 70. Your score is highlighted.",
+    "distYou": "You"
   },
   "HabitsMeta": {
     "title": "Habit counter: drinks, cigarettes, vapes, dip and pouches, counted",

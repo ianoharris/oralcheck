@@ -1266,7 +1266,7 @@
     "shortVersion": [
       "No se recopila nombre, correo electrónico ni información de identificación",
       "Las respuestas de la evaluación nunca se almacenan: desaparecen cuando cierra la página",
-      "Mouthful cuenta respuestas de forma anónima. El contador de hábitos no guarda nada",
+      "Mouthful cuenta respuestas y puntuaciones diarias de forma anónima. El contador de hábitos no guarda nada",
       "Google Analytics registra solo el uso anónimo (páginas visitadas, país, dispositivo)",
       "No se venden ni comparten datos con terceros"
     ],
@@ -1281,7 +1281,7 @@
       },
       {
         "heading": "Interactivos: lo que cuenta Mouthful",
-        "body": "Cuando juegas a Mouthful, cada respuesta que el juego acepta suma uno a un recuento anónimo de esa pregunta, para que los puntos reflejen lo rara que es cada respuesta. Solo se cuenta el nombre de la respuesta reconocida, nunca lo que escribiste, y nada que te identifique. El recuento se guarda en Upstash, nuestro proveedor de base de datos. Tu puntuación y tu racha se quedan en tu navegador. El contador de hábitos no envía nada a ninguna parte."
+        "body": "Cuando juegas a Mouthful, cada respuesta que el juego acepta suma uno a un recuento anónimo de esa pregunta, para que los puntos reflejen lo rara que es cada respuesta. Al terminar, tu total del día se suma a un recuento anónimo de puntuaciones, para que veas cómo te comparas. Si escribes una respuesta que la lista del juego no reconoce, el texto de esa respuesta, y nada más, se envía a Claude, de Anthropic, para comprobar si es correcta. El veredicto se guarda junto al texto de la respuesta para que la misma respuesta puntúe igual para todos. No se envía ni se guarda nada que te identifique. Los recuentos se guardan en Upstash, nuestro proveedor de base de datos. Tu puntuación y tu racha se quedan en tu navegador. El contador de hábitos no envía nada a ninguna parte."
       },
       {
         "heading": "Google Analytics",
@@ -2306,7 +2306,15 @@
     "imgDay": "Día {day}",
     "imgPoints": "puntos de {max}",
     "imgStreak": "Racha de {count} días",
-    "lastWeek": "Días jugados en la última semana"
+    "lastWeek": "Días jugados en la última semana",
+    "checking": "Comprobando esa respuesta...",
+    "notRight": "Esa no encaja aquí. Prueba otra.",
+    "aiChecked": "No estaba en nuestra lista, pero es correcta. La comprobó una IA y se puntúa según lo poco que la diría la gente.",
+    "distTitle": "Cómo puntuaron los jugadores de hoy",
+    "distBeat": "Superaste al {pct}% de los jugadores de hoy.",
+    "distFew": "{n, plural, one {Eres el primer jugador de hoy} other {# jugadores hasta ahora hoy}}. Vuelve más tarde para ver dónde quedas.",
+    "distLabel": "Las puntuaciones de hoy, de 0 a 70. La tuya está resaltada.",
+    "distYou": "Tú"
   },
   "HabitsMeta": {
     "title": "Contador de hábitos: bebidas, cigarrillos, vapers, tabaco de mascar y bolsitas, contados",

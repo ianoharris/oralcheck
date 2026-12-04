@@ -47,3 +47,35 @@ export async function readCounts(locale: string, promptIds: string[]): Promise<R
   });
   return out;
 }
+
+/* ---------- Daily score distribution (anonymous): for each game day, how many players finished with each total. ---------- */
+
+const scoresKey = (day: number) => `mouthful:v1:scores:${day}`;
+
+export async function recordScore(day: number, total: number): Promise<boolean> {
+  const r = await call([["HINCRBY", scoresKey(day), String(total), 1], ["EXPIRE", scoresKey(day), 60 * 60 * 24 * 120]]);
+  return r !== null;
+}
+
+/** { total: players } for one game day. */
+export async function readScores(day: number): Promise<Record<string, number>> {
+  const r = await call([["HGETALL", scoresKey(day)]]);
+  const flat = (r?.[0] as string[] | null) ?? [];
+  const out: Record<string, number> = {};
+  for (let i = 0; i + 1 < flat.length; i += 2) out[flat[i]] = Number(flat[i + 1]) || 0;
+  return out;
+}
+
+/* ---------- Cache for the AI answer check, so one typed answer to one prompt is judged once and scores the same for
+ * everyone. The key is the normalized text (lowercase letters and spaces only), never anything about the player. ---------- */
+
+const judgeKey = (locale: string, promptId: string, norm: string) => `mouthful:v1:judge:${locale}:${promptId}:${norm}`;
+
+export async function readJudgement(locale: string, promptId: string, norm: string): Promise<string | null> {
+  const r = await call([["GET", judgeKey(locale, promptId, norm)]]);
+  return (r?.[0] as string | null) ?? null;
+}
+
+export async function saveJudgement(locale: string, promptId: string, norm: string, json: string): Promise<void> {
+  await call([["SET", judgeKey(locale, promptId, norm), json, "EX", 60 * 60 * 24 * 90]]);
+}

@@ -11,7 +11,8 @@ import { matchAnswer } from "@/lib/mouthful/match";
 import { livePoints, type Counts } from "@/lib/mouthful/scoring";
 import Probe from "./Probe";
 
-type Result = { id: string; said: string | null; name: string | null; points: number; corrected: boolean };
+type Result = { id: string; said: string | null; name: string | null; points: number; corrected: boolean; ai?: boolean };
+type Judged = { verdict: "match"; name: string } | { verdict: "new"; name: string; points: number } | { verdict: "wrong" | "unavailable" };
 type Phase = "intro" | "play" | "reveal" | "done";
 
 // v3: games and streaks are keyed by calendar day (v2 used the game day number, see calendarDay in bank.ts).
@@ -86,10 +87,14 @@ export default function Mouthful() {
   const [value, setValue] = useState("");
   const [copied, setCopied] = useState("");
   const [open, setOpen] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [scores, setScores] = useState<Record<string, number> | null>(null);
   const [scope, shake] = useAnimate();
   const endsAt = useRef(0);
+  // Which prompt is live, so an AI verdict that arrives after the clock ran out (or after Next) is dropped.
+  const liveKey = useRef("");
 
-  const finishPrompt = useCallback((r: Result) => { setPlayed((prev) => [...prev, r]); setPhase("reveal"); }, []);
+  const finishPrompt = useCallback((r: Result) => { liveKey.current = ""; setChecking(false); setPlayed((prev) => [...prev, r]); setPhase("reveal"); }, []);
 
   // The clock: the probe drains over 30 seconds.
   useEffect(() => {
@@ -117,21 +122,42 @@ export default function Mouthful() {
     setI(0); setPlayed([]); setValue(""); setMiss(""); setPhase("play");
   }
 
-  function submit(e: React.FormEvent) {
+  function accept(p: MouthfulPrompt, typed: string, a: MouthfulPrompt["answers"][number], corrected: boolean) {
+    setMiss("");
+    finishPrompt({ id: p.id, said: typed, name: a.name, points: ptsOf(p, a.name), corrected });
+    fetch("/api/mouthful", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ locale, promptId: p.id, answer: a.key ?? a.name }) }).catch(() => {});
+  }
+
+  function reject(msg: string) {
+    setMiss(msg);
+    shake(scope.current, { x: [0, -6, 6, -3, 0] }, { duration: 0.3, ease: "easeOut" });
+  }
+
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (phase !== "play" || !prompt) return;
+    if (phase !== "play" || !prompt || checking) return;
     const typed = value.trim();
     if (!typed) return;
     const m = matchAnswer(prompt, typed);
-    if (!m) {
-      setMiss(t("notOnList"));
-      shake(scope.current, { x: [0, -6, 6, -3, 0] }, { duration: 0.3, ease: "easeOut" });
-      return;
+    if (m) { accept(prompt, typed, m.answer, m.corrected); return; }
+    // Not on the list: Claude Haiku checks whether it is still a correct answer (see /api/mouthful/judge).
+    const p = prompt, key = `${p.id}:${typed}`;
+    liveKey.current = key; setChecking(true); setMiss(t("checking"));
+    let v: Judged = { verdict: "unavailable" };
+    try {
+      const r = await fetch("/api/mouthful/judge", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ locale, promptId: p.id, typed }) });
+      v = (await r.json()) as Judged;
+    } catch { /* offline: treated as not recognized */ }
+    if (liveKey.current !== key) return;
+    liveKey.current = ""; setChecking(false);
+    if (v.verdict === "match") {
+      const a = p.answers.find((x) => x.name === v.name);
+      if (a) { accept(p, typed, a, true); return; }
     }
-    setMiss("");
-    finishPrompt({ id: prompt.id, said: typed, name: m.answer.name, points: ptsOf(prompt, m.answer.name), corrected: m.corrected });
-    fetch("/api/mouthful", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ locale, promptId: prompt.id, answer: m.answer.key ?? m.answer.name }) }).catch(() => {});
+    if (v.verdict === "new") { setMiss(""); finishPrompt({ id: p.id, said: typed, name: v.name, points: v.points, corrected: false, ai: true }); return; }
+    reject(v.verdict === "wrong" ? t("notRight") : t("notOnList"));
   }
 
   function next() {
@@ -141,7 +167,24 @@ export default function Mouthful() {
     const n = s && s.last === today - 1 ? s.streak + 1 : s && s.last === today ? s.streak : 1;
     save(`${KEY}:streak`, { last: today, streak: n });
     setPhase("done");
+    // Add this game's total to today's anonymous score count, then read the count back fresh (it includes this game).
+    const finalTotal = played.reduce((s2, r) => s2 + r.points, 0);
+    fetch("/api/mouthful", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "score", day, total: finalTotal }) })
+      .catch(() => {})
+      .finally(() => loadScores(`&fresh=${Date.now()}`));
   }
+
+  function loadScores(bust = "") {
+    fetch(`/api/mouthful?scores=${day}${bust}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { enabled?: boolean; scores?: Record<string, number> } | null) => { if (d?.enabled && d.scores) setScores(d.scores); })
+      .catch(() => {});
+  }
+
+  // A player coming back to a finished day reads the (cached) count; their own game is already in it.
+  const doneFromSave = phaseState === "intro" && phase === "done";
+  useEffect(() => { if (doneFromSave && day > 0) loadScores(); // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [doneFromSave, day]);
 
   const tierCounts = results.reduce((acc, r) => { if (r.points) acc[tierOf(r.points)]++; return acc; },
     { common: 0, good: 0, rare: 0, deep: 0 } as Record<Tier, number>);
@@ -293,11 +336,11 @@ export default function Mouthful() {
                     autoFocus autoComplete="off" autoCapitalize="off" spellCheck={false} enterKeyHint="go"
                     aria-label={t("answerLabel")} placeholder={t("placeholder")}
                     className="h-14 min-w-0 flex-1 rounded-[10px] border border-ink/[0.12] bg-warm px-4 text-xl text-ink placeholder:text-ink-soft/70 transition-colors focus:border-brand focus:outline-none" />
-                  <button type="submit" className="h-14 rounded-[10px] bg-brand px-6 font-semibold text-white transition-colors hover:bg-brand-dark active:scale-[0.98]">
+                  <button type="submit" disabled={checking} aria-busy={checking} className="h-14 rounded-[10px] bg-brand px-6 font-semibold text-white transition-colors hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60">
                     {t("answer")}
                   </button>
                 </form>
-                <p className="-mt-3 min-h-5 text-sm text-accent-dark" role="status" aria-live="polite">{miss}</p>
+                <p className={`-mt-3 min-h-5 text-sm ${checking ? "text-ink-soft" : "text-accent-dark"}`} role="status" aria-live="polite">{miss}</p>
                 <div className="flex flex-col gap-2">
                   <Probe value={(left / TIME_LIMIT_S) * 10} tone={low ? "accent" : "brand"} ticks={false} instant label={t("timeLeft", { s: Math.ceil(left) })} />
                   <p className={`font-mono text-xs tabular-nums transition-colors ${low ? "text-accent-dark" : "text-ink-soft"}`}>{t("secondsLeft", { s: Math.ceil(left) })}</p>
@@ -321,6 +364,7 @@ export default function Mouthful() {
                   {current.name && (() => { const line = saidLine(prompt, current.name); return line ? (
                     <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.3 }} className="text-sm text-ink tabular-nums">{line}</motion.p>
                   ) : null; })()}
+                  {current.ai && <p className="text-sm leading-relaxed text-ink-soft max-w-prose">{t("aiChecked")}</p>}
                   {(() => { const a = prompt.answers.find((x) => x.name === current.name); return a?.fact ? <p className="leading-relaxed text-ink-soft max-w-prose">{a.fact}</p> : null; })()}
                   {deepest && deepest.name !== current.name && (
                     <p className="text-sm text-ink-soft">{t("deepest", { name: deepest.name, points: ptsOf(prompt, deepest.name) })}</p>
@@ -372,6 +416,7 @@ export default function Mouthful() {
                   <p className="text-sm text-ink-soft">{t("deepestTodayFor", { prompt: dayDeepest.prompt })}</p>
                 </div>
               )}
+              {scores && <ScoreSpread scores={scores} mine={total} t={t} />}
               <div className="flex flex-col gap-3 border-t border-ink/[0.08] pt-6">
                 <div className="flex flex-wrap items-center gap-3">
                   <button type="button" onClick={shareImage}
@@ -438,6 +483,45 @@ export default function Mouthful() {
           </motion.section>
         )}
       </AnimatePresence>
+    </div>
+  );
+}
+
+/** Today's scores as a strip of bars, five points to a bar, with the player's bar in coral. */
+function ScoreSpread({ scores, mine, t }: { scores: Record<string, number>; mine: number; t: ReturnType<typeof useTranslations> }) {
+  const BIN = 5, BINS = 14; // 0-4, 5-9, ... 65-70
+  const bins = Array(BINS).fill(0) as number[];
+  let n = 0, below = 0;
+  for (const [k, c] of Object.entries(scores)) {
+    const s = Number(k);
+    if (!Number.isFinite(s) || c <= 0) continue;
+    bins[Math.min(BINS - 1, Math.floor(s / BIN))] += c;
+    n += c;
+    if (s < mine) below += c;
+  }
+  if (n === 0) return null;
+  const myBin = Math.min(BINS - 1, Math.floor(mine / BIN));
+  const peak = Math.max(...bins);
+  const pct = Math.round((below / n) * 100);
+  return (
+    <div className="flex flex-col gap-4 border-t border-ink/[0.08] pt-6">
+      <div className="flex flex-col gap-1">
+        <p className="text-sm text-ink-soft">{t("distTitle")}</p>
+        <p className="text-lg text-ink tabular-nums">{n < 10 ? t("distFew", { n }) : t("distBeat", { pct })}</p>
+      </div>
+      <div className="flex h-24 items-end gap-1" role="img" aria-label={t("distLabel")}>
+        {bins.map((c, k) => (
+          <motion.div key={k} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 0.2 + k * 0.03, duration: 0.4, ease: EASE }}
+            style={{ height: `${c ? Math.max(6, (c / peak) * 100) : 2}%`, transformOrigin: "bottom" }}
+            className={`flex-1 rounded-t-sm ${k === myBin ? "bg-accent" : c ? "bg-brand/70" : "bg-ink/[0.08]"}`} />
+        ))}
+      </div>
+      <div className="-mt-2 flex flex-col gap-1 font-mono text-xs tabular-nums">
+        <div className="relative h-4">
+          <span className="absolute -translate-x-1/2 font-semibold text-accent-dark" style={{ left: `${((myBin + 0.5) / BINS) * 100}%` }}>{t("distYou")}</span>
+        </div>
+        <div className="flex justify-between text-ink-soft"><span>0</span><span>70</span></div>
+      </div>
     </div>
   );
 }
