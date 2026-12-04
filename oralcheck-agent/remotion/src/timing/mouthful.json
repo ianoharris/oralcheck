@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "total": 834,
+ "total": 838,
  "scenes": [
   {
    "name": "hook",
@@ -54,7 +54,7 @@
      "file": "voice/mouthful_rarer_1.wav",
      "start": 95,
      "dur": 77,
-     "at": 13.253
+     "at": 13.255
     }
    ]
   },
@@ -68,27 +68,27 @@
      "file": "voice/mouthful_seven_0.wav",
      "start": 4,
      "dur": 90,
-     "at": 16.505
+     "at": 16.508
     }
    ]
   },
   {
    "name": "dayone",
    "from": 602,
-   "dur": 112,
+   "dur": 116,
    "lines": [
     {
-     "text": "Mouthful is live. Day one starts today.",
+     "text": "Mouthful is live. A new seven every day.",
      "file": "voice/mouthful_dayone_0.wav",
      "start": 4,
-     "dur": 91,
-     "at": 20.212
+     "dur": 95,
+     "at": 20.214
     }
    ]
   },
   {
    "name": "end",
-   "from": 714,
+   "from": 718,
    "dur": 120,
    "lines": [
     {
@@ -96,7 +96,7 @@
      "file": "voice/mouthful_end_0.wav",
      "start": 4,
      "dur": 88,
-     "at": 23.943
+     "at": 24.087
     }
    ]
   }

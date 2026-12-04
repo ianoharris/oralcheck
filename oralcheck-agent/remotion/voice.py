@@ -24,7 +24,7 @@ REELS = {
         ("answers", 7.0, ["Everyday answers score a little.", "The real term scores a lot."]),
         ("rarer", 3.5, ["The rarer your answer, the deeper it goes.", "Points come from what everyone answers."]),
         ("seven", 3.0, ["Seven prompts a day. Thirty seconds each."]),
-        ("dayone", 3.0, ["Mouthful is live. Day one starts today."]),
+        ("dayone", 3.0, ["Mouthful is live. A new seven every day."]),
         ("end", 4.0, ["Send this to the friend who thinks they know teeth."]),
     ],
     "pouch": [

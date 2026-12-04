@@ -135,9 +135,9 @@ const DayOne = () => {
     <FadeIn>
       <AbsoluteFill style={{ background: C.teal, padding: "170px 90px", justifyContent: "center", gap: 36 }}>
         <div style={{ fontFamily: SANS, fontSize: 50, color: "#cfe6e5", opacity: interpolate(frame, [0, 10], [0, 1], clamp) }}>Mouthful is live</div>
-        <div style={{ fontFamily: SERIF, fontSize: 170, lineHeight: 0.98, color: C.paper,
+        <div style={{ fontFamily: SERIF, fontSize: 140, lineHeight: 1.0, color: C.paper,
           scale: interpolate(frame, [DAY1, DAY1 + 22], [0.92, 1], { ...clamp, easing: Easing.out(Easing.cubic) }),
-          opacity: interpolate(frame, [DAY1, DAY1 + 10], [0, 1], clamp) }}>Day one starts today.</div>
+          opacity: interpolate(frame, [DAY1, DAY1 + 10], [0, 1], clamp) }}>A new seven every day.</div>
       </AbsoluteFill>
     </FadeIn>
   );

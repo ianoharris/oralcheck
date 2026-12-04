@@ -29,10 +29,10 @@ REELS = {
                  "2024. Illustration for education, not to scale."),
         hashtags=["nicotinepouches", "nicotine", "oralhealth", "mouthnotes", "oralcheck"]),
     "mouthful": dict(
-        id="2026-12-03_in_mouthful", file="mouthful_launch_v2_audio.mp4", topic="mouthful_launch", series="Interactive",
-        when=P._at(date(2026, 12, 3), 9), title="Mouthful launch: day one starts today",
+        id="2026-12-03_in_mouthful", file="mouthful_launch_v3_audio.mp4", topic="mouthful_launch", series="Interactive",
+        when=P._at(date(2026, 12, 3), 9), title="Mouthful launch: a new seven every day",
         hook="Name a bone in your face. Go.",
-        caption=("Mouthful is live, and day one starts today.\n\n"
+        caption=("Mouthful is live: a new seven every day.\n\n"
                  "Seven prompts about your mouth every day, 30 seconds each. The everyday answer scores a little. The "
                  "real term, or the answer hardly anyone gives, scores a lot: jawbone is 1 point, mandible is 6. Points "
                  "come from what everyone answers, so the rarer your answer, the more it is worth.\n\n"

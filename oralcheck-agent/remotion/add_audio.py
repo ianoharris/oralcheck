@@ -9,7 +9,7 @@ import json, subprocess, sys, tempfile, urllib.request, datetime, pathlib
 
 HERE = pathlib.Path(__file__).parent
 KEY = next(l.split("=", 1)[1].strip().strip('"') for l in open(HERE.parent / ".env") if l.startswith("FAL_KEY="))
-VIDEOS = {"pouch": "pouch_gums_v4.mp4", "mouthful": "mouthful_launch_v2.mp4"}
+VIDEOS = {"pouch": "pouch_gums_v4.mp4", "mouthful": "mouthful_launch_v3.mp4"}
 AMBIENT = ("very quiet calm ambient room tone, soft air and a distant warm pad, no melody, no rhythm, no drums, "
            "no vocals, still and peaceful")
 AMBIENT_GAIN = 0.12

@@ -1102,21 +1102,21 @@
       "date": "2026-12-03",
       "network": "instagram",
       "media_type": "reel",
-      "when": "2026-12-03T15:00:00+00:00",
-      "status": "built",
+      "when": "2026-12-04T21:43:00+00:00",
+      "status": "approved",
       "idea": {
-        "title": "Mouthful launch: day one starts today",
+        "title": "Mouthful launch: a new seven every day",
         "hook": "Name a bone in your face. Go.",
         "topic": "mouthful_launch",
         "series": "Interactive",
         "media_type": "reel",
-        "brief": "Remotion reel (mouthful_launch_v2_audio.mp4), oralcheck-agent/remotion."
+        "brief": "Remotion reel (mouthful_launch_v3_audio.mp4), oralcheck-agent/remotion."
       },
       "folder": "2026-12-03_in_mouthful",
-      "version": 3,
-      "uploaded": false,
+      "version": 4,
+      "uploaded": true,
       "hook": "Name a bone in your face. Go.",
-      "caption": "Mouthful is live, and day one starts today.\n\nSeven prompts about your mouth every day, 30 seconds each. The everyday answer scores a little. The real term, or the answer hardly anyone gives, scores a lot: jawbone is 1 point, mandible is 6. Points come from what everyone answers, so the rarer your answer, the more it is worth.\n\nFree, no sign-up, in English, Spanish and Portuguese. Play today's seven at oralcheck.org/interactive/mouthful and send your score to a friend.",
+      "caption": "Mouthful is live: a new seven every day.\n\nSeven prompts about your mouth every day, 30 seconds each. The everyday answer scores a little. The real term, or the answer hardly anyone gives, scores a lot: jawbone is 1 point, mandible is 6. Points come from what everyone answers, so the rarer your answer, the more it is worth.\n\nFree, no sign-up, in English, Spanish and Portuguese. Play today's seven at oralcheck.org/interactive/mouthful and send your score to a friend.",
       "hashtags": [
         "mouthful",
         "dailygame",
@@ -1130,7 +1130,9 @@
       "notes": [
         "02 Dec 2026: built with Remotion in a Claude session.",
         "02 Dec 2026: built with Remotion in a Claude session.",
-        "02 Dec 2026: built with Remotion in a Claude session."
+        "02 Dec 2026: built with Remotion in a Claude session.",
+        "04 Dec 2026: built with Remotion in a Claude session.",
+        "04 Dec 2026: Ian said post it (chat); approved in a Claude session, scheduled 03:43 PM CT."
       ]
     },
     {
