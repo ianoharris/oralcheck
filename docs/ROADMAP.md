@@ -636,6 +636,22 @@ Update both together. See `AGENTS.md`.
       approve the Mouthful reel before 9:00 tomorrow; approve or change the
       pouch reel.
 
+- [ ] **Make the methodology page more visual (Ian, 4 Dec 2026).** `/methods`
+      explains every question, weight and source in text and tables; Ian wants
+      it to make sense at a glance: how one answer becomes points, how points
+      add up to a band, where each weight comes from. Facts and sources stay as
+      they are. Not started.
+
+- [x] **New on OralCheck band on the home page (shipped 4 Dec 2026).** Ian first
+      pitched a rotating hero; he then chose scrolling, so the hero keeps the
+      screener and a band under it reveals four rows as you scroll: Mouthful,
+      the habit counter, a thank-you to the WDA for the write-up in The Drill
+      (April 2026; it quotes only the headline and links to wda.org because the
+      article is for members; it says "wrote about", never "endorsed", and does
+      not repeat the article's UW-Madison mention), and how the score is built.
+      Uses the WDA logo already in `public/logos/`. Decided against: a rotating
+      hero carousel (hidden slides go unseen and it moves the screener button).
+
 - [ ] **Bring visitors back (Ian, 1 Dec 2026; superseded the same day by the
       new-concept item above, Ian: not this).** 77% of visitors leave before a
       result (247 of 1,064), and nothing invites anyone back. Ideas that keep the
