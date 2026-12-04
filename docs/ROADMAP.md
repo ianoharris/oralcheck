@@ -638,7 +638,7 @@ Update both together. See `AGENTS.md`.
       marked "checked by AI"), or rejects them; each verdict is cached 90 days.
       More synonyms in the bank too (throat pain, swollen glands, pain
       swallowing). The end screen shows today's score spread with the player's
-      bar highlighted. Privacy page updated in all three languages. Not picked yet: the probe
+      bar highlighted. Privacy page updated in all three languages. The Mouthful launch reel posted to Instagram at 3:43pm CT on 4 Dec. Not picked yet: the probe
       reveal flash and friend codes. **Blocked on Ian:**
       approve the Mouthful reel before 9:00 tomorrow; approve or change the
       pouch reel.
