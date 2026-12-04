@@ -642,7 +642,7 @@ Update both together. See `AGENTS.md`.
       add up to a band, where each weight comes from. Facts and sources stay as
       they are. Not started.
 
-- [x] **New on OralCheck band on the home page (shipped 4 Dec 2026).** Ian first
+- [x] **New on OralCheck band on the home page (shipped 4 Dec 2026, removed the same day).** Decided against: Ian did not like it once live (4 Dec), so the home page is back to how it was. Ian first
       pitched a rotating hero; he then chose scrolling, so the hero keeps the
       screener and a band under it reveals four rows as you scroll: Mouthful,
       the habit counter, a thank-you to the WDA for the write-up in The Drill

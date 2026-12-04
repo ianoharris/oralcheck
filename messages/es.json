@@ -2495,28 +2495,5 @@
       "dip": "En claro: {n} latas más por venir hasta los 60",
       "pouches": "En claro: {n} bolsitas más por venir hasta los 60"
     }
-  },
-  "NewOn": {
-    "heading": "Novedades en OralCheck",
-    "mouthfulTag": "Nuevo · El día {day} ya está",
-    "mouthfulTitle": "Mouthful, el juego diario de la boca",
-    "mouthfulBody": "Siete preguntas al día, 30 segundos cada una. La respuesta de todos los días suma poco; el término real, o la que casi nadie da, suma mucho. Gratis, sin registro.",
-    "mouthfulCta": "Jugar las siete de hoy",
-    "habitsTag": "Nuevo · Unos 2 minutos",
-    "habitsTitle": "Tus hábitos, contados",
-    "habitsBody": "Bebidas, cigarrillos, vapers, tabaco de mascar y bolsitas de nicotina, apilados para que los veas. Lo que han costado, lo que le hacen a tu boca y lo que encontró la investigación.",
-    "habitsCta": "Contarlo",
-    "drillTag": "En las noticias",
-    "drillTitle": "Gracias, Asociación Dental de Wisconsin",
-    "drillBody": "La WDA escribió sobre OralCheck en The Drill, su boletín para dentistas de Wisconsin, al cerrar el Mes de Concienciación sobre el Cáncer Oral.",
-    "drillCta": "Visitar la WDA",
-    "drillHeadline": "New tool assesses oral cancer risk in two minutes",
-    "drillSource": "The Drill, Asociación Dental de Wisconsin, abril de 2026",
-    "wdaAlt": "Asociación Dental de Wisconsin",
-    "methodsTag": "Cómo funciona",
-    "methodsTitle": "Cómo se calcula el resultado",
-    "methodsBody": "Cada pregunta, cada peso y cada fuente están publicados, para que un dentista o médico pueda revisar el resultado en pocos minutos.",
-    "methodsCta": "Ver los métodos",
-    "methodsListLabel": "Fuentes del resultado"
   }
 }
