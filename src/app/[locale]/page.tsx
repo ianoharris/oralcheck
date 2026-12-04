@@ -7,6 +7,7 @@ import { getReach } from "@/lib/reach";
 import FadeUp from "@/components/FadeUp";
 import LogoMarquee from "@/components/LogoMarquee";
 import InstagramFeed from "@/components/InstagramFeed";
+import NewOnOralCheck from "@/components/NewOnOralCheck";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -51,6 +52,9 @@ export default async function Home({ params }: Props) {
 
       {/* Hero */}
       <HeroSectionPhoto />
+
+      {/* New on OralCheck: Mouthful, the habit counter, the WDA write-up, the methods (scroll, not a carousel) */}
+      <NewOnOralCheck />
 
       {/* Stats: count-up on scroll; the last one is live from GA */}
       <AnimatedStats reach={reach} />

@@ -2495,5 +2495,28 @@
       "dip": "Lighter: {n} more tins still to come by 60",
       "pouches": "Lighter: {n} more pouches still to come by 60"
     }
+  },
+  "NewOn": {
+    "heading": "New on OralCheck",
+    "mouthfulTag": "New · Day {day} is live",
+    "mouthfulTitle": "Mouthful, the daily mouth game",
+    "mouthfulBody": "Seven prompts a day, 30 seconds each. The everyday answer scores a little; the real term, or the one hardly anyone gives, scores a lot. Free, no sign-up.",
+    "mouthfulCta": "Play today's seven",
+    "habitsTag": "New · About 2 minutes",
+    "habitsTitle": "Your habits, counted",
+    "habitsBody": "Drinks, cigarettes, vapes, dip and nicotine pouches, piled up so you can see them. What they have cost, what they do to your mouth, and what the research found.",
+    "habitsCta": "Count it up",
+    "drillTag": "In the news",
+    "drillTitle": "Thank you, Wisconsin Dental Association",
+    "drillBody": "The WDA wrote about OralCheck in The Drill, its newsletter for Wisconsin dentists, to close out Oral Cancer Awareness Month.",
+    "drillCta": "Visit the WDA",
+    "drillHeadline": "New tool assesses oral cancer risk in two minutes",
+    "drillSource": "The Drill, Wisconsin Dental Association, April 2026",
+    "wdaAlt": "Wisconsin Dental Association",
+    "methodsTag": "How it works",
+    "methodsTitle": "How the score is built",
+    "methodsBody": "Every question, every weight and every source is published, so a dentist or doctor can check the score in a few minutes.",
+    "methodsCta": "See the methods",
+    "methodsListLabel": "Sources the score draws on"
   }
 }

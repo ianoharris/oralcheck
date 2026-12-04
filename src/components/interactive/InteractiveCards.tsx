@@ -10,7 +10,7 @@ import type { HabitKind } from "@/lib/habitOdds";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const WORDS: [string, number][] = [["Tongue", 1], ["Gums", 2], ["Tonsils", 4], ["Gingiva", 7], ["Oropharynx", 9]];
 
-function MouthfulPreview() {
+export function MouthfulPreview() {
   return (
     <div className="w-full max-w-sm flex flex-col gap-3" aria-hidden>
       {WORDS.map(([w, p]) => (
@@ -26,7 +26,7 @@ function MouthfulPreview() {
 
 const PILE: HabitKind[] = [...Array(14).fill("drinks"), ...Array(9).fill("cigs"), ...Array(4).fill("pouches"), "vapes", "dip"];
 
-function HabitsPreview() {
+export function HabitsPreview() {
   return (
     <div className="flex flex-wrap items-end gap-1.5 max-w-xs" aria-hidden>
       {PILE.map((k, i) => {
