@@ -1192,7 +1192,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2026-12-05T16:00:00+00:00",
-      "status": "approved",
+      "status": "posted",
       "idea": {
         "title": "Short: the riskiest spot is under your tongue",
         "hook": "One of the riskiest spots for mouth cancer is one you never see.",
@@ -1226,7 +1226,9 @@
         "20 Nov 2026: short-format test, one of four Saturdays.",
         "23 Nov 2026: approved in the Studio."
       ],
-      "approved_at": "2026-11-23T17:50:59.249260+00:00"
+      "approved_at": "2026-11-23T17:50:59.249260+00:00",
+      "ig_media_id": "17885803638629601",
+      "posted_at": "2026-12-05T16:01:57.556620+00:00"
     },
     {
       "id": "2026-12-04_in_reel",
