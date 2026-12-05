@@ -1277,7 +1277,7 @@
       "network": "linkedin",
       "media_type": "image",
       "when": "2026-12-08T16:00:00+00:00",
-      "status": "approved",
+      "status": "scheduled",
       "idea": {
         "title": "Betel quid raises oral cancer risk with or without tobacco",
         "hook": "Tobacco-free doesn't mean risk-free. Not with betel quid.",
@@ -1307,7 +1307,9 @@
       "files": [
         "image.jpg"
       ],
-      "review_note": ""
+      "review_note": "",
+      "publora_id": "6b147cb1c04c2a4913dcadd0",
+      "scheduled_at": "2026-12-05T21:05:45.770988+00:00"
     },
     {
       "id": "2026-12-08_in_reel",
