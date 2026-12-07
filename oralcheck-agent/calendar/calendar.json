@@ -1236,7 +1236,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2026-12-07T16:00:00+00:00",
-      "status": "approved",
+      "status": "posted",
       "idea": {
         "title": "Leukoplakia: the white patch that cannot be scraped off",
         "hook": "A white patch you can rub off is one thing. One you cannot is another.",
@@ -1269,7 +1269,9 @@
       "version": 2,
       "notes": [
         "20 Nov 2026: new cold open from the Instagram audit (skip rate about 80%): the whole first line large on frame 0 over a moving picture, opening framing varied per reel. Rebuilt in the drawn style; the 3D jaw it used is retired, and the script now separates thrush (wipes away) from leukoplakia (does not)."
-      ]
+      ],
+      "ig_media_id": "18498434449129779",
+      "posted_at": "2026-12-07T16:01:58.104938+00:00"
     },
     {
       "id": "2026-12-09_li_image",
