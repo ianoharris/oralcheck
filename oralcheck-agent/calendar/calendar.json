@@ -1577,7 +1577,7 @@
       "network": "linkedin",
       "media_type": "carousel",
       "when": "2026-12-15T16:00:00+00:00",
-      "status": "approved",
+      "status": "scheduled",
       "idea": {
         "title": "Reference card: oral cancer warning signs beyond colour",
         "hook": "Run your finger along the inside of one cheek.",
@@ -1616,7 +1616,9 @@
       "review_note": "",
       "notes": [
         "26 Oct: stock end card replaced with a closing slide written for this post (Ian asked for closes that follow each carousel's focus)."
-      ]
+      ],
+      "publora_id": "6b1e2661ab1b217206e522c5",
+      "scheduled_at": "2026-12-13T05:00:09.505390+00:00"
     },
     {
       "id": "2026-12-18_in_reel",
