@@ -2918,7 +2918,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-04T16:00:00+00:00",
-      "status": "built",
+      "status": "approved",
       "idea": {
         "title": "Mouth Notes: why your tongue has a map",
         "hook": "Does your tongue look like a map?",
@@ -2937,7 +2937,8 @@
       "notes": [
         "22 Nov 2026: extend(), four posts a week.",
         "29 Nov 2026: built in a Claude session (scene geo).",
-        "01 Dec 2026: built in a Claude session (scene geo)."
+        "01 Dec 2026: built in a Claude session (scene geo).",
+        "16 Dec 2026: approved in the Studio."
       ],
       "folder": "2027-02-04_in_mn16",
       "version": 2,
@@ -2953,7 +2954,8 @@
       ],
       "files": [
         "reel.mp4"
-      ]
+      ],
+      "approved_at": "2026-12-16T20:42:08.385859+00:00"
     },
     {
       "id": "2027-02-06_in_short",
