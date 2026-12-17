@@ -1654,7 +1654,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2026-12-17T16:00:00+00:00",
-      "status": "approved",
+      "status": "posted",
       "idea": {
         "title": "Mouth Notes: five habits ranked by how much they multiply risk",
         "hook": "Five habits, ranked by how much they multiply your risk of oral cancer.",
@@ -1689,7 +1689,9 @@
       "review_note": "",
       "notes": [
         "21 Nov 2026: Mouth Notes ep. 2. Ian kept this sample ('keep ... all of them')."
-      ]
+      ],
+      "ig_media_id": "18125246587974769",
+      "posted_at": "2026-12-17T16:02:55.882206+00:00"
     },
     {
       "id": "2026-12-19_in_short",
