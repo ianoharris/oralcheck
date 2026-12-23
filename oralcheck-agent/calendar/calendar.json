@@ -3134,7 +3134,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-15T16:00:00+00:00",
-      "status": "built",
+      "status": "approved",
       "idea": {
         "title": "Mouth Notes: a year of vaping, what is known and what is not",
         "hook": "Your mouth after a year of vaping.",
@@ -3153,7 +3153,8 @@
       "notes": [
         "22 Nov 2026: extend(), four posts a week.",
         "29 Nov 2026: built in a Claude session (scene vape).",
-        "01 Dec 2026: built in a Claude session (scene vape)."
+        "01 Dec 2026: built in a Claude session (scene vape).",
+        "23 Dec 2026: approved in the Studio."
       ],
       "folder": "2027-02-15_in_mn19",
       "version": 2,
@@ -3169,7 +3170,8 @@
       ],
       "files": [
         "reel.mp4"
-      ]
+      ],
+      "approved_at": "2026-12-23T19:52:22.304117+00:00"
     },
     {
       "id": "2027-02-17_in_carousel",
