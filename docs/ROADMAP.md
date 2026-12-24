@@ -84,7 +84,8 @@ Update both together. See `AGENTS.md`.
       without a login: no GitHub tool found that lists an Instagram account's
       reels reliably, but web search plus `yt-dlp` finds and reads public TikTok
       and YouTube videos. First candidate: "root canals" clip, 1.5M views,
-      tiktok.com/@x/video/7460219241124416811. Still open: tone and length.
+      tiktok.com/@x/video/7460219241124416811. Tone: calm,
+      declaratory, warns people off, some dry humor; 45 to 60 seconds.
 
 - [ ] **More comments (Ian, 24 Dec 2026).** 2 comments in total across the 13
       posts with stats on 30 Nov, both on the oral cancer by age post. Plan: end

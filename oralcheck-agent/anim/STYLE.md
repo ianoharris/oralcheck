@@ -27,6 +27,15 @@ drive site traffic. Two samples set the style: `gauze.html` (2D) and
 - **Topics people already care about** (Ian, 24 Dec): current events, things
   older people think about, then loop back to the mouth. Pitch a numbered list,
   let him pick, and record the picks and passes so later pitches get closer.
+- **Get people talking** (Ian, 24 Dec): end on one easy question with a side to
+  take ("Would you still take it?"). Myth-busters ask "Which myth should we
+  check next?" Pin our own first comment and reply to everyone in the first
+  hour. No "comment YES" bait, never ask for symptoms, and never word a
+  question so it nudges anyone off a prescribed drug.
+- **Myth-busters** (Ian, 24 Dec): 45 to 60 seconds, calm and declaratory, warns
+  people off these videos, a little dry humor. Blur the account name, go after
+  the claim. Mostly mouth claims. Show the study passage, then answer the best
+  counterargument.
 - **Label it.** "AI illustration", small, top left corner, and Meta's own AI
   label (`ai_label` in the calendar).
 - **Cost:** about $4 of fal a reel at most unless Ian says otherwise. Log every

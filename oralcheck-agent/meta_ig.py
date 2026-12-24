@@ -48,7 +48,23 @@ for _name in ("httpx", "httpcore"):
 API_VERSION = "v26.0"
 HOST = os.environ.get("META_GRAPH_HOST", "graph.instagram.com").strip() or "graph.instagram.com"
 BASE = f"https://{HOST}/{API_VERSION}"
-TOKEN = os.environ.get("INSTAGRAM_ACCESS_TOKEN", "")
+# A pasted secret often carries a stray space, line break or quote mark.
+_RAW_TOKEN = os.environ.get("INSTAGRAM_ACCESS_TOKEN", "")
+TOKEN = "".join(_RAW_TOKEN.split()).strip("\"'")
+
+
+def token_shape(raw: str = _RAW_TOKEN) -> str:
+    """What kind of thing was pasted, without revealing any of it."""
+    t = "".join(raw.split()).strip("\"'")
+    kind = ("Instagram Login token" if t.startswith("IG") else
+            "FACEBOOK token, wrong kind" if t.startswith("EAA") else
+            "looks like an app secret, not a token" if len(t) == 32 and all(c in "0123456789abcdef" for c in t) else
+            "a number (an ID), not a token" if t.isdigit() else
+            "a masked token (dots or stars)" if any(c in t for c in "*\u2022\u2026") else
+            "a web address, not a token" if t.startswith("http") else "not a recognised token")
+    odd = sum(not (c.isascii() and c.isalnum()) for c in t)
+    return f"{kind}; {len(t)} characters; {odd} unusual; {len(raw) - len(t)} stray spaces or quotes removed"
+
 IG_ID = os.environ.get("INSTAGRAM_USER_ID", "")
 IMGBB_KEY = os.environ.get("IMGBB_API_KEY", "")
 CAROUSEL_MAX = 20
@@ -244,6 +260,7 @@ def check() -> int:
         print("Missing INSTAGRAM_ACCESS_TOKEN (or INSTAGRAM_USER_ID on Facebook Login).")
         return 1
     print(f"Host: {HOST}")
+    print(f"Token: {token_shape()}")
     ok = True
     try:
         a = account()
