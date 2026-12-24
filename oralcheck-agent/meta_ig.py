@@ -293,6 +293,9 @@ def probe(image: Path, reel_asset: str, repo: str = "ianoharris/oralcheck",
     ok = True
     for what, make in (("picture", lambda: image_container(host_image(image), "probe")),
                        ("reel", lambda: _post(f"{account()['id']}/media", media_type="REELS", caption="probe",
+                                              video_url=release_url(repo, tag, reel_asset))["id"]),
+                       ("reel with the AI label", lambda: _post(f"{account()['id']}/media", media_type="REELS",
+                                              caption="probe", is_ai_generated="true",
                                               video_url=release_url(repo, tag, reel_asset))["id"])):
         try:
             c = make(); wait_ready(c)

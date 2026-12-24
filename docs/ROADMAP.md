@@ -39,19 +39,19 @@ Update both together. See `AGENTS.md`.
 
 ---
 
-- [ ] **Instagram token is dead (found 24 Dec 2026). Blocked on Ian, before
-      Thu 24 Dec 10am Central.** Ian saved a new token in the right place (Actions)
-      on 24 Dec, but the diagnostic run at 12:36am ET failed: "Cannot parse
-      access token" (code 190). Meta cannot read it as a token at all: likely
-      cut short, extra characters, or a Facebook token (starts EAA) instead of
-      the Instagram Login one (starts IG). Generate, copy and save it again. Meta: "the session has been invalidated because the
-      user changed their password or Facebook has changed the session". Nothing
-      can post to Instagram until there is a new token: developers.facebook.com,
-      the OralCheck app, Instagram use case, API setup with Instagram login,
-      Generate token, then save it as the GitHub secret
-      `INSTAGRAM_ACCESS_TOKEN`. Separately, the weekly renewal has failed since
-      at least 16 Nov: it gets a new token but cannot save it, so the GitHub
-      token it saves with needs replacing too (Secrets: read and write).
+- [x] **Instagram token replaced (24 Dec 2026).** Meta had invalidated the old
+      one after a password change or security reset. The new one is saved under
+      Actions and the diagnostic passed at 12:55am ET: @oralcheckdotorg, ready
+      to publish, a test picture and reel both accepted (nothing published).
+      What went wrong on the way: Meta's Generate token page came up blank, and
+      the code in its web address was saved instead of the token. The diagnostic
+      now says what kind of thing was pasted, without printing it.
+
+- [ ] **Weekly Instagram token renewal is broken. Blocked on Ian, before about
+      20 Feb 2027**, when the new token (60 days) runs out. The job renews the
+      token but has not been able to save it since at least 16 Nov, so
+      `SECRETS_WRITE_TOKEN` needs replacing: a fine-grained GitHub token, this
+      repo only, Secrets: read and write.
 
 - [ ] **Photoreal reels (Ian, 23 Dec 2026): the new standard.** Our Blender
       blueprint, GPT Image for the look, Kling where something transforms, free
