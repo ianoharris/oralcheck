@@ -69,7 +69,10 @@ Update both together. See `AGENTS.md`.
       Byers, radioactive water and his jaw** ("really good") first; then
       Alzheimer's and gum bacteria, blood pressure pills and dry mouth (both
       "good"), Cleveland's secret yacht surgery ("solid"), Grant's peach ("fine").
-      Passed: Michael Douglas. Next: check the Ozempic sources, then build.
+      Passed: Michael Douglas. The
+      Ozempic sources are checked and the script is drafted
+      (`oralcheck-agent/photoreal/ozempic_script.md`), under $4 to make.
+      **Blocked on Ian:** approve the script.
       Earlier unpicked ideas:
       HPV hiding in the tonsils, a new mouth every two weeks, under a nicotine
       pouch, the molar dive.
