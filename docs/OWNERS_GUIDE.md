@@ -715,6 +715,18 @@ The switch is the repo variable `IG_DIRECT`: 1 sends Instagram to Meta, 0
 puts it back on Publora. A "Diagnose Instagram Token" workflow checks the
 connection and has Meta prepare a picture and a reel without posting them.
 
+**Photoreal reels (since 23 December 2026).** The drawn reels were retired and
+new ones look like film. If asked how they are made: the shape of the anatomy is
+built in 3D first, so it is ours and it is right; an AI image model turns that
+into something that looks real; an AI video model animates only the shots where
+something changes; everything else is camera moves made on the laptop. About $4 a
+reel. They say "AI illustration" on screen and carry Instagram's own AI label,
+which Meta requires for realistic AI video. They are illustrations, not real
+cases, and unless the caption says otherwise no clinician has reviewed them.
+
+**The bio link is `oralcheck.org/ig`.** It forwards to the home page with tags
+Google Analytics reads, so those visits still count as Instagram.
+
 **Why a calendar.** The weekly run had to wait for your picks and your
 Telegram taps inside one GitHub job, and GitHub kills every job at six hours.
 In October two Mondays in a row were killed mid-run and nothing was scheduled.

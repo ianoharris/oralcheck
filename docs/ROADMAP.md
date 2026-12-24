@@ -39,33 +39,44 @@ Update both together. See `AGENTS.md`.
 
 ---
 
-- [ ] **Photoreal reels: first test, the white tongue reply (Ian, 23 Dec 2026).**
-      Ian sent a viral reel (@theneuroexplainer, "stop scraping your white
-      tongue", about 451,000 likes) as the quality bar. It looks like AI stills
-      turned into AI video and stitched together; nothing public confirms it.
-      Our version keeps the anatomy ours: Blender clay blueprint, then an image
-      model for the look, then image to video. Ian's calls: white tongue reply
-      first, up to $5 on fal for the test, try both black and paper
-      backgrounds, Instagram's AI label on. Done: blueprints
-      (`oralcheck-agent/blender/tongue/clay.py`) and the generator with a $5
-      stop (`oralcheck-agent/photoreal/gen.py`). Facts: Mayo Clinic and
-      Cleveland Clinic (debris between the papillae, gentle brushing or
-      scraping helps), American Cancer Society (a white patch that will not
-      wipe off, still there after two weeks). It overlaps the approved 1 Feb
-      furry tongue episode, so keep the two apart or swap one. The molar
-      section (`blender/molar/`) is parked, not dropped. **Test built 23 Dec**
-      (Ian topped up fal): 11 seconds, two shots, voiced and captioned, about
-      $4 of the $5. GPT Image 2.6 for the stills, Kling 4.5 for motion; Kling
-      beat HappyWan and MAGI-2, which mostly cross-faded between the two
-      stills. Not posted, not in the Studio, no clinician has seen it.
-      Ian, same night: that used too many credits; full reel on black, $4 more
-      at most. **Full 26-second draft cut** (`photoreal/white_tongue.py`) with
-      free camera moves, dissolves, traced outline and sound; about $0.38 of
-      the $4 so far. A close-up of the tongue's underside was dropped after
-      fal's content filter flagged it. One shot (the film building up) is a
-      free dissolve; a 3-second Kling clip would cost about $0.74. **Blocked
-      on Ian:** approve the stills and draft, pay for that clip or not, whether
-      it replaces the 1 Feb furry tongue episode, and a clinician's look.
+- [ ] **Instagram token is dead (found 24 Dec 2026). Blocked on Ian, before
+      Sat 26 Dec 10am.** Meta: "the session has been invalidated because the
+      user changed their password or Facebook has changed the session". Nothing
+      can post to Instagram until there is a new token: developers.facebook.com,
+      the OralCheck app, Instagram use case, API setup with Instagram login,
+      Generate token, then save it as the GitHub secret
+      `INSTAGRAM_ACCESS_TOKEN`. Separately, the weekly renewal has failed since
+      at least 16 Nov: it gets a new token but cannot save it, so the GitHub
+      token it saves with needs replacing too (Secrets: read and write).
+
+- [ ] **Photoreal reels (Ian, 23 Dec 2026): the new standard.** Our Blender
+      blueprint, GPT Image for the look, Kling where something transforms, free
+      camera moves for the rest (`photoreal/kit.py`). About $4 of fal a reel.
+      **White tongue** is approved for Sat 26 Dec 10am, replacing the furry
+      tongue episode; no clinician has reviewed it and the caption says so.
+      **First sip** (alcohol to acetaldehyde to DNA) is built for Thu 31 Dec.
+      Both end on a tap through our Instagram page to the screener. fal's filter
+      refused two items (tongue underside, whiskey pour clip); both were worked
+      without, not around. **Blocked on Ian:** approve First sip. Next ideas:
+      HPV hiding in the tonsils, a new mouth every two weeks, under a nicotine
+      pouch, the molar dive.
+
+- [ ] **"Help keep this free" link on the About page (Ian, 23 Dec 2026).** One
+      small link on About only, never near results, to cover hosting and fal. No
+      ads, affiliates or product mentions. **Blocked on Ian:** make the
+      donation page (Ko-fi, Buy Me a Coffee or similar) and send the link. It is
+      not a registered charity, so the copy must not call gifts deductible.
+
+- [x] **Illustrated reels retired (Ian, 23 Dec 2026).** No new ones. Of the
+      approved ones, 17 were cut (restorable in the Studio) and 9 kept, about one
+      a week to 18 Feb: cheek lining renews, New Year self-exam, only smoke when
+      you drink, how small is HPV, worry or wait, the HPV vaccine, how HPV
+      hides, vaping, nicotine pouches.
+
+- [x] **Short bio link (Ian, 23 Dec 2026; live).** `oralcheck.org/ig` goes to the
+      home page tagged as Instagram, so Analytics still shows the source;
+      `/li` does the same for LinkedIn. **Ian:** put `oralcheck.org/ig` in the
+      Instagram bio.
 
 ## Open — ready to do
 

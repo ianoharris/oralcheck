@@ -17,6 +17,13 @@ REELS = {
                  "sides of your tongue and underneath it. If one is still there after two weeks, have a dentist or doctor look. Most of these patches aren\u2019t cancer, and an exam is how you find out."
                  "\n\nSend this to a friend who scrapes their tongue.\n\nSources: Cleveland Clinic, White Tongue; American Cancer Society, Leukoplakia: When to Get White Patches in Your Mouth Checked."),
         hashtags=["whitetongue", "tonguescraping", "oralhealth", "oralcancer", "oralcheck"]),
+    "first_sip": dict(id="2026-12-31_in_firstsip", when="2026-12-31T16:00:00+00:00", topic="alcohol_acetaldehyde", title="First sip: what one sip of liquor starts in your mouth",
+        hook="This starts after one sip of liquor.",
+        caption=("This starts after one sip of liquor.\n\nBacteria and enzymes in your mouth turn alcohol into acetaldehyde, a chemical that can damage DNA. In a small study of eight people, one sip of "
+                 "40% alcohol raised it in saliva to levels considered carcinogenic almost instantly, and it stayed up for at least ten minutes.\n\nOne sip isn\u2019t a diagnosis. Risk builds with how much and how "
+                 "often you drink, smoking on top multiplies it, and drinking less brings the risk of mouth cancer down.\n\nHappy New Year. Send this to your crew.\n\nSources: Food and Chemical Toxicology 2011;"
+                 "49:2103; National Cancer Institute, Alcohol and Cancer Risk; IARC Handbook 20A, 2023. Molecules, cells and DNA are not to scale."),
+        hashtags=["newyearseve", "alcohol", "oralhealth", "dna", "oralcheck"]),
 }
 def main(name, approve=None):
     r = REELS[name]; src = HERE / "out" / f"{name}.mp4"; cal = P.load(); now = datetime.now().astimezone()

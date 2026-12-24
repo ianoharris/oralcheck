@@ -1992,8 +1992,8 @@
         "brief": "Photoreal reel, oralcheck-agent/photoreal/white_tongue.py"
       },
       "folder": "2026-12-26_in_whitetongue",
-      "version": 1,
-      "uploaded": false,
+      "version": 2,
+      "uploaded": true,
       "hook": "There's one white spot you can't scrape off.",
       "caption": "There\u2019s one white spot you can\u2019t scrape off.\n\nA white tongue is usually debris, bacteria and dead cells caught between the tiny bumps on top. Mouth breathing, tobacco and alcohol can all build it up, and gently brushing or scraping your tongue helps clear it.\n\nA white patch that won\u2019t wipe or scrape away is different. Look along both sides of your tongue and underneath it. If one is still there after two weeks, have a dentist or doctor look. Most of these patches aren\u2019t cancer, and an exam is how you find out.\n\nSend this to a friend who scrapes their tongue.\n\nSources: Cleveland Clinic, White Tongue; American Cancer Society, Leukoplakia: When to Get White Patches in Your Mouth Checked.\n\nFree, private, two-minute risk check: link in our bio, or oralcheck.org\n\nAI illustration for education, not a real case, and not reviewed by a clinician.",
       "hashtags": [
@@ -2009,9 +2009,11 @@
       "ai_label": true,
       "notes": [
         "23 Dec 2026: built, photoreal/white_tongue.py.",
-        "23 Dec 2026: approved, Ian, 23 Dec 2026: post Saturday 26 Dec."
+        "23 Dec 2026: approved, Ian, 23 Dec 2026: post Saturday 26 Dec.",
+        "24 Dec 2026: built, photoreal/white_tongue.py.",
+        "24 Dec 2026: approved, Ian, 23 Dec 2026: post Saturday 26 Dec. Re-rendered 24 Dec with the new page grid."
       ],
-      "approved_at": "2026-12-23T23:52:59.700553-05:00"
+      "approved_at": "2026-12-24T00:08:22.153405-05:00"
     },
     {
       "id": "2026-12-29_in_image",
@@ -2177,6 +2179,41 @@
       "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
       "cut_from": "approved",
       "cut_at": "2026-12-23T23:52:59.545653-05:00"
+    },
+    {
+      "id": "2026-12-31_in_firstsip",
+      "date": "2026-12-31",
+      "network": "instagram",
+      "media_type": "reel",
+      "when": "2026-12-31T16:00:00+00:00",
+      "status": "built",
+      "idea": {
+        "title": "First sip: what one sip of liquor starts in your mouth",
+        "hook": "This starts after one sip of liquor.",
+        "topic": "alcohol_acetaldehyde",
+        "series": "Photoreal",
+        "media_type": "reel",
+        "brief": "Photoreal reel, oralcheck-agent/photoreal/first_sip.py"
+      },
+      "folder": "2026-12-31_in_firstsip",
+      "version": 1,
+      "uploaded": false,
+      "hook": "This starts after one sip of liquor.",
+      "caption": "This starts after one sip of liquor.\n\nBacteria and enzymes in your mouth turn alcohol into acetaldehyde, a chemical that can damage DNA. In a small study of eight people, one sip of 40% alcohol raised it in saliva to levels considered carcinogenic almost instantly, and it stayed up for at least ten minutes.\n\nOne sip isn\u2019t a diagnosis. Risk builds with how much and how often you drink, smoking on top multiplies it, and drinking less brings the risk of mouth cancer down.\n\nHappy New Year. Send this to your crew.\n\nSources: Food and Chemical Toxicology 2011;49:2103; National Cancer Institute, Alcohol and Cancer Risk; IARC Handbook 20A, 2023. Molecules, cells and DNA are not to scale.\n\nFree, private, two-minute risk check: link in our bio, or oralcheck.org\n\nAI illustration for education, not a real case, and not reviewed by a clinician.",
+      "hashtags": [
+        "newyearseve",
+        "alcohol",
+        "oralhealth",
+        "dna",
+        "oralcheck"
+      ],
+      "files": [
+        "reel.mp4"
+      ],
+      "ai_label": true,
+      "notes": [
+        "24 Dec 2026: built, photoreal/first_sip.py."
+      ]
     },
     {
       "id": "2027-01-01_in_reel",
