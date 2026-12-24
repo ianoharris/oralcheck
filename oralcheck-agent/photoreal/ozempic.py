@@ -14,7 +14,7 @@ LINES = [("hook", "What is Ozempic doing to your mouth?", {"ozempic"}),
          ("unproven", "Nobody's proven it ruins teeth. The long-term studies aren't done yet.", {"proven", "aren't"}),
          ("tell", "So don't stop it on your own. Just tell your dentist.", {"tell", "dentist"}),
          ("end", "Should doctors warn people about this? Comment, then tap the link in our bio.", {"comment", "tap", "link"})]
-IM = {n: still("oz_" + n) for n in ("drop", "wet", "dry", "pens2", "etched", "brush", "rinse")}; V = {"dry": clip("oz_dry_k.mp4"), "acid": clip("oz_acid_k.mp4")}
+IM = {n: still("oz_" + n) for n in ("drop", "wet", "dry", "pens2", "etched", "rinse2")}; V = {"dry": clip("oz_dry_k.mp4"), "acid": clip("oz_acid_k.mp4"), "scrub": clip("oz_scrub_k.mp4")}
 def mix(a, b, w): w = w[..., None] if getattr(w, "ndim", 0) == 2 else w; return Image.fromarray((np.asarray(a).astype(np.float32) * (1 - w) + np.asarray(b).astype(np.float32) * w).clip(0, 255).astype(np.uint8))
 YY, XX = np.mgrid[0:HT, 0:W].astype(np.float32)
 # The fourth pen is lifted out of the still so it can fall. The gap it leaves is filled from the empty floor beside it.
@@ -45,9 +45,9 @@ def scene(k, t, L):
     if k == "pens": return pens(t, L)
     if k == "acid": return cam(fr(V[k], t * 2.95 / L), 1.0 + .22 * ease(u), .5, .55)
     if k == "brush":
-        r = L * .50; a = cam(IM["brush"], 1.12, .5 + .035 * np.sin(t * 15) * (t < r), .5)
+        r = L * .52; a = cam(fr(V["scrub"], t * 1.25), 1.12 + .10 * u, .5, .40)      # real strokes, a little quicker than filmed
         if t < r - .1: return a
-        b = cam(IM["rinse"], 1.12 - .08 * (t - r) / (L - r), .5, .5); q = ease((t - r + .1) / .65) * 1.3 - .15; return mix(a, b, np.clip((q - XX / W - .04 * np.sin(YY / 70 + t * 9)) / .08 + .5, 0, 1))
+        b = cam(IM["rinse2"], 1.12 + .10 * u, .5, .40); q = ease((t - r + .1) / .65) * 1.3 - .15; return mix(a, b, np.clip((q - XX / W - .04 * np.sin(YY / 70 + t * 9)) / .08 + .5, 0, 1))
     if k == "unproven": return mix(Image.new("RGB", (W, HT)), cam(IM["wet"], 1.45 - .20 * u, .40 + .20 * u, .42), .52)
     if k == "tell": return mix(Image.new("RGB", (W, HT)), cam(IM["wet"], 1.25 - .20 * ease(u), .5, .44), .52 + .48 * ease(t / (L * .7)))
     return phone(cam(IM["wet"], 1.05), t, TAP1, TAP2, L)
@@ -58,7 +58,7 @@ def sound(put, S, D):
     put(sfx("wet", None, .8), S["spit"] + .1, .24); put(sfx("air", None, .7, hi=1500), S["spit"] + D["spit"] * .5, .20)
     at = S["pens"] + D["pens"] - 1.75; put(sfx("sweep", None, .8), at, .24); put(tone(66, .6, 7), at + .63, .60); put(sfx("can", None, .7, hi=2600), at + .62, .30)
     put(sfx("bigdive", 3.0), S["acid"] + .05, .50); put(sfx("stream", 2.6, .8, hi=2600), S["acid"] + .4, .18)
-    for j in range(4): put(sfx("scrape", .36, .9 if j % 2 else .8, lo=300, hi=3800), S["brush"] + .1 + j * .40, .22)
+    for j in range(int((D["brush"] * .52) / .2)): put(sfx("stream", .17, 1.5 if j % 2 else 1.25, lo=1800, hi=9000), S["brush"] + .06 + j * .2, .30)      # bristles, one per half stroke
     put(sfx("gush", 2.0, 1.0, hi=3600), S["brush"] + D["brush"] * .5 - .1, .34); put(sfx("wet2"), S["brush"] + D["brush"] * .5 + .5, .26)
     put(sfx("rise", 2.0, .75), S["tell"] + .1, .16); put(sfx("swish2"), S["end"] + .08, .34)
     for a in (TAP1, TAP2): put(tone(1150, .05, 110), S["end"] + a, .22); put(sfx("flick"), S["end"] + a + .14, .26)

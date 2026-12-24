@@ -3,7 +3,7 @@ ending. A reel supplies its lines, a scene(key, t, L) that returns a 1080x1920 p
 effects. See white_tongue.py. Sounds are public domain (CC0), Sunset Editorial / USC Cinema on archive.org, kept in
 ~/oralcheck-sfx, not in this repo.
 """
-import difflib, functools, os, pathlib, subprocess, sys, wave
+import difflib, functools, json, os, pathlib, subprocess, sys, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 H = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(H.parent)); O = H / "out"
@@ -45,36 +45,53 @@ def sfx(name, d=None, speed=1.0, lo=0, hi=0):
     return y / max(np.abs(y).max(), 1e-6)
 def tone(f, d, decay): t = np.arange(int(d * SR)) / SR; return (np.sin(2 * np.pi * f * t) * np.exp(-t * decay)).astype(np.float32)
 
-# ---- the ending: our page, a tap on the link, the site, a tap on the button ----
+# ---- the ending: a 3D phone comes up with our page on it, a tap on the link, the site, a tap on the button ----
+# Phone frames: blender/phone/phone.py into out/phone (180 frames, reusable). Screens: ui/shoot.py, 402 x 874 pt, drawn here at 2x.
+SX, SY = 804, 1748
 @functools.lru_cache(None)
-def _ui(n): return Image.open(O / f"ui_{n}.png").convert("RGB").resize((780, 1688), Image.LANCZOS)
+def _ui(n): return Image.open(O / f"ui_{n}.png").convert("RGB").resize((SX, SY), Image.LANCZOS)
+@functools.lru_cache(None)
+def _pos(): return {k: [v * 2 for v in q] for k, q in json.loads((O / "ui.json").read_text()).items()}
+@functools.lru_cache(None)
+def _glass():
+    m = Image.new("L", (SX * 2, SY * 2)); ImageDraw.Draw(m).rounded_rectangle((3, 3, SX * 2 - 4, SY * 2 - 4), 248, fill=255); return m.resize((SX, SY), Image.LANCZOS)
 def _tap(im, x, y, t):
     """A press dot and a ring, no hand."""
     if t < -.3 or t > .5: return im
     lay = Image.new("RGBA", im.size); d = ImageDraw.Draw(lay)
-    r = 44 - 10 * ease((t + .1) / .1) if t < 0 else 34; al = int(190 * (ease((t + .3) / .2) if t < 0 else 1 - ease(t / .3))); d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, al))
+    r = 44 - 10 * ease((t + .1) / .1) if t < 0 else 34; al = int(200 * (ease((t + .3) / .2) if t < 0 else 1 - ease(t / .3))); d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, al), outline=(60, 70, 80, al), width=3)
     if t > 0: q = 34 + 130 * ease(t / .45); d.ellipse((x - q, y - q, x + q, y + q), outline=(*TEAL, int(230 * (1 - t / .5))), width=7)
     return Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
+def _persp(quad, to):
+    A_, B_ = [], []
+    for (x, y), (u, v) in zip(quad, to): A_ += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]; B_ += [u, v]
+    return np.linalg.solve(np.array(A_, float), np.array(B_, float))
+def _lay(im, quad):
+    """Lay a screen picture into the four corners (top left, top right, bottom right, bottom left)."""
+    return im.transform((W, HT), Image.PERSPECTIVE, _persp(quad, ((0, 0), (SX, 0), (SX, SY), (0, SY))), Image.BICUBIC)
+@functools.lru_cache(8)
+def _body(n): return Image.open(O / f"phone/{n:04d}.png").convert("RGBA")
 def phone(bg, t, tap1, tap2, end):
-    """bg darkened, the phone rises, link tapped at tap1, button tapped at tap2, screener shows until end."""
-    s = _ui("profile").copy(); d = ImageDraw.Draw(s, "RGBA")
-    if t > .45: d.rounded_rectangle((24, 578, 560, 668), 24, outline=(*TEAL, int(255 * ease((t - .45) / .25))), width=6)
-    s = _tap(s, 290, 623, t - tap1); a = ease((t - tap1 - .16) / .30)
-    if a > 0:
-        n = _tap(_ui("home").copy(), 212, 1119, t - tap2); s = s.copy(); s.paste(n, (int(780 * (1 - a)), 0))
+    """bg darkened, the phone swings up, link tapped at tap1, button tapped at tap2, screener shows until end."""
+    P = _pos(); s = _ui("profile").copy(); d = ImageDraw.Draw(s, "RGBA")
+    if t > .7: d.rounded_rectangle((P["box"][0], P["box"][1] - 4, P["box"][0] + 470, P["box"][3] + 4), 22, outline=(*TEAL, int(255 * ease((t - .7) / .25))), width=6)
+    s = _tap(s, 260, P["link"][1], t - tap1); a = ease((t - tap1 - .16) / .30)
+    if a > 0: s = s.copy(); s.paste(_tap(_ui("home").copy(), *P["cta"], t - tap2), (0, int(SY * (1 - a))))      # the in-app browser slides up, as it does on a phone
     b = ease((t - tap2 - .16) / .30)
-    if b > 0: s = s.copy(); s.paste(_ui("screener"), (int(780 * (1 - b)), 0))
-    z = .93 + .03 * ease(t / end); w, h = int(780 * z), int(1688 * z); s = s.resize((w, h), Image.BICUBIC); m = Image.new("L", (w * 2, h * 2)); ImageDraw.Draw(m).rounded_rectangle((0, 0, w * 2 - 1, h * 2 - 1), int(108 * z * 1.1), fill=255); m = m.resize((w, h), Image.LANCZOS)
-    im = Image.fromarray((np.asarray(bg.filter(ImageFilter.GaussianBlur(14))).astype(np.float32) * (1 - .72 * ease(t / .4))).astype(np.uint8))
-    x, y = (W - w) // 2, 480 + int(1500 * (1 - ease(t / .55)) ** 2); d = ImageDraw.Draw(im); d.rounded_rectangle((x - 13, y - 13, x + w + 13, y + h + 13), int(108 * z * 1.1) + 13, fill=(24, 27, 31), outline=(96, 104, 112), width=3)
-    im.paste(s, (x, y), m); return im
+    if b > 0: s = s.copy(); s.paste(_ui("screener").crop((0, 212, SX, SY)), (int(SX * (1 - b)), 212))             # the page changes under the browser bar
+    n = min(int(t * FPS), 180); q_ = lambda i: json.loads((O / f"phone/{i:04d}.json").read_text()); quad = q_(n); ph = _body(n if n <= 36 else max(36, round(n / 6) * 6))
+    if n > 36: ph = ph.transform((W, HT), Image.PERSPECTIVE, _persp(quad, q_(max(36, round(n / 6) * 6))), Image.BICUBIC)      # nudge the nearest drawn frame onto this one
+    ph = np.asarray(ph).astype(np.float32); al = ph[..., 3:] / 255
+    im = np.asarray(bg.filter(ImageFilter.GaussianBlur(14))).astype(np.float32) * (1 - .78 * ease(t / .4)); im = im * (1 - al) + ph[..., :3] * al
+    g = np.asarray(_lay(_glass(), quad)).astype(np.float32)[..., None] / 255; im = im + (np.asarray(_lay(s, quad)).astype(np.float32) * .97 - 8) .clip(0) * g      # lit pixels add to the reflections on the glass
+    return Image.fromarray(im.clip(0, 255).astype(np.uint8))
 
 # Words the voice gets wrong, in IPA. Ian, 24 Dec 2026: "Ozempic" is o-ZEM-pik, stress on ZEM.
 SAY = {"Ozempic": "[Ozempic](/əʊzˈɛmpɪk/)", "Wegovy": "[Wegovy](/wɪɡˈəʊvi/)"}
 def speak(line, voice):
     """The house voice (None), or a British one such as "bm_george" on fal's queue, which can take a minute to wake up."""
     if not voice: return A._fal_tts(line)
-    import json, tempfile, time, urllib.request
+    import tempfile, time, urllib.request
     def req(u, b=None): return json.load(urllib.request.urlopen(urllib.request.Request(u, json.dumps(b).encode() if b else None, {"Authorization": f"Key {A.FAL_KEY}", "Content-Type": "application/json"}), timeout=60))
     said = line
     for w, ipa in SAY.items(): said = said.replace(w, ipa)

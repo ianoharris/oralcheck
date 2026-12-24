@@ -1,0 +1,6 @@
+// iPhone status bar and Dynamic Island, 402 x 874 pt screen
+document.write(`<div style="height:59px;position:relative;color:${window.BAR||"#fff"};font:600 17px -apple-system,sans-serif">
+<span style="position:absolute;left:52px;top:21px">9:41</span><i style="position:absolute;left:139px;top:14px;width:124px;height:36px;border-radius:18px;background:#000"></i>
+<svg style="position:absolute;right:30px;top:25px" width=78 height=14 viewBox="0 0 78 14" fill=currentColor><rect x=0 y=8 width=3.2 height=5 rx=1 /><rect x=5 y=5.6 width=3.2 height=7.4 rx=1 /><rect x=10 y=3 width=3.2 height=10 rx=1 /><rect x=15 y=0.5 width=3.2 height=12.5 rx=1 />
+<g transform="translate(24.500 0)" fill=none stroke=currentColor stroke-width=2.300><path d="M1.500 5.200a11 11 0 0 1 14 0"/><path d="M4.200 8.200a7 7 0 0 1 8.600 0"/><circle cx=8.500 cy=11.300 r=1.100 fill=currentColor stroke-width=.8 /></g>
+<rect x=47.500 y=.8 width=24 height=12 rx=3.800 fill=none stroke=currentColor stroke-opacity=.45 /><rect x=49.300 y=2.600 width=20.400 height=8.400 rx=2.300 /><path d="M73 5v3.800c.9-.3 1.500-1 1.500-1.900S73.900 5.300 73 5z" opacity=.5 /></svg></div><i style="position:fixed;z-index:9;left:134px;bottom:8px;width:134px;height:5px;border-radius:3px;background:${window.BAR||"#fff"}"></i>`)

@@ -1,4 +1,4 @@
-# Ozempic and your mouth (draft script, 24 Dec 2026, waiting on Ian)
+# Ozempic and your mouth (script approved by Ian, 24 Dec 2026)
 
 New angle: a drug people take now, and what its side effects mean for teeth. Teeth and enamel, not another tongue. About 34 seconds.
 
@@ -9,7 +9,7 @@ New angle: a drug people take now, and what its side effects mean for teeth. Tee
 | 3 | Spit protects your teeth from acid. Less of it, less protection. | Close on one tooth: the thin wet film thins out and breaks | same clip, new framing |
 | 4 | In Wegovy's trials, same drug, higher dose, about 1 in 4 people threw up. | Four plain pens in a row, one tips over; "24% vs 6% on placebo" on screen | new still, free move |
 | 5 | That's stomach acid on your enamel. | Dive to the enamel surface as acid etches it from smooth to pitted | new still, Kling |
-| 6 | So don't brush right after. Rinse with water first. | Bristles drag across the softened surface, then clean water washes over | two new stills, free wipe |
+| 6 | So don't brush right after. Rinse with water first. | A real brush scrubs the molar, then water washes over the same teeth (redone after Ian's note: the first version was a shaken still) | two stills, Kling, free wipe |
 | 7 | Nobody's proven it ruins teeth. The long-term studies aren't done yet. | The tooth turns slowly in the dark, whole | reuse, free move |
 | 8 | So don't stop it on your own. Just tell your dentist. | Same tooth, light coming up | reuse, free move |
 | 9 | Should doctors warn people about this? Comment, then tap the link in our bio. | Phone ending with a mixed grid | needs new thumbnails, free |

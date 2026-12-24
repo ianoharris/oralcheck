@@ -72,10 +72,11 @@ Update both together. See `AGENTS.md`.
       Passed: Michael Douglas. The
       Ozempic sources are checked and the script is drafted
       (`oralcheck-agent/photoreal/ozempic_script.md`), under $4 to make.
-      Ian approved the script on 24 Dec and it is **built** (39 seconds, $2.76
-      of fal), in the calendar for Thu 31 Dec 10am Central. **Blocked on Ian:**
-      watch and approve it. It is the first reel with George, the older British
-      voice he picked. "Ozempic" is spelled out for the voice in IPA so the
+      Ian approved the script on 24 Dec and it is **built** (39 seconds, about
+      $3.74 of fal with one redo), in the calendar for Thu 31 Dec 10am Central. **Blocked on Ian:**
+      watch and approve it. Redone on 24 Dec at his request: real brushing, and a 3D
+      iPhone-size phone for the ending (reusable, free). It is the first reel with George, the older British
+      voice he picked for now; find a better one for the next. "Ozempic" is spelled out for the voice in IPA so the
       stress lands on ZEM (`SAY` in `photoreal/kit.py`); add other words there.
       Earlier unpicked ideas:
       HPV hiding in the tonsils, a new mouth every two weeks, under a nicotine
