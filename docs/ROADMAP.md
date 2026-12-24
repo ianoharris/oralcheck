@@ -40,9 +40,11 @@ Update both together. See `AGENTS.md`.
 ---
 
 - [ ] **Instagram token is dead (found 24 Dec 2026). Blocked on Ian, before
-      Thu 24 Dec 10am Central.** Ian made a new token on 24 Dec, but it was saved
-      under Codespaces or Dependabot secrets; posting reads the **Actions**
-      secret, still dated 26 Oct. It has to be updated there. Meta: "the session has been invalidated because the
+      Thu 24 Dec 10am Central.** Ian saved a new token in the right place (Actions)
+      on 24 Dec, but the diagnostic run at 12:36am ET failed: "Cannot parse
+      access token" (code 190). Meta cannot read it as a token at all: likely
+      cut short, extra characters, or a Facebook token (starts EAA) instead of
+      the Instagram Login one (starts IG). Generate, copy and save it again. Meta: "the session has been invalidated because the
       user changed their password or Facebook has changed the session". Nothing
       can post to Instagram until there is a new token: developers.facebook.com,
       the OralCheck app, Instagram use case, API setup with Instagram login,
@@ -62,9 +64,13 @@ Update both together. See `AGENTS.md`.
       tongues.
       Both end on a tap through our Instagram page to the screener. fal's filter
       refused two items (tongue underside, whiskey pour clip); both were worked
-      without, not around. **Blocked on Ian:** pick from
-      the idea list sent 24 Dec (current events, older people's concerns). Earlier
-      unpicked ideas:
+      without, not around. Ian's picks, 24 Dec:
+      **what Ozempic might do to your mouth** ("really good wow") and **Eben
+      Byers, radioactive water and his jaw** ("really good") first; then
+      Alzheimer's and gum bacteria, blood pressure pills and dry mouth (both
+      "good"), Cleveland's secret yacht surgery ("solid"), Grant's peach ("fine").
+      Passed: Michael Douglas. Next: check the Ozempic sources, then build.
+      Earlier unpicked ideas:
       HPV hiding in the tonsils, a new mouth every two weeks, under a nicotine
       pouch, the molar dive.
 
@@ -72,14 +78,25 @@ Update both together. See `AGENTS.md`.
       reels (Cultivate Elevate and similar holistic accounts), answered with the
       research, the key passage highlighted, and the counterarguments dealt with.
       Rules: go after the claim, not the person; quote exactly; short clips with
-      commentary between them; be fair where the evidence is mixed. **Blocked on
-      Ian:** answers to the format questions, and reel links (Agent Reach cannot
-      read Instagram without a login, which Ian would have to do himself).
+      commentary between them; be fair where the evidence is mixed. Decided 24
+      Dec: account names blurred, mostly mouth claims with a little room to
+      broaden. **Blocked on Ian:** he is sending reel links later. Finding them
+      without a login: no GitHub tool found that lists an Instagram account's
+      reels reliably, but web search plus `yt-dlp` finds and reads public TikTok
+      and YouTube videos. First candidate: "root canals" clip, 1.5M views,
+      tiktok.com/@x/video/7460219241124416811. Still open: tone and length.
+
+- [ ] **More comments (Ian, 24 Dec 2026).** 2 comments in total across the 13
+      posts with stats on 30 Nov, both on the oral cancer by age post. Plan: end
+      each reel on one easy question with a side to take, pin a first comment,
+      reply to everyone, and let viewers send the next myth. No "comment YES"
+      bait (Instagram says it won't recommend it), and never ask for symptoms.
 
 - [ ] **"Help keep this free" link on the About page (Ian, 23 Dec 2026).** One
       small link on About only, never near results, to cover hosting and fal. No
       ads, affiliates or product mentions. **Blocked on Ian:** make the
-      donation page (Ko-fi, Buy Me a Coffee or similar) and send the link. It is
+      Ko-fi page (steps sent 24 Dec; check it is on the 0% tip setting) and send
+      the link. It is
       not a registered charity, so the copy must not call gifts deductible.
 
 - [x] **Illustrated reels retired (Ian, 23 Dec 2026).** No new ones. Of the
