@@ -63,6 +63,10 @@ def token_shape(raw: str = _RAW_TOKEN) -> str:
             "a masked token (dots or stars)" if any(c in t for c in "*\u2022\u2026") else
             "a web address, not a token" if t.startswith("http") else "not a recognised token")
     odd = sum(not (c.isascii() and c.isalnum()) for c in t)
+    if kind == "not a recognised token":
+        found = [f"{n} starts at character {t.find(p) + 1}" for p, n in (("IGAA", "an Instagram token"), ("EAA", "a Facebook token")) if p in t]
+        marks = " ".join(sorted({c if c.isascii() else "non-English" for c in t if not (c.isascii() and c.isalnum())}))
+        kind += f" ({'; '.join(found) or 'no token found inside'}; odd characters used: {marks or 'none'})"
     return f"{kind}; {len(t)} characters; {odd} unusual; {len(raw) - len(t)} stray spaces or quotes removed"
 
 IG_ID = os.environ.get("INSTAGRAM_USER_ID", "")
