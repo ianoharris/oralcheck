@@ -22,6 +22,11 @@ drive site traffic. Two samples set the style: `gauze.html` (2D) and
 - **Something happens on every line.** The picture acts out the words.
 - **Real sound effects** (`~/oralcheck-sfx`, public domain), under the voice.
 - **End on the tap:** our Instagram page, a tap on the link, the site opening.
+  **Mix the grid** (Ian, 24 Dec): the posts shown on the phone must be varied,
+  not all tongues. Change `photoreal/ui/profile.html` before the next reel.
+- **Topics people already care about** (Ian, 24 Dec): current events, things
+  older people think about, then loop back to the mouth. Pitch a numbered list,
+  let him pick, and record the picks and passes so later pitches get closer.
 - **Label it.** "AI illustration", small, top left corner, and Meta's own AI
   label (`ai_label` in the calendar).
 - **Cost:** about $4 of fal a reel at most unless Ian says otherwise. Log every

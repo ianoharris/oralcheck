@@ -10,7 +10,7 @@ The running list. Two rules:
    named. This is the list's whole purpose: the things that come up once, sound
    good, and are never mentioned again.
 
-Last updated: 2026-11-29
+Last updated: 2026-12-24
 
 **Mirrored to an artifact Ian reads:**
 https://claude.ai/code/artifact/cc490e4b-1ee3-4062-bc56-eada066f1003
@@ -40,7 +40,9 @@ Update both together. See `AGENTS.md`.
 ---
 
 - [ ] **Instagram token is dead (found 24 Dec 2026). Blocked on Ian, before
-      Sat 26 Dec 10am.** Meta: "the session has been invalidated because the
+      Thu 24 Dec 10am Central.** Ian made a new token on 24 Dec, but it was saved
+      under Codespaces or Dependabot secrets; posting reads the **Actions**
+      secret, still dated 26 Oct. It has to be updated there. Meta: "the session has been invalidated because the
       user changed their password or Facebook has changed the session". Nothing
       can post to Instagram until there is a new token: developers.facebook.com,
       the OralCheck app, Instagram use case, API setup with Instagram login,
@@ -54,12 +56,25 @@ Update both together. See `AGENTS.md`.
       camera moves for the rest (`photoreal/kit.py`). About $4 of fal a reel.
       **White tongue** is approved for Sat 26 Dec 10am, replacing the furry
       tongue episode; no clinician has reviewed it and the caption says so.
-      **First sip** (alcohol to acetaldehyde to DNA) is built for Thu 31 Dec.
+      **First sip** (alcohol to acetaldehyde to DNA) was approved by Ian on 24
+      Dec, moved up from 31 Dec to Thu 24 Dec 10am Central, and its media is up.
+      From the next reel on, the phone ending must show mixed posts, not all
+      tongues.
       Both end on a tap through our Instagram page to the screener. fal's filter
       refused two items (tongue underside, whiskey pour clip); both were worked
-      without, not around. **Blocked on Ian:** approve First sip. Next ideas:
+      without, not around. **Blocked on Ian:** pick from
+      the idea list sent 24 Dec (current events, older people's concerns). Earlier
+      unpicked ideas:
       HPV hiding in the tonsils, a new mouth every two weeks, under a nicotine
       pouch, the molar dive.
+
+- [ ] **Myth-buster series (Ian, 24 Dec 2026).** Short clips from misinformation
+      reels (Cultivate Elevate and similar holistic accounts), answered with the
+      research, the key passage highlighted, and the counterarguments dealt with.
+      Rules: go after the claim, not the person; quote exactly; short clips with
+      commentary between them; be fair where the evidence is mixed. **Blocked on
+      Ian:** answers to the format questions, and reel links (Agent Reach cannot
+      read Instagram without a login, which Ian would have to do himself).
 
 - [ ] **"Help keep this free" link on the About page (Ian, 23 Dec 2026).** One
       small link on About only, never near results, to cover hosting and fal. No
