@@ -727,6 +727,10 @@ The first one, First sip (24 December), became the most viewed reel within
 seven hours: 1,305 views against a usual 143, and 27% of people skipped it
 where 76% is usual. It drew almost no comments or link taps, so views are not
 yet visitors. The phone at the end is our own 3D model at iPhone size.
+The pace from here is two videos a week, eight a month, on Thursday and
+Saturday at 10am Central. When one posts, Telegram sends you the comment to
+pin. The British voice is Daniel, a stock ElevenLabs voice, not a copy of a
+famous person.
 
 **The bio link is `oralcheck.org/ig`.** It forwards to the home page with tags
 Google Analytics reads, so those visits still count as Instagram.

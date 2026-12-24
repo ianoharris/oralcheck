@@ -36,10 +36,13 @@ drive site traffic. Two samples set the style: `gauze.html` (2D) and
   people off these videos, a little dry humor. Blur the account name, go after
   the claim. Mostly mouth claims. Show the study passage, then answer the best
   counterargument.
-- **Voices rotate** (Ian, 24 Dec): the house voice, and George, an older
-  British man (`voice="bm_george"` in `render`). Ian: George is fine for now,
-  find a better British voice next time. Drug names and other odd words
-  go in `SAY` in `photoreal/kit.py`, in IPA. Ian caught "ozemPIC"; it is o-ZEM-pik.
+- **Voices rotate** (Ian, 24 Dec): the house voice, and Daniel (ElevenLabs v4 on
+  fal, stability .35), a British narrator with a nature-documentary feel: warm,
+  slow, some wonder, dry when it is funny. A style, never a clone of a real
+  person. He found Kokoro George robotic and flat. Odd words go in `SAY` in
+  `photoreal/kit.py`, in IPA. Ian caught "ozemPIC"; it is o-ZEM-pik.
+- **Two videos a week**, Thursday and Saturday, 10am Central. Every reel gets a
+  `pin` in `photoreal/register.py`: the comment Telegram sends Ian to pin.
 - **If a line names an action, film the action** (Ian, 24 Dec: the shaken
   still of a brush was "horrible, its not actually brushing"). Brushing,
   wiping, pouring and the like get a Kling clip. Free moves are for looking.
