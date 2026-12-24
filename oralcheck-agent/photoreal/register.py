@@ -16,6 +16,7 @@ REELS = {
                  "tobacco and alcohol can all build it up, and gently brushing or scraping your tongue helps clear it.\n\nA white patch that won\u2019t wipe or scrape away is different. Look along both "
                  "sides of your tongue and underneath it. If one is still there after two weeks, have a dentist or doctor look. Most of these patches aren\u2019t cancer, and an exam is how you find out."
                  "\n\nSend this to a friend who scrapes their tongue.\n\nSources: Cleveland Clinic, White Tongue; American Cancer Society, Leukoplakia: When to Get White Patches in Your Mouth Checked."),
+        pin="Do you brush your tongue, scrape it, or honestly never think about it?",
         hashtags=["whitetongue", "tonguescraping", "oralhealth", "oralcancer", "oralcheck"]),
     "first_sip": dict(id="2026-12-31_in_firstsip", when="2026-12-24T16:00:00+00:00", topic="alcohol_acetaldehyde", title="First sip: what one sip of liquor starts in your mouth",
         hook="This starts after one sip of liquor.",
@@ -23,6 +24,7 @@ REELS = {
                  "40% alcohol raised it in saliva to levels considered carcinogenic almost instantly, and it stayed up for at least ten minutes.\n\nOne sip isn\u2019t a diagnosis. Risk builds with how much and how "
                  "often you drink, smoking on top multiplies it, and drinking less brings the risk of mouth cancer down.\n\nHappy holidays. Send this to your crew.\n\nSources: Food and Chemical Toxicology 2011;"
                  "49:2103; National Cancer Institute, Alcohol and Cancer Risk; IARC Handbook 20A, 2023. Molecules, cells and DNA are not to scale."),
+        pin="Be honest: did you know alcohol could do this in your mouth?",
         hashtags=["holidays", "alcohol", "oralhealth", "dna", "oralcheck"]),
     "ozempic": dict(id="2026-12-31_in_ozempic", when="2026-12-31T16:00:00+00:00", topic="glp1_mouth", title="What is Ozempic doing to your mouth?",
         hook="What is Ozempic doing to your mouth?",
@@ -31,6 +33,7 @@ REELS = {
                  "If it happens to you, rinse with water, a baking soda rinse or milk, and don\u2019t brush right away.\n\nNobody has shown these drugs ruin teeth. A 2026 review called the risk of tooth erosion \u201cplausible but unquantified.\u201d "
                  "Don\u2019t stop a prescribed medicine on your own. Tell your dentist you take it, and ask your prescriber about side effects.\n\nShould doctors warn people about this? Tell us below.\n\n"
                  "Sources: Massarotto et al., JDR Clin Trans Res 2026; Werner et al., J Dent Res 2026; FDA labels for Wegovy and Ozempic; American Dental Association, Dental Erosion. The enamel close-up is not to scale."),
+        pin="Should doctors bring this up before prescribing it? Yes or no, and why?",
         hashtags=["ozempic", "wegovy", "drymouth", "oralhealth", "oralcheck"]),
 }
 def main(name, approve=None):
@@ -43,7 +46,7 @@ def main(name, approve=None):
     (folder / "manifest.json").write_text(json.dumps({"id": r["id"], "created_at": now.isoformat(), "pillar": "education", "media_type": "reel", "hook": r["hook"], "caption": caption,
         "hashtags": r["hashtags"], "files": ["reel.mp4"], "slides": [], "status": "pending"}, indent=2, ensure_ascii=False))
     e["idea"].update(title=r["title"], hook=r["hook"], topic=r["topic"], series="Photoreal", media_type="reel", brief=f"Photoreal reel, oralcheck-agent/photoreal/{name}.py")
-    e.update(status="built", folder=r["id"], version=(e.get("version") or 0) + 1, uploaded=False, hook=r["hook"], caption=caption, hashtags=r["hashtags"], files=["reel.mp4"], ai_label=True)
+    e.update(status="built", folder=r["id"], version=(e.get("version") or 0) + 1, uploaded=False, hook=r["hook"], caption=caption, hashtags=r["hashtags"], files=["reel.mp4"], ai_label=True, pin_comment=r["pin"])
     e.setdefault("notes", []).append(f"{now:%d %b %Y}: built, photoreal/{name}.py.")
     if approve: e.update(status="approved", approved_at=now.isoformat()); e["notes"].append(f"{now:%d %b %Y}: approved, {approve}")
     P.save(cal); print(r["id"], e["status"], e["when"])

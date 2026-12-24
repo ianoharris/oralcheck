@@ -2054,7 +2054,8 @@
         "24 Dec 2026: built, photoreal/white_tongue.py.",
         "24 Dec 2026: approved, Ian, 24 Dec: new 3D phone ending"
       ],
-      "approved_at": "2026-12-24T17:37:36.538146-05:00"
+      "approved_at": "2026-12-24T17:37:36.538146-05:00",
+      "pin_comment": "Do you brush your tongue, scrape it, or honestly never think about it?"
     },
     {
       "id": "2026-12-29_in_image",
@@ -2258,7 +2259,8 @@
         "24 Dec 2026: built, photoreal/ozempic.py.",
         "24 Dec 2026: approved, Ian, 24 Dec: post it on the 31st"
       ],
-      "approved_at": "2026-12-24T17:34:34.747135-05:00"
+      "approved_at": "2026-12-24T17:34:34.747135-05:00",
+      "pin_comment": "Should doctors bring this up before prescribing it? Yes or no, and why?"
     },
     {
       "id": "2027-01-01_in_reel",

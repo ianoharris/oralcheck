@@ -549,6 +549,9 @@ def publish(now: datetime | None = None, dry_run: bool = False) -> list[str]:
             T.tg("sendMessage", chat_id=T.TELEGRAM_CHAT_ID,
                  text=(f"Reel is live: {e['idea']['title']}.\n"
                        "Share it to your Story with a link sticker to oralcheck.org."))
+            if e.get("pin_comment"):          # Ian, 24 Dec 2026: the comment to pin, in its own message so it copies cleanly
+                T.tg("sendMessage", chat_id=T.TELEGRAM_CHAT_ID, text="Paste this as the first comment, then pin it. Reply to anyone who answers in the first hour:")
+                T.tg("sendMessage", chat_id=T.TELEGRAM_CHAT_ID, text=e["pin_comment"])
     return sent
 
 

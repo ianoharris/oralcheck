@@ -73,10 +73,16 @@ Update both together. See `AGENTS.md`.
       Ozempic reel is **approved for Thu 31 Dec 10am Central** (39 seconds,
       about $3.73 of fal, script `oralcheck-agent/photoreal/ozempic_script.md`,
       real brushing, 3D iPhone-size phone ending, voice George). White tongue
-      (Sat 26 Dec) was re-rendered with the same phone. **Next to make:** the
-      radioactive water script. **Blocked on Ian:** pick a British voice from the
-      documentary-style samples sent 24 Dec (ElevenLabs v4: George, Daniel,
-      calmer George). He found the first George a little robotic and flat.
+      (Sat 26 Dec) was re-rendered with the same phone. British voice: Ian
+      picked **Daniel** (ElevenLabs v4, documentary calm) on 24 Dec. Ozempic
+      keeps the first George, at his call. **Radioactive water** is scripted
+      (`photoreal/radium_script.md`, 52 seconds, also the first myth-buster) with
+      a draft read, for Sat 2 Jan 10am Central. **Blocked on Ian:** approve it.
+      **Pace (Ian, 24 Dec): two videos a week, eight a month.** Thursday and
+      Saturday, 10am Central. Thursdays already hold approved drawn reels to 18
+      Feb; whether photoreal replaces them is his call (about $16 a month for one
+      new reel a week, $32 for two). When a reel posts, Telegram now also sends
+      the comment to pin, as its own message (`pin_comment`).
       Earlier unpicked ideas:
       HPV hiding in the tonsils, a new mouth every two weeks, under a nicotine
       pouch, the molar dive.
