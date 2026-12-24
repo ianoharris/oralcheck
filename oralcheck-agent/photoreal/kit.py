@@ -69,13 +69,29 @@ def phone(bg, t, tap1, tap2, end):
     x, y = (W - w) // 2, 480 + int(1500 * (1 - ease(t / .55)) ** 2); d = ImageDraw.Draw(im); d.rounded_rectangle((x - 13, y - 13, x + w + 13, y + h + 13), int(108 * z * 1.1) + 13, fill=(24, 27, 31), outline=(96, 104, 112), width=3)
     im.paste(s, (x, y), m); return im
 
-def render(name, lines, scene, sound, minlen={}, corner="AI illustration", tail=.5, plain=("end",)):
+# Words the voice gets wrong, in IPA. Ian, 24 Dec 2026: "Ozempic" is o-ZEM-pik, stress on ZEM.
+SAY = {"Ozempic": "[Ozempic](/əʊzˈɛmpɪk/)", "Wegovy": "[Wegovy](/wɪɡˈəʊvi/)"}
+def speak(line, voice):
+    """The house voice (None), or a British one such as "bm_george" on fal's queue, which can take a minute to wake up."""
+    if not voice: return A._fal_tts(line)
+    import json, tempfile, time, urllib.request
+    def req(u, b=None): return json.load(urllib.request.urlopen(urllib.request.Request(u, json.dumps(b).encode() if b else None, {"Authorization": f"Key {A.FAL_KEY}", "Content-Type": "application/json"}), timeout=60))
+    said = line
+    for w, ipa in SAY.items(): said = said.replace(w, ipa)
+    j = req("https://queue.fal.run/fal-ai/kokoro/british-english", {"prompt": said, "voice": voice, "speed": .95}); t = time.time()
+    while req(j["status_url"])["status"] != "COMPLETED":
+        if time.time() - t > 240: raise RuntimeError("the voice did not come back")
+        time.sleep(1)
+    f = tempfile.mktemp(suffix=".wav"); urllib.request.urlretrieve(req(j["response_url"])["audio"]["url"], f); return f
+
+def render(name, lines, scene, sound, minlen={}, corner="AI illustration", tail=.5, plain=("end",), voice=None):
     """lines: (key, spoken line, teal words). The first line is the hook: whole on screen from frame 0."""
     keys = {k: {align.norm(w) for w in ks} for k, _, ks in lines}; plan, vo, t0 = [], [], 0.0
     for n_, (k, line, _) in enumerate(lines):
         tag = f"{name}_{k}"; wav = O / f"v_{tag}.wav"; txt = O / f"v_{tag}.txt"
-        if not wav.exists() or not txt.exists() or txt.read_text() != line:
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", A._fal_tts(line), "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse", "-ar", str(SR), "-ac", "1", str(wav)], check=True); txt.write_text(line)
+        mark = f"{voice}: {line}" if voice else line
+        if not wav.exists() or not txt.exists() or txt.read_text() != mark:
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", speak(line, voice), "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse", "-ar", str(SR), "-ac", "1", str(wav)], check=True); txt.write_text(mark)
         with wave.open(str(wav)) as f: x = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(np.float32) / 32768
         d = len(x) / SR; heard = align._heard(str(wav)); ws = line.split(); tm = [None] * len(ws)
         for a, b, n in difflib.SequenceMatcher(None, [align.norm(w) for w in ws], [h[2] for h in heard], autojunk=False).get_matching_blocks():

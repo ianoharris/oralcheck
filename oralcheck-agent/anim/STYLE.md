@@ -36,6 +36,9 @@ drive site traffic. Two samples set the style: `gauze.html` (2D) and
   people off these videos, a little dry humor. Blur the account name, go after
   the claim. Mostly mouth claims. Show the study passage, then answer the best
   counterargument.
+- **Voices rotate** (Ian, 24 Dec): the house voice, and George, an older
+  British man (`voice="bm_george"` in `render`). Drug names and other odd words
+  go in `SAY` in `photoreal/kit.py`, in IPA. Ian caught "ozemPIC"; it is o-ZEM-pik.
 - **Label it.** "AI illustration", small, top left corner, and Meta's own AI
   label (`ai_label` in the calendar).
 - **Cost:** about $4 of fal a reel at most unless Ian says otherwise. Log every

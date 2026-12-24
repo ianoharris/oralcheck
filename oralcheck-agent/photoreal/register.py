@@ -24,6 +24,14 @@ REELS = {
                  "often you drink, smoking on top multiplies it, and drinking less brings the risk of mouth cancer down.\n\nHappy holidays. Send this to your crew.\n\nSources: Food and Chemical Toxicology 2011;"
                  "49:2103; National Cancer Institute, Alcohol and Cancer Risk; IARC Handbook 20A, 2023. Molecules, cells and DNA are not to scale."),
         hashtags=["holidays", "alcohol", "oralhealth", "dna", "oralcheck"]),
+    "ozempic": dict(id="2026-12-31_in_ozempic", when="2026-12-31T16:00:00+00:00", topic="glp1_mouth", title="What is Ozempic doing to your mouth?",
+        hook="What is Ozempic doing to your mouth?",
+        caption=("What is Ozempic doing to your mouth?\n\nA 2026 study of side effect reports sent to the FDA found a signal for dry mouth with semaglutide, the drug in Ozempic and Wegovy, and taste changes with several drugs like it. "
+                 "Reports can\u2019t show that a drug was the cause, or how often it happens.\n\nVomiting is better measured. In Wegovy\u2019s adult trials (2.4 mg) it was 24%, against 6% on placebo. On Ozempic, at lower doses, it was 5% to 9%. "
+                 "If it happens to you, rinse with water, a baking soda rinse or milk, and don\u2019t brush right away.\n\nNobody has shown these drugs ruin teeth. A 2026 review called the risk of tooth erosion \u201cplausible but unquantified.\u201d "
+                 "Don\u2019t stop a prescribed medicine on your own. Tell your dentist you take it, and ask your prescriber about side effects.\n\nShould doctors warn people about this? Tell us below.\n\n"
+                 "Sources: Massarotto et al., JDR Clin Trans Res 2026; Werner et al., J Dent Res 2026; FDA labels for Wegovy and Ozempic; American Dental Association, Dental Erosion. The enamel close-up is not to scale."),
+        hashtags=["ozempic", "wegovy", "drymouth", "oralhealth", "oralcheck"]),
 }
 def main(name, approve=None):
     r = REELS[name]; src = HERE / "out" / f"{name}.mp4"; cal = P.load(); now = datetime.now().astimezone()
