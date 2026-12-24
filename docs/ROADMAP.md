@@ -39,6 +39,23 @@ Update both together. See `AGENTS.md`.
 
 ---
 
+- [ ] **Photoreal reels: first test, the white tongue reply (Ian, 23 Dec 2026).**
+      Ian sent a viral reel (@theneuroexplainer, "stop scraping your white
+      tongue", about 451,000 likes) as the quality bar. It looks like AI stills
+      turned into AI video and stitched together; nothing public confirms it.
+      Our version keeps the anatomy ours: Blender clay blueprint, then an image
+      model for the look, then image to video. Ian's calls: white tongue reply
+      first, up to $5 on fal for the test, try both black and paper
+      backgrounds, Instagram's AI label on. Done: blueprints
+      (`oralcheck-agent/blender/tongue/clay.py`) and the generator with a $5
+      stop (`oralcheck-agent/photoreal/gen.py`). Facts: Mayo Clinic and
+      Cleveland Clinic (debris between the papillae, gentle brushing or
+      scraping helps), American Cancer Society (a white patch that will not
+      wipe off, still there after two weeks). It overlaps the approved 1 Feb
+      furry tongue episode, so keep the two apart or swap one. The molar
+      section (`blender/molar/`) is parked, not dropped. **Blocked on Ian:**
+      the fal balance is empty; top up at fal.ai/dashboard/billing.
+
 ## Open — ready to do
 
 ### Content and growth
