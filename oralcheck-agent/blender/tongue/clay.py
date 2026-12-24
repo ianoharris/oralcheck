@@ -1,5 +1,5 @@
 """Clay blueprints of the tongue for the photoreal reels: the anatomy is decided here, the look is added later.
-    blender -b --factory-startup -P blender/tongue/clay.py -- <view> out.png      view: coated | patch | macro
+    blender -b --factory-startup -P blender/tongue/clay.py -- <view> out.png      view: coated | patch | macro | under
 Tongue (cm): the front two thirds, middle groove, mushroom-shaped (fungiform) bumps mostly at the tip and edges, a V of
 nine vallate papillae at the back pointing to the throat. Macro (mm): cone-shaped filiform papillae with a few larger
 round fungiform ones, food debris and dead cells caught between them (Mayo Clinic on what a white tongue is).
@@ -90,6 +90,34 @@ if view in ("coated", "patch"):
         ii, jj = int(np.searchsorted(s, ss_)), int(aa / (2 * math.pi) * NT); o = add("vall", dot, DM, V[ii, jj]); o.scale = (.12, .12, .06)
     light((-5, -6, 8), 700, 4); light((6, -3, 4), 350, 3); light((0, 7, 5), 500, 4)
     camera((6.6, -11.0, 8.6), (.05, -.35, -.55), 34)
+elif view == "under":
+    # The underside, tip lifted: smooth and shiny, a midline fold (lingual frenulum) down to the floor of the mouth, a deep
+    # lingual vein each side of it, a fringed fold outside each vein, and the two small salivary openings at its foot.
+    def grid(x, y, z, col, m, name):
+        n, k = x.shape; v = np.stack([x, y, z], -1).reshape(-1, 3); i = np.arange(n - 1)[:, None] * k; j = np.arange(k - 1)[None]
+        f = np.stack([i + j, i + j + 1, i + k + j + 1, i + k + j], -1).reshape(-1, 4)
+        me = bpy.data.meshes.new(name); me.from_pydata(v.tolist(), [], f.tolist()); me.update()
+        ca = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); c = np.ones((len(v), 4), np.float32); c[:, :3] = col.reshape(-1, 3); ca.data.foreach_set("color", c.ravel())
+        me.polygons.foreach_set("use_smooth", np.ones(len(f), bool)); add(name, me, m)
+    TM = mat("t", PINK, True); BLUE = np.array((.16, .10, .30)); P = np.array((.66, .22, .22)); RED = np.array((.60, .14, .15))
+    zz = 4.7 * (1 - (1 - np.linspace(0, 1, 700)) ** 1.5); U, Zg = np.meshgrid(np.linspace(-1, 1, 700), zz)
+    h_ = np.clip(Zg / 4.7, 0, 1); w = 2.28 * np.sqrt(np.clip(1 - np.clip((h_ - .32) / .68, 0, 1) ** 2.25, 0, 1)) * (.86 + .14 * ss(h_, 0, .4)) + .01; a = U * np.pi / 2; X = np.sin(a) * w
+    Y = -np.cos(a) ** .8 * (.85 * np.sqrt(np.clip(1 - (Zg / 4.75) ** 4, 0, 1)) + .05) - .35 * (Zg / 4.7) ** 2
+    col = np.empty(X.shape + (3,)); col[:] = P; t = np.clip(Zg / 4.7, 0, 1)
+    Y += .16 * np.exp(-(X / .22) ** 2) * ss(t, .45, .7) * (1 - ss(t, .85, 1))                          # shallow midline groove above the fold
+    for sg in (-1, 1):
+        vx = sg * (.52 + .16 * np.sin(Zg * 1.5 + sg) * .5 - .10 * t); on = (1 - ss(t, .70, .88)); g = np.exp(-((X - vx) / .075) ** 2) * on
+        Y -= .07 * g; col = col * (1 - .8 * g[..., None]) + BLUE * .8 * g[..., None]                      # deep lingual vein
+        fx = sg * (1.12 - .62 * t ** 1.5 + .035 * np.sin(Zg * 17 + sg)); g = np.exp(-((X - fx) / .055) ** 2) * ss(t, .12, .3) * (1 - ss(t, .72, .85)); Y -= .09 * g; col = col * (1 - .3 * g[..., None]) + RED * .3 * g[..., None]
+    grid(X, Y, Zg - .45 * (1 - h_) ** 3, col, TM, "ventral")
+    A_, B_ = np.meshgrid(np.linspace(-1, 1, 300), np.linspace(0, 1, 260)); FX = A_ * 3.3; FY = -3.4 * B_ + .4
+    FZ = -.02 + .30 * np.exp(-((FY + .75) / .45) ** 2) - .30 * B_ + .22 * np.exp(-((np.abs(FX) - .45 - .9 * (1 - B_)) / .32) ** 2) * (1 - ss(B_, .55, .8)) + .03 * noise(FX, FY, 5, 3) - .5 * np.abs(A_) ** 4
+    for sg in (-1, 1): FZ += .13 * np.exp(-(((FX - sg * .2) / .10) ** 2 + ((FY + 1.75) / .10) ** 2))      # salivary openings
+    c2 = np.empty(FX.shape + (3,)); c2[:] = RED; grid(FX, FY, FZ, c2, TM, "floor")
+    S1, S2 = np.meshgrid(np.linspace(0, 1, 120), np.linspace(0, 1, 60)); z1 = 2.45 * S1; yb = -.80 - .35 * (z1 / 4.7) ** 2; ye = np.interp(z1, [0, .5, 1.2, 2, 2.45], [-1.62, -1.45, -1.2, -1.0, -.95])
+    for sg in (-1, 1): grid(sg * .055 * (1 - S2 ** 3) + 0 * S1, yb * (1 - S2) + ye * S2, z1 - .1, np.broadcast_to(np.array((.72, .30, .28)), S1.shape + (3,)).copy(), TM, "frenulum")
+    light((-5, -7, 6), 650, 4); light((6, -5, 3), 260, 3); light((0, 5, 7), 500, 4)
+    camera((.9, -12, 2.9), (0, -.6, 1.85), 34)
 else:
     PM, FM, DB = mat("fil", (.70, .32, .30)), mat("fung", DPINK), mat("deb", CREAM)
     bpy.ops.mesh.primitive_plane_add(size=40); bpy.context.active_object.data.materials.append(mat("floor", (.45, .13, .13)))

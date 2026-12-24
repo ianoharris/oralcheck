@@ -58,7 +58,14 @@ Update both together. See `AGENTS.md`.
       $4 of the $5. GPT Image 2.6 for the stills, Kling 4.5 for motion; Kling
       beat HappyWan and MAGI-2, which mostly cross-faded between the two
       stills. Not posted, not in the Studio, no clinician has seen it.
-      **Blocked on Ian:** black or paper, and whether to make the full reel.
+      Ian, same night: that used too many credits; full reel on black, $4 more
+      at most. **Full 26-second draft cut** (`photoreal/white_tongue.py`) with
+      free camera moves, dissolves, traced outline and sound; about $0.38 of
+      the $4 so far. A close-up of the tongue's underside was dropped after
+      fal's content filter flagged it. One shot (the film building up) is a
+      free dissolve; a 3-second Kling clip would cost about $0.74. **Blocked
+      on Ian:** approve the stills and draft, pay for that clip or not, whether
+      it replaces the 1 Feb furry tongue episode, and a clinician's look.
 
 ## Open — ready to do
 
