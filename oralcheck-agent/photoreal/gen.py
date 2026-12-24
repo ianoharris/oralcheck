@@ -7,7 +7,7 @@ Files land in photoreal/out/. Costs are estimates rounded up from fal's price pa
 spend.log before the call; a call that would pass PHOTOREAL_CAP (default $5) is refused.
 """
 import base64, datetime, fcntl, json, os, pathlib, re, subprocess, sys, time, urllib.error, urllib.request
-HERE = pathlib.Path(__file__).parent; OUT = HERE / "out"; LOG = HERE / "spend.log"; CAP = float(os.environ.get("PHOTOREAL_CAP", "5"))
+HERE = pathlib.Path(__file__).resolve().parent; OUT = HERE / "out"; LOG = HERE / "spend.log"; CAP = float(os.environ.get("PHOTOREAL_CAP", "5"))
 KEY = next(l.split("=", 1)[1].strip().strip('"') for l in open(HERE.parent / ".env") if l.startswith("FAL_KEY="))
 STILL = {"nano": ("google/nano-banana-3/edit", .10), "gpt": ("openai/gpt-image-2.6/sunburst/edit", .12)}
 CLIP = {"kling": ("kling/v4.5-preview/image-to-video", .246), "happy": ("alibaba/happy-wan/image-to-video", .10), "magi": ("sand-ai/magi-2/image-to-video", .10)}
@@ -21,9 +21,14 @@ def uri(p):
     return "data:image/jpeg;base64," + base64.b64encode(q).decode()
 def req(url, body=None):
     r = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers={"Authorization": f"Key {KEY}", "Content-Type": "application/json"})
-    try:
+    for go in range(1 if body else 6):              # status checks are safe to repeat; a paid submit is never repeated by itself
+      try:
         with urllib.request.urlopen(r, timeout=120) as x: return json.load(x)
-    except urllib.error.HTTPError as e: raise RuntimeError(f"{e.code} {e.read().decode()[:600]}")
+      except urllib.error.HTTPError as e: raise RuntimeError(f"{e.code} {e.read().decode()[:600]}")
+      except OSError as e:
+        if body: sys.exit(f"connection failed while submitting; may or may not have been charged, left in the log: {e}")
+        time.sleep(4)
+    sys.exit("lost the connection; the job may still finish on fal")
 def release():
     """The request was refused before it ran, so nothing was charged: take our reservation back out of the log."""
     with open(LOG, "r+") as f:

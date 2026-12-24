@@ -53,8 +53,12 @@ Update both together. See `AGENTS.md`.
       scraping helps), American Cancer Society (a white patch that will not
       wipe off, still there after two weeks). It overlaps the approved 1 Feb
       furry tongue episode, so keep the two apart or swap one. The molar
-      section (`blender/molar/`) is parked, not dropped. **Blocked on Ian:**
-      the fal balance is empty; top up at fal.ai/dashboard/billing.
+      section (`blender/molar/`) is parked, not dropped. **Test built 23 Dec**
+      (Ian topped up fal): 11 seconds, two shots, voiced and captioned, about
+      $4 of the $5. GPT Image 2.6 for the stills, Kling 4.5 for motion; Kling
+      beat HappyWan and MAGI-2, which mostly cross-faded between the two
+      stills. Not posted, not in the Studio, no clinician has seen it.
+      **Blocked on Ian:** black or paper, and whether to make the full reel.
 
 ## Open — ready to do
 
