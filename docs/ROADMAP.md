@@ -72,7 +72,12 @@ Update both together. See `AGENTS.md`.
       Passed: Michael Douglas. The
       Ozempic sources are checked and the script is drafted
       (`oralcheck-agent/photoreal/ozempic_script.md`), under $4 to make.
-      **Blocked on Ian:** approve the script.
+      Ian approved it as is on 24 Dec. **Blocked on Ian:** fal ran out of balance
+      at 1:07am ET; it needs about $5. Ready to go: tooth blueprint
+      (`blender/molar/clay.py`), prompts (`photoreal/ozempic_make.sh`), and the
+      phone ending with a mixed grid.
+      Voice: Ian wants an older, distinguished British man in rotation soon.
+      Three samples sent (George, Lewis, Daniel); **waiting on his pick**.
       Earlier unpicked ideas:
       HPV hiding in the tonsils, a new mouth every two weeks, under a nicotine
       pouch, the molar dive.
