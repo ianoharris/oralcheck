@@ -1098,46 +1098,6 @@
       "posted_at": "2026-12-02T20:39:25.854798+00:00"
     },
     {
-      "id": "2026-12-03_in_mouthful",
-      "date": "2026-12-03",
-      "network": "instagram",
-      "media_type": "reel",
-      "when": "2026-12-04T21:43:00+00:00",
-      "status": "posted",
-      "idea": {
-        "title": "Mouthful launch: a new seven every day",
-        "hook": "Name a bone in your face. Go.",
-        "topic": "mouthful_launch",
-        "series": "Interactive",
-        "media_type": "reel",
-        "brief": "Remotion reel (mouthful_launch_v3_audio.mp4), oralcheck-agent/remotion."
-      },
-      "folder": "2026-12-03_in_mouthful",
-      "version": 4,
-      "uploaded": true,
-      "hook": "Name a bone in your face. Go.",
-      "caption": "Mouthful is live: a new seven every day.\n\nSeven prompts about your mouth every day, 30 seconds each. The everyday answer scores a little. The real term, or the answer hardly anyone gives, scores a lot: jawbone is 1 point, mandible is 6. Points come from what everyone answers, so the rarer your answer, the more it is worth.\n\nFree, no sign-up, in English, Spanish and Portuguese. Play today's seven at oralcheck.org/interactive/mouthful and send your score to a friend.",
-      "hashtags": [
-        "mouthful",
-        "dailygame",
-        "trivia",
-        "oralhealth",
-        "oralcheck"
-      ],
-      "files": [
-        "reel.mp4"
-      ],
-      "notes": [
-        "02 Dec 2026: built with Remotion in a Claude session.",
-        "02 Dec 2026: built with Remotion in a Claude session.",
-        "02 Dec 2026: built with Remotion in a Claude session.",
-        "04 Dec 2026: built with Remotion in a Claude session.",
-        "04 Dec 2026: Ian said post it (chat); approved in a Claude session, scheduled 03:43 PM CT."
-      ],
-      "ig_media_id": "17916128256489285",
-      "posted_at": "2026-12-04T21:45:16.206570+00:00"
-    },
-    {
       "id": "2026-12-02_li_carousel",
       "date": "2026-12-03",
       "network": "linkedin",
@@ -1185,6 +1145,46 @@
       ],
       "publora_id": "6b0e3f6afcbb752e235fd427",
       "scheduled_at": "2026-12-01T03:30:43.976324+00:00"
+    },
+    {
+      "id": "2026-12-03_in_mouthful",
+      "date": "2026-12-03",
+      "network": "instagram",
+      "media_type": "reel",
+      "when": "2026-12-04T21:43:00+00:00",
+      "status": "posted",
+      "idea": {
+        "title": "Mouthful launch: a new seven every day",
+        "hook": "Name a bone in your face. Go.",
+        "topic": "mouthful_launch",
+        "series": "Interactive",
+        "media_type": "reel",
+        "brief": "Remotion reel (mouthful_launch_v3_audio.mp4), oralcheck-agent/remotion."
+      },
+      "folder": "2026-12-03_in_mouthful",
+      "version": 4,
+      "uploaded": true,
+      "hook": "Name a bone in your face. Go.",
+      "caption": "Mouthful is live: a new seven every day.\n\nSeven prompts about your mouth every day, 30 seconds each. The everyday answer scores a little. The real term, or the answer hardly anyone gives, scores a lot: jawbone is 1 point, mandible is 6. Points come from what everyone answers, so the rarer your answer, the more it is worth.\n\nFree, no sign-up, in English, Spanish and Portuguese. Play today's seven at oralcheck.org/interactive/mouthful and send your score to a friend.",
+      "hashtags": [
+        "mouthful",
+        "dailygame",
+        "trivia",
+        "oralhealth",
+        "oralcheck"
+      ],
+      "files": [
+        "reel.mp4"
+      ],
+      "notes": [
+        "02 Dec 2026: built with Remotion in a Claude session.",
+        "02 Dec 2026: built with Remotion in a Claude session.",
+        "02 Dec 2026: built with Remotion in a Claude session.",
+        "04 Dec 2026: built with Remotion in a Claude session.",
+        "04 Dec 2026: Ian said post it (chat); approved in a Claude session, scheduled 03:43 PM CT."
+      ],
+      "ig_media_id": "17916128256489285",
+      "posted_at": "2026-12-04T21:45:16.206570+00:00"
     },
     {
       "id": "2026-12-05_in_short",
@@ -1890,7 +1890,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2026-12-24T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: three spots, one reason to book now",
         "hook": "Three spots in a mouth. Only one is a reason to book a dentist now.",
@@ -1924,8 +1924,12 @@
       ],
       "review_note": "",
       "notes": [
-        "21 Nov 2026: Mouth Notes ep. 4. Ian kept this sample ('keep ... all of them')."
-      ]
+        "21 Nov 2026: Mouth Notes ep. 4. Ian kept this sample ('keep ... all of them').",
+        "23 Dec 2026: cut. Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over."
+      ],
+      "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
     },
     {
       "id": "2026-12-26_in_short",
@@ -1933,7 +1937,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2026-12-26T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Where in your mouth would a tumour have room to hide?",
         "hook": "When did you last look at the inside of your cheek?",
@@ -1949,7 +1953,8 @@
       },
       "notes": [
         "22 Nov 2026: extend(), four posts a week. Short reel (about 12 s).",
-        "2 Dec 2026: approved in the Studio."
+        "2 Dec 2026: approved in the Studio.",
+        "23 Dec 2026: cut. Replaced by the photoreal white tongue reel (Ian, 23 Dec 2026)."
       ],
       "folder": "2026-12-26_in_short",
       "version": 1,
@@ -1966,7 +1971,47 @@
       "files": [
         "reel.mp4"
       ],
-      "approved_at": "2026-12-02T20:42:07.259851+00:00"
+      "approved_at": "2026-12-02T20:42:07.259851+00:00",
+      "cut_reason": "Replaced by the photoreal white tongue reel (Ian, 23 Dec 2026).",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
+    },
+    {
+      "id": "2026-12-26_in_whitetongue",
+      "date": "2026-12-26",
+      "network": "instagram",
+      "media_type": "reel",
+      "when": "2026-12-26T16:00:00+00:00",
+      "status": "approved",
+      "idea": {
+        "title": "White tongue: the one white spot you can\u2019t scrape off",
+        "hook": "There's one white spot you can't scrape off.",
+        "topic": "white_tongue",
+        "series": "Photoreal",
+        "media_type": "reel",
+        "brief": "Photoreal reel, oralcheck-agent/photoreal/white_tongue.py"
+      },
+      "folder": "2026-12-26_in_whitetongue",
+      "version": 1,
+      "uploaded": false,
+      "hook": "There's one white spot you can't scrape off.",
+      "caption": "There\u2019s one white spot you can\u2019t scrape off.\n\nA white tongue is usually debris, bacteria and dead cells caught between the tiny bumps on top. Mouth breathing, tobacco and alcohol can all build it up, and gently brushing or scraping your tongue helps clear it.\n\nA white patch that won\u2019t wipe or scrape away is different. Look along both sides of your tongue and underneath it. If one is still there after two weeks, have a dentist or doctor look. Most of these patches aren\u2019t cancer, and an exam is how you find out.\n\nSend this to a friend who scrapes their tongue.\n\nSources: Cleveland Clinic, White Tongue; American Cancer Society, Leukoplakia: When to Get White Patches in Your Mouth Checked.\n\nFree, private, two-minute risk check: link in our bio, or oralcheck.org\n\nAI illustration for education, not a real case, and not reviewed by a clinician.",
+      "hashtags": [
+        "whitetongue",
+        "tonguescraping",
+        "oralhealth",
+        "oralcancer",
+        "oralcheck"
+      ],
+      "files": [
+        "reel.mp4"
+      ],
+      "ai_label": true,
+      "notes": [
+        "23 Dec 2026: built, photoreal/white_tongue.py.",
+        "23 Dec 2026: approved, Ian, 23 Dec 2026: post Saturday 26 Dec."
+      ],
+      "approved_at": "2026-12-23T23:52:59.700553-05:00"
     },
     {
       "id": "2026-12-29_in_image",
@@ -2092,7 +2137,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2026-12-31T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: before you google that spot",
         "hook": "Before you google that spot in your mouth.",
@@ -2126,8 +2171,12 @@
       ],
       "review_note": "",
       "notes": [
-        "21 Nov 2026: Mouth Notes ep. 6. Ian kept this sample ('keep ... all of them')."
-      ]
+        "21 Nov 2026: Mouth Notes ep. 6. Ian kept this sample ('keep ... all of them').",
+        "23 Dec 2026: cut. Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over."
+      ],
+      "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
     },
     {
       "id": "2027-01-01_in_reel",
@@ -2181,59 +2230,12 @@
       "redo_at": "2026-11-24T08:00:00+00:00"
     },
     {
-      "id": "2027-01-02_in_short",
-      "date": "2027-01-02",
-      "network": "instagram",
-      "media_type": "reel",
-      "when": "2027-01-02T16:00:00+00:00",
-      "status": "approved",
-      "idea": {
-        "title": "Mouth Notes: drunk cigs (only smoking when you drink)",
-        "hook": "Only smoke when you drink? Your mouth is still counting.",
-        "brief": "Mouth Notes, How it works 07. Blender lane, blender/drunkcigs.py; script and sources in anim.py and docs/MOUTH_NOTES.md.",
-        "topic": "tobacco_plus_alcohol",
-        "shape": "mouth_notes",
-        "hook_style": "question",
-        "tone": "calm",
-        "pillar": "education",
-        "media_type": "reel",
-        "calendar_ref": null,
-        "slug": "2027-01-02_in_short",
-        "series": "Mouth Notes",
-        "scene": "drunkcigs"
-      },
-      "notes": [
-        "22 Nov 2026: extend(), four posts a week. Short reel (about 12 s).",
-        "22 Nov 2026: REPLACE before building: repeats the 5 Dec floor-of-mouth short.",
-        "22 Nov 2026: replaced with the drunk cigs episode at Ian's request (3D; the myth and the count; posts the Saturday after New Year's Eve). About 35 s, so not part of the short-length test.",
-        "22 Nov 2026: built, 37 s.",
-        "23 Nov 2026: approved in the Studio."
-      ],
-      "folder": "2027-01-02_in_short",
-      "version": 1,
-      "uploaded": true,
-      "hook": "Only smoke when you drink? Your mouth is still counting.",
-      "caption": "Mouth Notes: only smoke when you drink? Your mouth is still counting.\n\nFour every weekend is about 200 cigarettes a year, or ten packs. In a pooled study of nearly 20,000 head and neck cancer cases, smoking three or fewer a day on average still meant about one and a half times the risk, and that extra risk showed up in people who kept smoking for twenty years or more. The drink matters too: alcohol is thought to make it easier for the mouth to absorb what is in smoke, and together the two raise the risk of mouth and throat cancer far more than either alone.\n\nFewer nights, fewer years. Free help to quit: 1-800-QUIT-NOW.\n\nSources: Berthiller et al., International Journal of Epidemiology 2016 (INHANCE); National Cancer Institute, Alcohol and Cancer Risk. Illustration for education.\n\nFree, private risk check: oralcheck.org",
-      "hashtags": [
-        "oralcancer",
-        "quitsmoking",
-        "mouthnotes",
-        "socialsmoking",
-        "oralcheck"
-      ],
-      "files": [
-        "reel.mp4"
-      ],
-      "review_note": "",
-      "approved_at": "2026-11-23T17:51:39.901054+00:00"
-    },
-    {
       "id": "2027-01-04_in_mn07",
       "date": "2027-01-04",
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-04T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: under the microscope",
         "hook": "What does a biopsy actually look for? Layers.",
@@ -2268,9 +2270,13 @@
       "review_note": "",
       "notes": [
         "21 Nov 2026: Mouth Notes ep. 7.",
-        "23 Nov 2026: approved in the Studio."
+        "23 Nov 2026: approved in the Studio.",
+        "23 Dec 2026: cut. Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over."
       ],
-      "approved_at": "2026-11-23T17:58:57.411818+00:00"
+      "approved_at": "2026-11-23T17:58:57.411818+00:00",
+      "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
     },
     {
       "id": "2027-01-06_in_carousel",
@@ -2297,12 +2303,60 @@
       ]
     },
     {
-      "id": "2027-01-07_in_mn08",
+      "id": "2027-01-02_in_short",
       "date": "2027-01-07",
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-07T16:00:00+00:00",
       "status": "approved",
+      "idea": {
+        "title": "Mouth Notes: drunk cigs (only smoking when you drink)",
+        "hook": "Only smoke when you drink? Your mouth is still counting.",
+        "brief": "Mouth Notes, How it works 07. Blender lane, blender/drunkcigs.py; script and sources in anim.py and docs/MOUTH_NOTES.md.",
+        "topic": "tobacco_plus_alcohol",
+        "shape": "mouth_notes",
+        "hook_style": "question",
+        "tone": "calm",
+        "pillar": "education",
+        "media_type": "reel",
+        "calendar_ref": null,
+        "slug": "2027-01-02_in_short",
+        "series": "Mouth Notes",
+        "scene": "drunkcigs"
+      },
+      "notes": [
+        "22 Nov 2026: extend(), four posts a week. Short reel (about 12 s).",
+        "22 Nov 2026: REPLACE before building: repeats the 5 Dec floor-of-mouth short.",
+        "22 Nov 2026: replaced with the drunk cigs episode at Ian's request (3D; the myth and the count; posts the Saturday after New Year's Eve). About 35 s, so not part of the short-length test.",
+        "22 Nov 2026: built, 37 s.",
+        "23 Nov 2026: approved in the Studio.",
+        "23 Dec 2026: moved from 2027-01-02 to spread the kept illustrated reels, about one a week."
+      ],
+      "folder": "2027-01-02_in_short",
+      "version": 1,
+      "uploaded": true,
+      "hook": "Only smoke when you drink? Your mouth is still counting.",
+      "caption": "Mouth Notes: only smoke when you drink? Your mouth is still counting.\n\nFour every weekend is about 200 cigarettes a year, or ten packs. In a pooled study of nearly 20,000 head and neck cancer cases, smoking three or fewer a day on average still meant about one and a half times the risk, and that extra risk showed up in people who kept smoking for twenty years or more. The drink matters too: alcohol is thought to make it easier for the mouth to absorb what is in smoke, and together the two raise the risk of mouth and throat cancer far more than either alone.\n\nFewer nights, fewer years. Free help to quit: 1-800-QUIT-NOW.\n\nSources: Berthiller et al., International Journal of Epidemiology 2016 (INHANCE); National Cancer Institute, Alcohol and Cancer Risk. Illustration for education.\n\nFree, private risk check: oralcheck.org",
+      "hashtags": [
+        "oralcancer",
+        "quitsmoking",
+        "mouthnotes",
+        "socialsmoking",
+        "oralcheck"
+      ],
+      "files": [
+        "reel.mp4"
+      ],
+      "review_note": "",
+      "approved_at": "2026-11-23T17:51:39.901054+00:00"
+    },
+    {
+      "id": "2027-01-07_in_mn08",
+      "date": "2027-01-07",
+      "network": "instagram",
+      "media_type": "reel",
+      "when": "2027-01-07T16:00:00+00:00",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: how tobacco damages DNA",
         "hook": "Tobacco carries dozens of cancer-causing chemicals. Here is what they do.",
@@ -2337,9 +2391,13 @@
       "review_note": "",
       "notes": [
         "21 Nov 2026: Mouth Notes ep. 8.",
-        "23 Nov 2026: approved in the Studio."
+        "23 Nov 2026: approved in the Studio.",
+        "23 Dec 2026: cut. Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over."
       ],
-      "approved_at": "2026-11-23T17:59:03.997749+00:00"
+      "approved_at": "2026-11-23T17:59:03.997749+00:00",
+      "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
     },
     {
       "id": "2027-01-09_in_short",
@@ -2347,7 +2405,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-09T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Two-week rule: what heals and what does not",
         "hook": "A canker sore hurts and clears up. Oral cancer often does neither.",
@@ -2364,7 +2422,8 @@
       "notes": [
         "22 Nov 2026: extend(), four posts a week. Short reel (about 12 s).",
         "22 Nov 2026: REPLACE before building: repeats the two-week rule (played out).",
-        "2 Dec 2026: approved in the Studio."
+        "2 Dec 2026: approved in the Studio.",
+        "23 Dec 2026: cut. Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over."
       ],
       "folder": "2027-01-09_in_short",
       "version": 1,
@@ -2381,14 +2440,41 @@
       "files": [
         "reel.mp4"
       ],
-      "approved_at": "2026-12-02T20:40:44.925177+00:00"
+      "approved_at": "2026-12-02T20:40:44.925177+00:00",
+      "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
+    },
+    {
+      "id": "2027-01-13_in_image",
+      "date": "2027-01-13",
+      "network": "instagram",
+      "media_type": "image",
+      "when": "2027-01-13T16:00:00+00:00",
+      "status": "planned",
+      "idea": {
+        "title": "Alcohol is a direct carcinogen in the mouth and risk rises with amount",
+        "hook": "You pour a drink after work and don't give your mouth a second thought.",
+        "brief": "The image shows a half-finished drink on a table, slightly out of focus, with a person's hand nearby. The single caption sentence reads: 'Alcohol is a direct carcinogen in the mouth, and the risk rises with how much and how often you drink.' The body of the caption adds the specific threshold: heavy drinking, more than three to four drinks a day, carries the highest risk, while keeping to moderate levels meaningfully lowers it compared to heavy use. Closes with oralcheck.org/learn/risk-factors.",
+        "topic": "alcohol",
+        "shape": "statement",
+        "hook_style": "scenario",
+        "tone": "calm",
+        "pillar": "myth_busting",
+        "media_type": "image",
+        "calendar_ref": null,
+        "slug": "alcohol-is-a-direct-carcinogen-in-the-mouth-and-risk-rises-w"
+      },
+      "notes": [
+        "22 Nov 2026: extend(), four posts a week."
+      ]
     },
     {
       "id": "2027-01-11_in_mn09",
-      "date": "2027-01-11",
+      "date": "2027-01-14",
       "network": "instagram",
       "media_type": "reel",
-      "when": "2027-01-11T16:00:00+00:00",
+      "when": "2027-01-14T16:00:00+00:00",
       "status": "approved",
       "idea": {
         "title": "Mouth Notes: how small is HPV?",
@@ -2424,33 +2510,10 @@
       "review_note": "",
       "notes": [
         "21 Nov 2026: Mouth Notes ep. 9.",
-        "23 Nov 2026: approved in the Studio."
+        "23 Nov 2026: approved in the Studio.",
+        "23 Dec 2026: moved from 2027-01-11 to spread the kept illustrated reels, about one a week."
       ],
       "approved_at": "2026-11-23T17:59:05.726631+00:00"
-    },
-    {
-      "id": "2027-01-13_in_image",
-      "date": "2027-01-13",
-      "network": "instagram",
-      "media_type": "image",
-      "when": "2027-01-13T16:00:00+00:00",
-      "status": "planned",
-      "idea": {
-        "title": "Alcohol is a direct carcinogen in the mouth and risk rises with amount",
-        "hook": "You pour a drink after work and don't give your mouth a second thought.",
-        "brief": "The image shows a half-finished drink on a table, slightly out of focus, with a person's hand nearby. The single caption sentence reads: 'Alcohol is a direct carcinogen in the mouth, and the risk rises with how much and how often you drink.' The body of the caption adds the specific threshold: heavy drinking, more than three to four drinks a day, carries the highest risk, while keeping to moderate levels meaningfully lowers it compared to heavy use. Closes with oralcheck.org/learn/risk-factors.",
-        "topic": "alcohol",
-        "shape": "statement",
-        "hook_style": "scenario",
-        "tone": "calm",
-        "pillar": "myth_busting",
-        "media_type": "image",
-        "calendar_ref": null,
-        "slug": "alcohol-is-a-direct-carcinogen-in-the-mouth-and-risk-rises-w"
-      },
-      "notes": [
-        "22 Nov 2026: extend(), four posts a week."
-      ]
     },
     {
       "id": "2027-01-14_in_mn10",
@@ -2458,7 +2521,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-14T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: what is under your tongue",
         "hook": "What is under your tongue? Let's peel it back.",
@@ -2493,9 +2556,13 @@
       "review_note": "",
       "notes": [
         "21 Nov 2026: Mouth Notes ep. 10.",
-        "23 Nov 2026: approved in the Studio."
+        "23 Nov 2026: approved in the Studio.",
+        "23 Dec 2026: cut. Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over."
       ],
-      "approved_at": "2026-11-23T17:59:52.678897+00:00"
+      "approved_at": "2026-11-23T17:59:52.678897+00:00",
+      "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
     },
     {
       "id": "2027-01-16_in_short",
@@ -2503,7 +2570,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-16T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "What you're looking for during a monthly mouth self-exam",
         "hook": "You're standing at the bathroom mirror before bed with good light.",
@@ -2519,7 +2586,8 @@
       },
       "notes": [
         "22 Nov 2026: extend(), four posts a week. Short reel (about 12 s).",
-        "2 Dec 2026: approved in the Studio."
+        "2 Dec 2026: approved in the Studio.",
+        "23 Dec 2026: cut. Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over."
       ],
       "folder": "2027-01-16_in_short",
       "version": 1,
@@ -2536,14 +2604,41 @@
       "files": [
         "reel.mp4"
       ],
-      "approved_at": "2026-12-02T20:40:55.498920+00:00"
+      "approved_at": "2026-12-02T20:40:55.498920+00:00",
+      "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
+    },
+    {
+      "id": "2027-01-20_in_carousel",
+      "date": "2027-01-20",
+      "network": "instagram",
+      "media_type": "carousel",
+      "when": "2027-01-20T16:00:00+00:00",
+      "status": "planned",
+      "idea": {
+        "title": "Two differences between a canker sore and a cancer lesion",
+        "hook": "Here are two things worth knowing before you decide to wait it out.",
+        "brief": "The carousel is addressed precisely: slide 1 names the reader as someone who has a sore or patch in their mouth right now and isn't sure what it is. Slide 2 describes the canker sore: round or oval, white or yellow centre, red rim, painful, appears inside the mouth only, and heals on its own in 7 to 14 days. Slide 3 describes the oral cancer lesion: often painless early, irregular or raised edges, may bleed easily, does not heal. Slide 4 gives one instruction: if it's still there at two weeks, get it looked at, and links to oralcheck.org/learn/canker-sore-vs-oral-cancer.",
+        "topic": "canker_vs_cancer",
+        "shape": "for_you_if",
+        "hook_style": "count",
+        "tone": "calm",
+        "pillar": "myth_busting",
+        "media_type": "carousel",
+        "calendar_ref": null,
+        "slug": "two-differences-between-a-canker-sore-and-a-cancer-lesion"
+      },
+      "notes": [
+        "22 Nov 2026: extend(), four posts a week."
+      ]
     },
     {
       "id": "2027-01-18_in_mn11",
-      "date": "2027-01-18",
+      "date": "2027-01-21",
       "network": "instagram",
       "media_type": "reel",
-      "when": "2027-01-18T16:00:00+00:00",
+      "when": "2027-01-21T16:00:00+00:00",
       "status": "approved",
       "idea": {
         "title": "Mouth Notes: worry or wait, five rounds",
@@ -2579,33 +2674,10 @@
       "review_note": "",
       "notes": [
         "21 Nov 2026: Mouth Notes ep. 11.",
-        "23 Nov 2026: approved in the Studio."
+        "23 Nov 2026: approved in the Studio.",
+        "23 Dec 2026: moved from 2027-01-18 to spread the kept illustrated reels, about one a week."
       ],
       "approved_at": "2026-11-23T17:59:54.330957+00:00"
-    },
-    {
-      "id": "2027-01-20_in_carousel",
-      "date": "2027-01-20",
-      "network": "instagram",
-      "media_type": "carousel",
-      "when": "2027-01-20T16:00:00+00:00",
-      "status": "planned",
-      "idea": {
-        "title": "Two differences between a canker sore and a cancer lesion",
-        "hook": "Here are two things worth knowing before you decide to wait it out.",
-        "brief": "The carousel is addressed precisely: slide 1 names the reader as someone who has a sore or patch in their mouth right now and isn't sure what it is. Slide 2 describes the canker sore: round or oval, white or yellow centre, red rim, painful, appears inside the mouth only, and heals on its own in 7 to 14 days. Slide 3 describes the oral cancer lesion: often painless early, irregular or raised edges, may bleed easily, does not heal. Slide 4 gives one instruction: if it's still there at two weeks, get it looked at, and links to oralcheck.org/learn/canker-sore-vs-oral-cancer.",
-        "topic": "canker_vs_cancer",
-        "shape": "for_you_if",
-        "hook_style": "count",
-        "tone": "calm",
-        "pillar": "myth_busting",
-        "media_type": "carousel",
-        "calendar_ref": null,
-        "slug": "two-differences-between-a-canker-sore-and-a-cancer-lesion"
-      },
-      "notes": [
-        "22 Nov 2026: extend(), four posts a week."
-      ]
     },
     {
       "id": "2027-01-21_in_mn12",
@@ -2613,7 +2685,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-21T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: if I can't see it, it isn't there",
         "hook": "Myth: if the mirror shows nothing, there is nothing there.",
@@ -2648,9 +2720,13 @@
       "review_note": "",
       "notes": [
         "21 Nov 2026: Mouth Notes ep. 12.",
-        "23 Nov 2026: approved in the Studio."
+        "23 Nov 2026: approved in the Studio.",
+        "23 Dec 2026: cut. Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over."
       ],
-      "approved_at": "2026-11-23T18:00:02.163096+00:00"
+      "approved_at": "2026-11-23T18:00:02.163096+00:00",
+      "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
     },
     {
       "id": "2027-01-23_in_short",
@@ -2658,7 +2734,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-23T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Checking the sides of your tongue, the most common cancer site",
         "hook": "Stick your tongue out as far as it goes and look to your left.",
@@ -2675,7 +2751,8 @@
       "notes": [
         "22 Nov 2026: extend(), four posts a week. Short reel (about 12 s).",
         "22 Nov 2026: REPLACE before building: repeats the 28 Nov tongue-sides short.",
-        "2 Dec 2026: approved in the Studio."
+        "2 Dec 2026: approved in the Studio.",
+        "23 Dec 2026: cut. Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over."
       ],
       "folder": "2027-01-23_in_short",
       "version": 1,
@@ -2692,52 +2769,10 @@
       "files": [
         "reel.mp4"
       ],
-      "approved_at": "2026-12-02T20:40:57.148545+00:00"
-    },
-    {
-      "id": "2027-01-25_in_mn13",
-      "date": "2027-01-25",
-      "network": "instagram",
-      "media_type": "reel",
-      "when": "2027-01-25T16:00:00+00:00",
-      "status": "approved",
-      "idea": {
-        "title": "Mouth Notes: the HPV vaccine is a virus with nothing inside",
-        "hook": "The HPV vaccine is a virus with nothing inside.",
-        "brief": "Mouth Notes, How it works 06. Blender lane, blender/vlp.py. Source: NCI, Preventing Cervical Cancer: The Development of HPV Vaccines.",
-        "topic": "hpv_vaccine",
-        "shape": "mouth_notes",
-        "hook_style": "statement",
-        "tone": "calm",
-        "pillar": "education",
-        "media_type": "reel",
-        "calendar_ref": null,
-        "slug": "2027-01-25_in_mn13",
-        "series": "Mouth Notes",
-        "scene": "vlp"
-      },
-      "notes": [
-        "22 Nov 2026: extend(), four posts a week.",
-        "22 Nov 2026: built (Blender lane prototype).",
-        "23 Nov 2026: approved in the Studio."
-      ],
-      "folder": "2027-01-25_in_mn13",
-      "version": 1,
-      "uploaded": true,
-      "hook": "The HPV vaccine is a virus with nothing inside.",
-      "caption": "Mouth Notes, how it works: the HPV vaccine is a virus with nothing inside.\n\nA real HPV is a shell of 72 parts wrapped around its DNA. Scientists found that one protein from that shell, called L1, builds the shell by itself when it is made on its own. The copy looks like the virus from the outside but carries no viral DNA, so it cannot infect anyone. Your immune system learns its shape and makes antibodies that fit it, so if real HPV shows up later they are already there. HPV is now the main cause of throat cancers at the back of the mouth.\n\nSource: National Cancer Institute, Preventing Cervical Cancer: The Development of HPV Vaccines. Illustration for education, not to scale.\n\nFree, private risk check: oralcheck.org",
-      "hashtags": [
-        "hpv",
-        "hpvvaccine",
-        "oralcancer",
-        "mouthnotes",
-        "oralcheck"
-      ],
-      "files": [
-        "reel.mp4"
-      ],
-      "review_note": "",
-      "approved_at": "2026-11-23T18:00:09.468892+00:00"
+      "approved_at": "2026-12-02T20:40:57.148545+00:00",
+      "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
     },
     {
       "id": "2027-01-27_in_image",
@@ -2764,12 +2799,58 @@
       ]
     },
     {
-      "id": "2027-01-28_in_mn14",
+      "id": "2027-01-25_in_mn13",
       "date": "2027-01-28",
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-28T16:00:00+00:00",
       "status": "approved",
+      "idea": {
+        "title": "Mouth Notes: the HPV vaccine is a virus with nothing inside",
+        "hook": "The HPV vaccine is a virus with nothing inside.",
+        "brief": "Mouth Notes, How it works 06. Blender lane, blender/vlp.py. Source: NCI, Preventing Cervical Cancer: The Development of HPV Vaccines.",
+        "topic": "hpv_vaccine",
+        "shape": "mouth_notes",
+        "hook_style": "statement",
+        "tone": "calm",
+        "pillar": "education",
+        "media_type": "reel",
+        "calendar_ref": null,
+        "slug": "2027-01-25_in_mn13",
+        "series": "Mouth Notes",
+        "scene": "vlp"
+      },
+      "notes": [
+        "22 Nov 2026: extend(), four posts a week.",
+        "22 Nov 2026: built (Blender lane prototype).",
+        "23 Nov 2026: approved in the Studio.",
+        "23 Dec 2026: moved from 2027-01-25 to spread the kept illustrated reels, about one a week."
+      ],
+      "folder": "2027-01-25_in_mn13",
+      "version": 1,
+      "uploaded": true,
+      "hook": "The HPV vaccine is a virus with nothing inside.",
+      "caption": "Mouth Notes, how it works: the HPV vaccine is a virus with nothing inside.\n\nA real HPV is a shell of 72 parts wrapped around its DNA. Scientists found that one protein from that shell, called L1, builds the shell by itself when it is made on its own. The copy looks like the virus from the outside but carries no viral DNA, so it cannot infect anyone. Your immune system learns its shape and makes antibodies that fit it, so if real HPV shows up later they are already there. HPV is now the main cause of throat cancers at the back of the mouth.\n\nSource: National Cancer Institute, Preventing Cervical Cancer: The Development of HPV Vaccines. Illustration for education, not to scale.\n\nFree, private risk check: oralcheck.org",
+      "hashtags": [
+        "hpv",
+        "hpvvaccine",
+        "oralcancer",
+        "mouthnotes",
+        "oralcheck"
+      ],
+      "files": [
+        "reel.mp4"
+      ],
+      "review_note": "",
+      "approved_at": "2026-11-23T18:00:09.468892+00:00"
+    },
+    {
+      "id": "2027-01-28_in_mn14",
+      "date": "2027-01-28",
+      "network": "instagram",
+      "media_type": "reel",
+      "when": "2027-01-28T16:00:00+00:00",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: your mouth after you quit, the curve",
         "hook": "Quit smoking, and your risk of mouth cancer starts to fall. Here is the curve.",
@@ -2788,7 +2869,8 @@
       "notes": [
         "22 Nov 2026: extend(), four posts a week.",
         "22 Nov 2026: built (Manim lane prototype).",
-        "23 Nov 2026: approved in the Studio."
+        "23 Nov 2026: approved in the Studio.",
+        "23 Dec 2026: cut. Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over."
       ],
       "folder": "2027-01-28_in_mn14",
       "version": 1,
@@ -2806,7 +2888,10 @@
         "reel.mp4"
       ],
       "review_note": "",
-      "approved_at": "2026-11-23T18:00:11.493392+00:00"
+      "approved_at": "2026-11-23T18:00:11.493392+00:00",
+      "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
     },
     {
       "id": "2027-01-30_in_short",
@@ -2814,7 +2899,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-30T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Why a biopsy is the only way to know what a mouth patch is",
         "hook": "A patch looks harmless, so you decide to keep an eye on it.",
@@ -2830,7 +2915,8 @@
       },
       "notes": [
         "22 Nov 2026: extend(), four posts a week. Short reel (about 12 s).",
-        "23 Dec 2026: approved in the Studio."
+        "23 Dec 2026: approved in the Studio.",
+        "23 Dec 2026: cut. Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over."
       ],
       "folder": "2027-01-30_in_short",
       "version": 1,
@@ -2847,7 +2933,10 @@
       "files": [
         "reel.mp4"
       ],
-      "approved_at": "2026-12-23T19:52:14.974903+00:00"
+      "approved_at": "2026-12-23T19:52:14.974903+00:00",
+      "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
     },
     {
       "id": "2027-02-01_in_mn15",
@@ -2855,7 +2944,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-01T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: why does your tongue look furry?",
         "hook": "Stick out your tongue. See a white coat?",
@@ -2875,7 +2964,8 @@
         "22 Nov 2026: extend(), four posts a week.",
         "29 Nov 2026: built in a Claude session (scene furry).",
         "01 Dec 2026: built in a Claude session (scene furry).",
-        "2 Dec 2026: approved in the Studio."
+        "2 Dec 2026: approved in the Studio.",
+        "23 Dec 2026: cut. Replaced by the photoreal white tongue reel (Ian, 23 Dec 2026)."
       ],
       "folder": "2027-02-01_in_mn15",
       "version": 2,
@@ -2892,7 +2982,10 @@
       "files": [
         "reel.mp4"
       ],
-      "approved_at": "2026-12-02T20:40:58.820118+00:00"
+      "approved_at": "2026-12-02T20:40:58.820118+00:00",
+      "cut_reason": "Replaced by the photoreal white tongue reel (Ian, 23 Dec 2026).",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
     },
     {
       "id": "2027-02-03_in_carousel",
@@ -2924,7 +3017,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-04T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: why your tongue has a map",
         "hook": "Does your tongue look like a map?",
@@ -2944,7 +3037,8 @@
         "22 Nov 2026: extend(), four posts a week.",
         "29 Nov 2026: built in a Claude session (scene geo).",
         "01 Dec 2026: built in a Claude session (scene geo).",
-        "16 Dec 2026: approved in the Studio."
+        "16 Dec 2026: approved in the Studio.",
+        "23 Dec 2026: cut. Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over."
       ],
       "folder": "2027-02-04_in_mn16",
       "version": 2,
@@ -2961,7 +3055,56 @@
       "files": [
         "reel.mp4"
       ],
-      "approved_at": "2026-12-16T20:42:08.385859+00:00"
+      "approved_at": "2026-12-16T20:42:08.385859+00:00",
+      "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
+    },
+    {
+      "id": "2027-02-11_in_mn18",
+      "date": "2027-02-04",
+      "network": "instagram",
+      "media_type": "reel",
+      "when": "2027-02-04T16:00:00+00:00",
+      "status": "approved",
+      "idea": {
+        "title": "Mouth Notes: how HPV hides from your immune system",
+        "hook": "You can have HPV and not know.",
+        "brief": "Mouth Notes, season 2. Scene 'hpvhide' in anim.py; sources in the scene file and the caption.",
+        "topic": "hpv_is_common",
+        "shape": "mouth_notes",
+        "hook_style": "statement",
+        "tone": "calm",
+        "pillar": "education",
+        "media_type": "reel",
+        "calendar_ref": null,
+        "slug": "2027-02-11_in_mn18",
+        "series": "Mouth Notes",
+        "scene": "hpvhide"
+      },
+      "notes": [
+        "22 Nov 2026: extend(), four posts a week.",
+        "29 Nov 2026: built in a Claude session (scene hpvhide).",
+        "01 Dec 2026: built in a Claude session (scene hpvhide).",
+        "2 Dec 2026: approved in the Studio.",
+        "23 Dec 2026: moved from 2027-02-11 to spread the kept illustrated reels, about one a week."
+      ],
+      "folder": "2027-02-11_in_mn18",
+      "version": 2,
+      "uploaded": true,
+      "hook": "You can have HPV and not know.",
+      "caption": "Mouth Notes, how it works: how HPV hides.\n\nHPV infects only the cells of a lining and never travels in the blood. It does not burst the cells it infects, so there is little inflammation to raise the alarm, and it can take months for the immune system to notice. Usually it does: 9 in 10 infections clear within two years. When one lasts, it can cause cancer years or even decades later, including at the back of the throat. The vaccine helps because its antibodies catch the virus before it gets inside a cell.\n\nA sore throat, ear pain on one side, or a neck lump that lasts two weeks gets checked.\n\nSources: Stanley, Clinical Microbiology Reviews 2012 (epithelial responses to HPV); CDC, About HPV and Cancers Caused by HPV. Illustration for education, not to scale.\n\nFree, private risk check: oralcheck.org",
+      "hashtags": [
+        "hpv",
+        "immunesystem",
+        "oralcancer",
+        "mouthnotes",
+        "oralcheck"
+      ],
+      "files": [
+        "reel.mp4"
+      ],
+      "approved_at": "2026-12-02T20:41:22.870201+00:00"
     },
     {
       "id": "2027-02-06_in_short",
@@ -2994,7 +3137,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-08T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: how a biopsy is taken, and where the piece goes",
         "hook": "Where does your biopsy actually go?",
@@ -3014,7 +3157,8 @@
         "22 Nov 2026: extend(), four posts a week.",
         "29 Nov 2026: built in a Claude session (scene biopsy).",
         "01 Dec 2026: built in a Claude session (scene biopsy).",
-        "2 Dec 2026: approved in the Studio."
+        "2 Dec 2026: approved in the Studio.",
+        "23 Dec 2026: cut. Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over."
       ],
       "folder": "2027-02-08_in_mn17",
       "version": 2,
@@ -3031,7 +3175,10 @@
       "files": [
         "reel.mp4"
       ],
-      "approved_at": "2026-12-02T20:41:20.871658+00:00"
+      "approved_at": "2026-12-02T20:41:20.871658+00:00",
+      "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
     },
     {
       "id": "2027-02-10_in_image",
@@ -3058,49 +3205,50 @@
       ]
     },
     {
-      "id": "2027-02-11_in_mn18",
+      "id": "2027-02-15_in_mn19",
       "date": "2027-02-11",
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-11T16:00:00+00:00",
       "status": "approved",
       "idea": {
-        "title": "Mouth Notes: how HPV hides from your immune system",
-        "hook": "You can have HPV and not know.",
-        "brief": "Mouth Notes, season 2. Scene 'hpvhide' in anim.py; sources in the scene file and the caption.",
-        "topic": "hpv_is_common",
+        "title": "Mouth Notes: a year of vaping, what is known and what is not",
+        "hook": "Your mouth after a year of vaping.",
+        "brief": "Mouth Notes, season 2. Scene 'vape' in anim.py; sources in the scene file and the caption.",
+        "topic": "tobacco_all_forms",
         "shape": "mouth_notes",
         "hook_style": "statement",
         "tone": "calm",
         "pillar": "education",
         "media_type": "reel",
         "calendar_ref": null,
-        "slug": "2027-02-11_in_mn18",
+        "slug": "2027-02-15_in_mn19",
         "series": "Mouth Notes",
-        "scene": "hpvhide"
+        "scene": "vape"
       },
       "notes": [
         "22 Nov 2026: extend(), four posts a week.",
-        "29 Nov 2026: built in a Claude session (scene hpvhide).",
-        "01 Dec 2026: built in a Claude session (scene hpvhide).",
-        "2 Dec 2026: approved in the Studio."
+        "29 Nov 2026: built in a Claude session (scene vape).",
+        "01 Dec 2026: built in a Claude session (scene vape).",
+        "23 Dec 2026: approved in the Studio.",
+        "23 Dec 2026: moved from 2027-02-15 to spread the kept illustrated reels, about one a week."
       ],
-      "folder": "2027-02-11_in_mn18",
+      "folder": "2027-02-15_in_mn19",
       "version": 2,
       "uploaded": true,
-      "hook": "You can have HPV and not know.",
-      "caption": "Mouth Notes, how it works: how HPV hides.\n\nHPV infects only the cells of a lining and never travels in the blood. It does not burst the cells it infects, so there is little inflammation to raise the alarm, and it can take months for the immune system to notice. Usually it does: 9 in 10 infections clear within two years. When one lasts, it can cause cancer years or even decades later, including at the back of the throat. The vaccine helps because its antibodies catch the virus before it gets inside a cell.\n\nA sore throat, ear pain on one side, or a neck lump that lasts two weeks gets checked.\n\nSources: Stanley, Clinical Microbiology Reviews 2012 (epithelial responses to HPV); CDC, About HPV and Cancers Caused by HPV. Illustration for education, not to scale.\n\nFree, private risk check: oralcheck.org",
+      "hook": "Your mouth after a year of vaping.",
+      "caption": "Mouth Notes, how it works: vaping and your mouth.\n\nKnown: the aerosol is not just water vapor. It can carry nicotine, flavorings, metals such as nickel, tin and lead, and some cancer-causing chemicals. It usually has fewer harmful chemicals than cigarette smoke, which is not the same as none. Studies link vaping to gum inflammation and gum disease, though most are short and small. Nicotine is highly addictive.\n\nNot known yet: the long-term risk, including for mouth cancer.\n\nThe CDC says young people should not vape at all; for adults who smoke, it may only help as a complete swap. Whatever you use, a sore or patch that lasts two weeks gets checked.\n\nSources: CDC, Health Effects of Vaping; Yang et al., systematic review of e-cigarettes and oral health (2020). Illustration for education, not to scale. Real photo used with permission, product name removed.\n\nFree, private risk check: oralcheck.org",
       "hashtags": [
-        "hpv",
-        "immunesystem",
-        "oralcancer",
+        "vaping",
+        "oralhealth",
+        "gumhealth",
         "mouthnotes",
         "oralcheck"
       ],
       "files": [
         "reel.mp4"
       ],
-      "approved_at": "2026-12-02T20:41:22.870201+00:00"
+      "approved_at": "2026-12-23T19:52:22.304117+00:00"
     },
     {
       "id": "2027-02-13_in_short",
@@ -3127,51 +3275,6 @@
         "30 Nov 2026: Ian chose a Valentine's and Super Bowl post for this weekend; idea ready, build once the teams are known (late Jan). Replaced the generated idea 'Gum cancer can look exactly like gum disease'."
       ],
       "hook": "Your Valentine has probably had HPV."
-    },
-    {
-      "id": "2027-02-15_in_mn19",
-      "date": "2027-02-15",
-      "network": "instagram",
-      "media_type": "reel",
-      "when": "2027-02-15T16:00:00+00:00",
-      "status": "approved",
-      "idea": {
-        "title": "Mouth Notes: a year of vaping, what is known and what is not",
-        "hook": "Your mouth after a year of vaping.",
-        "brief": "Mouth Notes, season 2. Scene 'vape' in anim.py; sources in the scene file and the caption.",
-        "topic": "tobacco_all_forms",
-        "shape": "mouth_notes",
-        "hook_style": "statement",
-        "tone": "calm",
-        "pillar": "education",
-        "media_type": "reel",
-        "calendar_ref": null,
-        "slug": "2027-02-15_in_mn19",
-        "series": "Mouth Notes",
-        "scene": "vape"
-      },
-      "notes": [
-        "22 Nov 2026: extend(), four posts a week.",
-        "29 Nov 2026: built in a Claude session (scene vape).",
-        "01 Dec 2026: built in a Claude session (scene vape).",
-        "23 Dec 2026: approved in the Studio."
-      ],
-      "folder": "2027-02-15_in_mn19",
-      "version": 2,
-      "uploaded": true,
-      "hook": "Your mouth after a year of vaping.",
-      "caption": "Mouth Notes, how it works: vaping and your mouth.\n\nKnown: the aerosol is not just water vapor. It can carry nicotine, flavorings, metals such as nickel, tin and lead, and some cancer-causing chemicals. It usually has fewer harmful chemicals than cigarette smoke, which is not the same as none. Studies link vaping to gum inflammation and gum disease, though most are short and small. Nicotine is highly addictive.\n\nNot known yet: the long-term risk, including for mouth cancer.\n\nThe CDC says young people should not vape at all; for adults who smoke, it may only help as a complete swap. Whatever you use, a sore or patch that lasts two weeks gets checked.\n\nSources: CDC, Health Effects of Vaping; Yang et al., systematic review of e-cigarettes and oral health (2020). Illustration for education, not to scale. Real photo used with permission, product name removed.\n\nFree, private risk check: oralcheck.org",
-      "hashtags": [
-        "vaping",
-        "oralhealth",
-        "gumhealth",
-        "mouthnotes",
-        "oralcheck"
-      ],
-      "files": [
-        "reel.mp4"
-      ],
-      "approved_at": "2026-12-23T19:52:22.304117+00:00"
     },
     {
       "id": "2027-02-17_in_carousel",
@@ -3204,7 +3307,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-18T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: how much spit you make, and why dry mouth matters",
         "hook": "How much spit do you make a day?",
@@ -3224,7 +3327,8 @@
         "22 Nov 2026: extend(), four posts a week.",
         "29 Nov 2026: built in a Claude session (scene spit).",
         "30 Nov 2026: built in a Claude session (scene spit).",
-        "23 Dec 2026: approved in the Studio."
+        "23 Dec 2026: approved in the Studio.",
+        "23 Dec 2026: cut. Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over."
       ],
       "folder": "2027-02-18_in_mn20",
       "version": 2,
@@ -3241,7 +3345,59 @@
       "files": [
         "reel.mp4"
       ],
-      "approved_at": "2026-12-23T19:52:24.110547+00:00"
+      "approved_at": "2026-12-23T19:52:24.110547+00:00",
+      "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
+    },
+    {
+      "id": "2027-02-25_in_mn22",
+      "date": "2027-02-18",
+      "network": "instagram",
+      "media_type": "reel",
+      "when": "2027-02-18T16:00:00+00:00",
+      "status": "approved",
+      "idea": {
+        "title": "Mouth Notes: nicotine pouches and your gums",
+        "hook": "Pouch under your lip right now?",
+        "brief": "Remotion reel (pouch_gums_v4_audio.mp4), oralcheck-agent/remotion.",
+        "topic": "nicotine_pouches",
+        "shape": "mouth_notes",
+        "hook_style": "statement",
+        "tone": "calm",
+        "pillar": "education",
+        "media_type": "reel",
+        "calendar_ref": null,
+        "slug": "2027-02-25_in_mn22",
+        "series": "Mouth Notes",
+        "scene": null
+      },
+      "notes": [
+        "22 Nov 2026: extend(), four posts a week.",
+        "02 Dec 2026: built with Remotion in a Claude session.",
+        "02 Dec 2026: built with Remotion in a Claude session.",
+        "02 Dec 2026: built with Remotion in a Claude session.",
+        "02 Dec 2026: built with Remotion in a Claude session.",
+        "02 Dec 2026: built with Remotion in a Claude session.",
+        "23 Dec 2026: approved in the Studio.",
+        "23 Dec 2026: moved from 2027-02-25 to spread the kept illustrated reels, about one a week."
+      ],
+      "folder": "2027-02-25_in_mn22",
+      "version": 5,
+      "uploaded": true,
+      "hook": "Pouch under your lip right now?",
+      "caption": "Mouth Notes: nicotine pouches and your gums.\n\nA nicotine pouch sits in one spot, between your lip and your gum. A 2024 systematic review of the research found changes in the lining where the pouch sits were common among users. In one study, about half of users reported mouth lesions and more than a third a sore mouth; dry mouth and blisters on the gums were reported too. Pouches are new, so their long-term effects on the mouth, cancer included, are not known yet, and the researchers call it a concern.\n\nIf you use them, check the spot where the pouch sits. A sore or patch that lasts two weeks gets looked at.\n\nSource: What is the impact of nicotine pouches on oral health: a systematic review, BMC Oral Health 2024. Illustration for education, not to scale.\n\nFree, private risk check: oralcheck.org",
+      "hashtags": [
+        "nicotinepouches",
+        "nicotine",
+        "oralhealth",
+        "mouthnotes",
+        "oralcheck"
+      ],
+      "files": [
+        "reel.mp4"
+      ],
+      "approved_at": "2026-12-23T19:52:36.092290+00:00"
     },
     {
       "id": "2027-02-20_in_short",
@@ -3273,7 +3429,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-22T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: smoking and drinking, more than adding up",
         "hook": "Smoking plus drinking: guess the number.",
@@ -3293,7 +3449,8 @@
         "22 Nov 2026: extend(), four posts a week.",
         "29 Nov 2026: built in a Claude session (scene mult).",
         "30 Nov 2026: built in a Claude session (scene mult).",
-        "23 Dec 2026: approved in the Studio."
+        "23 Dec 2026: approved in the Studio.",
+        "23 Dec 2026: cut. Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over."
       ],
       "folder": "2027-02-22_in_mn21",
       "version": 2,
@@ -3310,7 +3467,10 @@
       "files": [
         "reel.mp4"
       ],
-      "approved_at": "2026-12-23T19:52:33.897239+00:00"
+      "approved_at": "2026-12-23T19:52:33.897239+00:00",
+      "cut_reason": "Ian, 23 Dec 2026: keep only the best illustrated reels and stop making more; photoreal reels take over.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-23T23:52:59.545653-05:00"
     },
     {
       "id": "2027-02-24_in_image",
@@ -3335,54 +3495,6 @@
       "notes": [
         "22 Nov 2026: extend(), four posts a week."
       ]
-    },
-    {
-      "id": "2027-02-25_in_mn22",
-      "date": "2027-02-25",
-      "network": "instagram",
-      "media_type": "reel",
-      "when": "2027-02-25T16:00:00+00:00",
-      "status": "approved",
-      "idea": {
-        "title": "Mouth Notes: nicotine pouches and your gums",
-        "hook": "Pouch under your lip right now?",
-        "brief": "Remotion reel (pouch_gums_v4_audio.mp4), oralcheck-agent/remotion.",
-        "topic": "nicotine_pouches",
-        "shape": "mouth_notes",
-        "hook_style": "statement",
-        "tone": "calm",
-        "pillar": "education",
-        "media_type": "reel",
-        "calendar_ref": null,
-        "slug": "2027-02-25_in_mn22",
-        "series": "Mouth Notes",
-        "scene": null
-      },
-      "notes": [
-        "22 Nov 2026: extend(), four posts a week.",
-        "02 Dec 2026: built with Remotion in a Claude session.",
-        "02 Dec 2026: built with Remotion in a Claude session.",
-        "02 Dec 2026: built with Remotion in a Claude session.",
-        "02 Dec 2026: built with Remotion in a Claude session.",
-        "02 Dec 2026: built with Remotion in a Claude session.",
-        "23 Dec 2026: approved in the Studio."
-      ],
-      "folder": "2027-02-25_in_mn22",
-      "version": 5,
-      "uploaded": true,
-      "hook": "Pouch under your lip right now?",
-      "caption": "Mouth Notes: nicotine pouches and your gums.\n\nA nicotine pouch sits in one spot, between your lip and your gum. A 2024 systematic review of the research found changes in the lining where the pouch sits were common among users. In one study, about half of users reported mouth lesions and more than a third a sore mouth; dry mouth and blisters on the gums were reported too. Pouches are new, so their long-term effects on the mouth, cancer included, are not known yet, and the researchers call it a concern.\n\nIf you use them, check the spot where the pouch sits. A sore or patch that lasts two weeks gets looked at.\n\nSource: What is the impact of nicotine pouches on oral health: a systematic review, BMC Oral Health 2024. Illustration for education, not to scale.\n\nFree, private risk check: oralcheck.org",
-      "hashtags": [
-        "nicotinepouches",
-        "nicotine",
-        "oralhealth",
-        "mouthnotes",
-        "oralcheck"
-      ],
-      "files": [
-        "reel.mp4"
-      ],
-      "approved_at": "2026-12-23T19:52:36.092290+00:00"
     },
     {
       "id": "2027-02-27_in_short",

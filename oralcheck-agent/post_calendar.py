@@ -496,7 +496,7 @@ def _send(e: dict) -> str:
     if kind in ("reel", "animated"):
         import telegram_review as T
         url = M.release_url(REPO, RELEASE, f"{e['id']}__{files[0]}")
-        return M.post_reel(url, caption, cover=T._extract_cover_frame(folder / files[0]))
+        return M.post_reel(url, caption, cover=T._extract_cover_frame(folder / files[0]), ai=bool(e.get("ai_label")))
     if kind == "carousel":
         return M.post_carousel([folder / f for f in files], caption)
     return M.post_image(folder / files[0], caption)

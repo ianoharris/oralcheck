@@ -47,7 +47,23 @@ const SECURITY_HEADERS = [
   { key: "Content-Security-Policy", value: CSP },
 ];
 
+// Short links for places where the full address shows, like the Instagram bio
+// (Ian, 23 Dec 2026: the tagged link was ugly). The visitor lands on a tagged
+// address, so Google Analytics still records the source. Temporary on purpose:
+// a permanent redirect is cached by browsers and could never be changed.
+const SHORT_LINKS = [
+  { path: "/ig", source: "instagram", campaign: "bio" },
+  { path: "/li", source: "linkedin", campaign: "bio" },
+];
+
 const nextConfig: NextConfig = {
+  async redirects() {
+    return SHORT_LINKS.map((l) => ({
+      source: l.path,
+      destination: `/?utm_source=${l.source}&utm_medium=social&utm_campaign=${l.campaign}`,
+      permanent: false,
+    }));
+  },
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },

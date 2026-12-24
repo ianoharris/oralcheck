@@ -71,6 +71,9 @@ diagrams, and do not let it drift into changelog prose: it is a guide, not a log
   and distant. It is not AJCC Stage I through IV, and copy must not present it
   as such. Say "while still localized" and "once it has spread to distant
   sites", or name the summary stage.
+- **Every reel explores a new angle, and new reels are photoreal, not
+  illustrated** (Ian, 23 Dec 2026). The full rules are at the top of
+  `oralcheck-agent/anim/STYLE.md`; read them before pitching or building one.
 - **OralCheck is not a UW-Madison project.** Ian is a UW-Madison undergraduate,
   but the university does not sponsor, endorse, or review it, and its name and
   marks must not appear on anything. Correct that assumption whenever it appears,

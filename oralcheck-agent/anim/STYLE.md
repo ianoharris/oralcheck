@@ -6,6 +6,27 @@ immersive if not very accurate, doubled his average reel views) and that reels
 drive site traffic. Two samples set the style: `gauze.html` (2D) and
 `zoom.html` (3D). `anim.py` voices, renders and mixes them.
 
+## Rules from Ian, 23 Dec 2026 (these win over anything below)
+
+- **No more illustrated reels.** The drawn plates and flat animations are
+  retired for new work. New reels are photoreal (`photoreal/kit.py`): our own
+  Blender blueprint for the anatomy, an image model for the look, Kling only
+  where something has to transform, free camera moves for the rest.
+- **Every reel needs a new angle**, something different to explore. Not a
+  re-skin of a posted topic. Read what has been posted first and say, in one
+  line, what this one shows that no earlier one did. If you cannot, pick
+  another idea. Vary the picture too: a different place, scale or event.
+- **More engaging, a touch more clickbait, never false.** The hook opens a
+  question people need answered ("There's one white spot you can't scrape
+  off"), the video answers it, and the source supports it as worded.
+- **Something happens on every line.** The picture acts out the words.
+- **Real sound effects** (`~/oralcheck-sfx`, public domain), under the voice.
+- **End on the tap:** our Instagram page, a tap on the link, the site opening.
+- **Label it.** "AI illustration", small, top left corner, and Meta's own AI
+  label (`ai_label` in the calendar).
+- **Cost:** about $4 of fal a reel at most unless Ian says otherwise. Log every
+  call in `photoreal/spend.log`.
+
 ## Ideas first
 
 An animation is only as good as its question. Before building one:

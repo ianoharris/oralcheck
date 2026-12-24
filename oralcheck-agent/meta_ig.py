@@ -177,8 +177,12 @@ def post_carousel(paths: list[Path], caption: str) -> str:
     return publish_container(box)
 
 
-def post_reel(video_url: str, caption: str, cover: Path | None = None) -> str:
+def post_reel(video_url: str, caption: str, cover: Path | None = None, ai: bool = False) -> str:
+    """ai=True asks Meta for its AI label (is_ai_generated, in the API since 22 June 2026). Realistic AI video must carry
+    it, and it can only be set when posting. If Meta refuses the setting the post fails rather than going out unlabelled."""
     params = {"media_type": "REELS", "video_url": video_url, "caption": caption, "share_to_feed": "true"}
+    if ai:
+        params["is_ai_generated"] = "true"
     if cover:
         try:
             params["cover_url"] = host_image(cover)
