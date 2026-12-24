@@ -1937,7 +1937,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2026-12-24T16:00:00+00:00",
-      "status": "approved",
+      "status": "posted",
       "idea": {
         "title": "First sip: what one sip of liquor starts in your mouth",
         "hook": "This starts after one sip of liquor.",
@@ -1966,7 +1966,9 @@
         "24 Dec 2026: built, photoreal/first_sip.py.",
         "24 Dec 2026: Ian approved it (12:25am ET) for 'tomorrow morning': moved from 31 Dec to Thu 24 Dec, 10am CT."
       ],
-      "approved_at": "2026-12-24T00:26:36.981330-05:00"
+      "approved_at": "2026-12-24T00:26:36.981330-05:00",
+      "ig_media_id": "18097020221215431",
+      "posted_at": "2026-12-24T16:02:59.365890+00:00"
     },
     {
       "id": "2026-12-26_in_short",
