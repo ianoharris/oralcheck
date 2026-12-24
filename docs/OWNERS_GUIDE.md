@@ -723,6 +723,10 @@ something changes; everything else is camera moves made on the laptop. About $4 
 reel. They say "AI illustration" on screen and carry Instagram's own AI label,
 which Meta requires for realistic AI video. They are illustrations, not real
 cases, and unless the caption says otherwise no clinician has reviewed them.
+The first one, First sip (24 December), became the most viewed reel within
+seven hours: 1,305 views against a usual 143, and 27% of people skipped it
+where 76% is usual. It drew almost no comments or link taps, so views are not
+yet visitors. The phone at the end is our own 3D model at iPhone size.
 
 **The bio link is `oralcheck.org/ig`.** It forwards to the home page with tags
 Google Analytics reads, so those visits still count as Instagram.

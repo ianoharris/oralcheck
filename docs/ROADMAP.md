@@ -70,17 +70,26 @@ Update both together. See `AGENTS.md`.
       Alzheimer's and gum bacteria, blood pressure pills and dry mouth (both
       "good"), Cleveland's secret yacht surgery ("solid"), Grant's peach ("fine").
       Passed: Michael Douglas. The
-      Ozempic sources are checked and the script is drafted
-      (`oralcheck-agent/photoreal/ozempic_script.md`), under $4 to make.
-      Ian approved the script on 24 Dec and it is **built** (39 seconds, about
-      $3.74 of fal with one redo), in the calendar for Thu 31 Dec 10am Central. **Blocked on Ian:**
-      watch and approve it. Redone on 24 Dec at his request: real brushing, and a 3D
-      iPhone-size phone for the ending (reusable, free). It is the first reel with George, the older British
-      voice he picked for now; find a better one for the next. "Ozempic" is spelled out for the voice in IPA so the
-      stress lands on ZEM (`SAY` in `photoreal/kit.py`); add other words there.
+      Ozempic reel is **approved for Thu 31 Dec 10am Central** (39 seconds,
+      about $3.73 of fal, script `oralcheck-agent/photoreal/ozempic_script.md`,
+      real brushing, 3D iPhone-size phone ending, voice George). White tongue
+      (Sat 26 Dec) was re-rendered with the same phone. **Next to make:** the
+      radioactive water script. **Blocked on Ian:** pick a British voice from the
+      documentary-style samples sent 24 Dec (ElevenLabs v4: George, Daniel,
+      calmer George). He found the first George a little robotic and flat.
       Earlier unpicked ideas:
       HPV hiding in the tonsils, a new mouth every two weeks, under a nicotine
       pouch, the molar dive.
+
+- [x] **First sip posted Thu 24 Dec, 10:02am Central: our most viewed reel.**
+      At about 6.5 hours: 1,305 views (the other reels' median is 143, the old
+      best 1,100), 8.5 s average watch (median 4.3) and a 27% skip rate (median
+      76%, old best 53.8%). It got 0 comments, 0 saves, 1 share and 6 likes, and
+      the account that day had 9 profile visits, 1 link tap and no new followers.
+      So the opening works and the ask does not yet. One post, so check it
+      against white tongue and Ozempic. It went out with the old "Happy New
+      Year" caption: the edit was made in the calendar while the poster read the
+      uploaded manifest. Fixed the same day (`_current` in `post_calendar.py`).
 
 - [ ] **Myth-buster series (Ian, 24 Dec 2026).** Short clips from misinformation
       reels (Cultivate Elevate and similar holistic accounts), answered with the

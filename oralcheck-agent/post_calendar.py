@@ -408,6 +408,12 @@ def upload_approved() -> int:
     return n
 
 
+def _current(e: dict, manifest: dict) -> dict:
+    """The manifest with the calendar's caption and hashtags, which are the ones edited last. On 24 Dec 2026 First sip
+    went out with its old New Year caption because the edit was made here and the poster read the manifest."""
+    return {**manifest, **{k: e[k] for k in ("caption", "hashtags") if e.get(k)}}
+
+
 def _ensure_media(e: dict) -> Path:
     """The post's folder, downloading it from the release when absent (CI)."""
     folder = CAL_DIR / (e.get("folder") or e["id"])
@@ -447,7 +453,7 @@ def drip(now: datetime | None = None, dry_run: bool = False) -> list[str]:
         # release and the whole run died, so nothing was scheduled at all.
         try:
             folder = _ensure_media(e)
-            manifest = json.loads((folder / "manifest.json").read_text())
+            manifest = _current(e, json.loads((folder / "manifest.json").read_text()))
             media = [folder / f for f in manifest["files"] if f != "preview.jpg"]
             gid = T.post_via_publora(manifest, media, when=when, networks=[e["network"]])
         except Exception as exc:  # noqa: BLE001
@@ -489,7 +495,7 @@ def _send(e: dict) -> str:
     """Publish one calendar post to Instagram. Returns the Instagram media id."""
     import meta_ig as M
     folder = _ensure_media(e)
-    manifest = json.loads((folder / "manifest.json").read_text())
+    manifest = _current(e, json.loads((folder / "manifest.json").read_text()))
     files = [f for f in manifest["files"] if f != "preview.jpg"]
     caption = M.full_caption(manifest)
     kind = e["media_type"]
