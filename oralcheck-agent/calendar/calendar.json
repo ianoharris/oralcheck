@@ -2329,7 +2329,7 @@
         "brief": "Photoreal reel, oralcheck-agent/photoreal/radium.py"
       },
       "folder": "2027-01-02_in_radium",
-      "version": 1,
+      "version": 2,
       "uploaded": false,
       "hook": "This water cost a man his jaw.",
       "caption": "This water cost a man his jaw.\n\nRadithor was radium dissolved in water, sold in the 1920s for a dollar a bottle. Eben Byers started it on a doctor\u2019s suggestion and drank roughly 1,000 to 1,500 bottles. The body handles radium like calcium and stores it in bone. He lost his teeth and most of his jaw, and died in 1932.\n\nThe jug in last September\u2019s viral video is not the same product. Old jugs like it mostly give off radon gas, while Radithor had radium dissolved in it, a far bigger dose. What hasn\u2019t changed is the promise: \u201charmless.\u201d\n\nRadiation does treat cancer, when it is measured, aimed and given by specialists.\n\nA loose tooth in an adult is usually gum disease, and it can also be a sign of mouth cancer. Either way, have a dentist look.\n\nWhat\u2019s the worst health advice you\u2019ve ever been given?\n\nSources: Oak Ridge Associated Universities, Museum of Radiation and Radioactivity; Macklis, JAMA 1990;264:614; American Cancer Society, Signs and Symptoms of Oral Cavity Cancer. The glow is for effect. Jaw model: Z-Anatomy, CC BY-SA 4.0.\n\nFree, private, two-minute risk check: link in our bio, or oralcheck.org\n\nAI illustration for education, not a real case, and not reviewed by a clinician.",
@@ -2346,6 +2346,7 @@
       "ai_label": true,
       "pin_comment": "I\u2019ll go first: \u201cjust put aspirin on the tooth.\u201d What\u2019s yours?",
       "notes": [
+        "25 Dec 2026: built, photoreal/radium.py.",
         "25 Dec 2026: built, photoreal/radium.py."
       ]
     },

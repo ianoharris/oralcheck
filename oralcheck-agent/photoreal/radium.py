@@ -108,7 +108,7 @@ def sound(put, S_, D):
     end = S_["end"] + D["end"]; g = np.random.default_rng(5)
     for j in range(int(end / 3.4) + 1): put(sfx("under", 4.0, .5, hi=220), j * 3.4, .09)
     put(sfx("deep"), S_["hook"] + .05, .34); put(ping(1500), S_["hook"] + .02, .12); put(sfx("wet2", None, .7), S_["hook"] + 1.1, .16); put(tone(52, 1.2, 3), S_["hook"] + 1.78, .5)
-    put(sfx("stream", 2.4, 1.2, lo=900), S_["what"] + .5, .14); put(sfx("wet", None, .8), S_["what"] + 1.7, .20); put(sfx("cork"), S_["what"] + 3.75, .30)
+    put(sfx("stream", 2.4, 1.2, lo=900), S_["what"] + .5, .06); put(sfx("wet", None, .8), S_["what"] + 1.3, .09); put(sfx("cork"), S_["what"] + 3.75, .30)
     for i, w in enumerate(WHEN):
         if i < 10 or (i < 1400 and i % (3 if i < 90 else 31) == 0): put(ping(1500 + 900 * g.random(), .3), S_["byers"] + w + .10, .16 if i < 10 else .07)
     put(sfx("rise", 2.2, .9), S_["byers"] + 5.8, .20); put(tone(48, 1.4, 3), S_["byers"] + 7.7, .55)
