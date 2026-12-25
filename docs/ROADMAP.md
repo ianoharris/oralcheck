@@ -76,7 +76,7 @@ Update both together. See `AGENTS.md`.
       (Sat 26 Dec) was re-rendered with the same phone. British voice: Ian
       picked **Daniel** (ElevenLabs v4, documentary calm) on 24 Dec. Ozempic
       keeps the first George, at his call. **Radioactive water** (script
-      approved 25 Dec, also the first myth-buster) is being finished: about $2.85 of fal,
+      approved 25 Dec, also the first myth-buster) is built: about $2.85 of fal,
       1,400 bottles, a jaw that loses its teeth and a lead coffin moving in
       Blender, Daniel's voice, the new captions. For Sat 2 Jan 10am Central.
       **Blocked on Ian:** watch it and approve it.

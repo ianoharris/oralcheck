@@ -131,13 +131,15 @@ if SHOT == "rows":                                                 # "In 1927 ..
     def pose(t):
         for (o, q), s in zip(objs, W_): k = min(max((t - s) / .16, 0), 1); o.hide_render = q.hide_render = t < s; o.location.z = 46 * (1 - k) ** 2; q.location.z = -o.location.z
         u, v = ez(t / 6), ez((t - 5.7) / 2.5); drift = 10 * math.sin(t * .5)
-        aim(c, (-70 + 70 * u + drift, -330 - 130 * u - 620 * v, 95 + 60 * u + 780 * v), (18 * u * (1 - v), 0 + 60 * u + 420 * v, 122 - 8 * u + 300 * v))
+        aim(c, (-70 + 70 * u + drift, -330 - 130 * u - 620 * v, 95 + 60 * u + 780 * v), (18 * u * (1 - v), 0 + 60 * u + 420 * v, 90 - 2 * u + 330 * v))
     shoot(270, pose, "JPG")
 
 if SHOT == "loose":                                                # "And if a tooth ever loosens for no clear reason": one tooth rocks in its socket, close up
     bone, T = jaw(); sc.eevee.taa_render_samples = 16; sc.eevee.use_raytracing = False; world((.004, .005, .006)); hero = next(o for o in T if "first premolar.r" in o.name); p = hero.location.copy()
-    area((-170, -120, 150), 9.5e5, 60, (1, .93, .84)); area((160, -40, 60), 5e5, 60, (.20, .85, .90)); area((0, 190, 130), 4e5, 100); c = camera(70); base = max(v.co.z for v in hero.data.vertices)
+    area((-170, -120, 150), 9.5e5, 60, (1, .93, .84)); area((160, -40, 60), 5e5, 60, (.20, .85, .90)); area((0, 190, 130), 4e5, 100); c = camera(70); from mathutils import Matrix
+    near = lambda n: next(o for o in T if n in o.name).location; run = (near("second premolar.r") - near("canine.r")).normalized(); out = run.cross(Vector((0, 0, 1))).normalized(); out = out if out.dot(Vector((p.x, p.y + 20, 0))) > 0 else -out
+    LEAN = 1 if (Matrix.Rotation(.1, 3, run) @ Vector((0, 0, 1))).dot(out) < 0 else -1; tip = min((v.co for v in hero.data.vertices), key=lambda q: q.z).copy()      # it rocks along the arch on its root tip and leans only inward: the root lies just under the outer bone
     def pose(t):
-        w = ez((t - .5) / .4) * (1 - ez((t - 2.7) / .5)); r = Vector((math.radians(7) * math.sin(t * 9) * w, math.radians(9) * math.sin(t * 7.3) * w, 0)); hero.rotation_euler = r; hero.location = p + Vector((math.sin(r.y) * 9, -math.sin(r.x) * 9, 1.2 * w))      # it pivots near the root tip
+        w = ez((t - .5) / .4) * (1 - ez((t - 2.7) / .5)); m = Matrix.Rotation(math.radians(5.5) * math.sin(t * 8) * w, 3, out) @ Matrix.Rotation(math.radians(3) * (1 + math.sin(t * 6)) * .5 * w * LEAN, 3, run); hero.rotation_euler = m.to_euler(); hero.location = p + tip - m @ tip - out * .5 * w
         an = math.radians(-52 + 9 * t); d = 210 - 16 * t; aim(c, (p.x + d * math.sin(an), p.y - d * math.cos(an), p.z + 92 - 6 * t), (p.x, p.y, p.z + 16))
     shoot(130, pose, "JPG", 2)      # every other frame: the edit blends them

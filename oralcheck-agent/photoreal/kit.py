@@ -90,7 +90,7 @@ def phone(bg, t, tap1, tap2, end):
     if n > 36: ph = ph.transform((W, HT), Image.PERSPECTIVE, _persp(quad, q_(max(36, round(n / 3) * 3))), Image.BICUBIC)      # nudge the nearest drawn frame onto this one
     ph = np.asarray(ph).astype(np.float32); al = ph[..., 3:] / 255
     im = np.asarray(bg.filter(ImageFilter.GaussianBlur(14))).astype(np.float32) * (1 - .78 * ease(t / .4)); im = im * (1 - al) + ph[..., :3] * al
-    g = np.asarray(_lay(_glass(), quad)).astype(np.float32)[..., None] / 255; im = im + (np.asarray(_lay(s, quad)).astype(np.float32) * .97 - 8) .clip(0) * g      # lit pixels add to the reflections on the glass
+    g = np.asarray(_lay(_glass(), quad)).astype(np.float32)[..., None] / 255; im = im * (1 - .7 * g) + (np.asarray(_lay(s, quad)).astype(np.float32) * .97 - 8) .clip(0) * g      # lit pixels add to the reflections on the glass
     return Image.fromarray(im.clip(0, 255).astype(np.uint8))
 
 # Words the voice gets wrong, in IPA. Ian, 24 Dec 2026: "Ozempic" is o-ZEM-pik, stress on ZEM.

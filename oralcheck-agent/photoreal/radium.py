@@ -17,7 +17,7 @@ import json, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from kit import BRAND, CORAL, FPS, HT, INK, O, SANS, SERIF, TEAL, W, _filt, cam, clip, ease, phone, render, seq, sfr, sfx, slow, split_take, still, tone, SR
-LINES = [(k, l, {"get": TEAL, "looked": TEAL, "at": TEAL, "loosens": CORAL} if k == "check" else {w: TEAL for w in ks} if k == "end" else ks) for k, l, ks in LINES]
+LINES = [(k, l, {"get": TEAL, "looked": TEAL, "at": TEAL, "loosens": CORAL} if k == "check" else {w: CORAL if w == "worst" else TEAL for w in ks} if k == "end" else ks) for k, l, ks in LINES]
 IM = {n: still("radium_" + n) for n in ("hook", "bottle", "bone", "jug")}; V = {n: clip(f"radium_{n}_k.mp4") for n in ("hook", "bottle", "bone")}; S = {n: seq("radium_" + n) for n in ("jaw", "coffin", "rows", "loose")}
 def mix(a, b, w): return Image.blend(a, b, float(min(max(w, 0), 1)))
 def glowdot(lay, x, y, r, c, a): ImageDraw.Draw(lay).ellipse((x - r, y - r, x + r, y + r), fill=(*c, int(255 * a)))
@@ -54,7 +54,8 @@ def card(quote, who, t, times, mark):
         for i, w in row:
             q = ease((t - times[i] + .05) / .16); wd = F.getlength(w)
             if mark in w.lower() and q > 0: h = ease((t - times[i] - .25) / .35); d.rectangle((x - 8, y + 12, x - 8 + (wd + 16) * h, y + 96), fill=(*CORAL, 175))
-            d.text((x, y), w, font=F, fill=(36, 28, 24, int(255 * q))); x += wd + F.getlength(" ")
+            if q > 0: d.text((x, y), w, font=F, fill=tuple(int(p + (i_ - p) * q) for p, i_ in zip((221, 209, 183), (36, 28, 24))))
+            x += wd + F.getlength(" ")
     d.text((48, 262), who, font=SANS(36), fill=(92, 78, 64)); im.putalpha(m); return im
 Q1, Q2 = "\u201cHarmless in every respect.\u201d", "\u201cPerfectly harmless.\u201d"; W1, W2 = "The maker of Radithor, 1920s", "An influencer, September 2026"
 def lay_card(im, c, cy, ang, a, s=1.0):
@@ -72,13 +73,14 @@ WHEN = np.array([when(i) for i in range(1400)]); TAP1, TAP2 = 4.45, 5.45
 T1 = [1.24, 1.94, 2.38, 2.82]; T2 = [4.54, 5.30]                        # when the quoted words are said
 def scene(k, t, L):
     u = t / L
-    if k == "hook": return cam(slow(V[k], t), 1.14 + .12 * ease(u), .5, .66)
+    if k == "hook": return cam(slow(V[k], t), 1.10 + .07 * ease(u), .5, .70)
     if k == "what":
         if t < 3.75: return cam(slow(V["bottle"], t * 2.7 / 3.75), 1.14 + .19 * ease(t / 3.75), .5, .76)
         q = t - 3.75; return cam(slow(V["bottle"], 2.7 + q * .15), 2.75 - .30 * ease(q / 1.7), .47 + .05 * q, .78)      # cut in on the label for the price
     if k == "byers":
         im = sfr(S["rows"], t); n = int((WHEN <= t).sum())
-        if t > 5.9: a = ease((t - 5.9) / .25); d = Image.new("RGBA", (W, 260)); ImageDraw.Draw(d).text((W // 2, 130), f"{n:,}", font=SERIF(210), fill=(*CORAL, int(255 * a)), anchor="mm"); s = d.getchannel("A").filter(ImageFilter.GaussianBlur(18)); im.paste((0, 0, 0), (0, 500), s); im.paste(d, (0, 500), d)
+        if t > 5.9:
+            a = ease((t - 5.9) / .25); im = Image.fromarray((np.asarray(im) * (1 - .72 * a * np.clip((900 - np.arange(HT)) / 260, 0, 1))[:, None, None]).astype(np.uint8)); d = Image.new("RGBA", (W, 330)); ImageDraw.Draw(d).text((W // 2, 280), "bottles", font=SERIF(84), fill=(*INK, int(255 * a)), anchor="mm"); ImageDraw.Draw(d).text((W // 2, 130), f"{n:,}", font=SERIF(210), fill=(*CORAL, int(255 * a)), anchor="mm"); s = d.getchannel("A").filter(ImageFilter.GaussianBlur(18)); im.paste((0, 0, 0), (0, 500), s); im.paste(d, (0, 500), d)
         return im
     if k == "bone":
         if t < 1.5: z = 1.26 * (9 ** (ease(t / 1.5) ** 1.6)); a = cam(IM["hook"], z, .5 + .265 * ease(t / .9), .66 + .035 * ease(t / .9))      # into the jaw
@@ -99,7 +101,7 @@ def scene(k, t, L):
         if q > 0: d = Image.new("RGBA", (W, HT)); r = 300 - 90 * q; cx, cy = RING; ImageDraw.Draw(d).ellipse((cx - r, cy - r, cx + r, cy + r), outline=(*TEAL, int(255 * q)), width=9); im = add(im, d, 16)
         return im
     return phone(cam(slow(V["hook"], 2.9), 1.2, .5, .66), t, TAP1, TAP2, L)
-RING = (540, 1060)
+RING = (545, 1340)
 def ping(f, d=.5): return tone(f, d, 14) * .6 + tone(f * 2.71, d, 22) * .35 + tone(f * 5.1, d, 40) * .2          # glass
 def click(seed): g = np.random.default_rng(seed); y = g.normal(0, 1, int(.006 * SR)) * np.exp(-np.arange(int(.006 * SR)) / 60); return (y / np.abs(y).max()).astype(np.float32)
 def sound(put, S_, D):
@@ -114,9 +116,9 @@ def sound(put, S_, D):
     for l in LAND[::2]: put(ping(2600 + 900 * g.random(), .12), S_["bone"] + 1.15 + l, .05)
     for a in np.sort(g.uniform(4.6, D["bone"], 34)): put(click(int(a * 999)), S_["bone"] + a, .5); 
     for a in (4.9, 5.6, 6.3, 6.9): put(sfx("swish", .3, 1.4), S_["bone"] + a, .10)
-    for i in range(14): put(tone(620 + 260 * g.random(), .09, 60) + .5 * tone(1900 + 500 * g.random(), .05, 110), S_["teeth"] + .28 + i * .11 + .85, .20)
+    for i in range(14): put(tone(620 + 260 * g.random(), .09, 60) + .5 * tone(1900 + 500 * g.random(), .09, 110), S_["teeth"] + .28 + i * .11 + .85, .20)
     put(sfx("scrape2", None, .5, hi=1800), S_["teeth"] + 2.1, .16); put(sfx("deep", None, .7), S_["teeth"] + 2.2, .30)
-    put(sfx("scrape", None, .55, hi=2400), S_["lead"] + .1, .30); put(tone(44, 1.3, 4) + .4 * tone(97, .6, 9), S_["lead"] + 2.25, .95)
+    put(sfx("scrape", None, .55, hi=2400), S_["lead"] + .1, .30); put(tone(44, 1.3, 4) + .4 * tone(97, 1.3, 9), S_["lead"] + 2.25, .95)
     put(sfx("swish2"), S_["maker"] + .7, .24); put(sfx("sweep", .5, 1.4, lo=1200), S_["maker"] + 1.5, .12)
     k = 0.0
     while k < D["jug"]: put(click(int(k * 1e4)), S_["jug"] + k, .55); k += g.exponential(.5 if k < 1.6 else .075 if k < 4.0 else .16)
@@ -129,4 +131,4 @@ if __name__ == "__main__":
         D = dict(hook=2.89, what=5.5, byers=8.89, bone=7.61, teeth=4.15, lead=2.47, maker=3.87, jug=6.59, before=1.58, check=4.24, end=6.9); out = sys.argv[-1]
         for a in sys.argv[2:-1]: k, t = a.split("@"); scene(k, float(t), D[k]).resize((360, 640)).save(f"{out}/{k}_{float(t):05.2f}.jpg")
     else:
-        split_take("radium", LINES, "radium_daniel_draft", CUES); render("radium", LINES, scene, sound, {"end": 6.7}, plain=("end",), voice="Daniel", mute={"maker": 6, "jug": 12})
+        split_take("radium", LINES, "radium_daniel_draft", CUES); render("radium", LINES, scene, sound, {"end": 6.7}, plain=("end", "byers", "teeth", "lead", "maker", "jug", "before"), voice="Daniel", mute={"byers": 16, "maker": 6, "jug": 12})
