@@ -1,0 +1,15 @@
+#!/bin/bash
+# Paid pictures for the radioactive water reel, a step at a time: radium_make.sh hook|rest|clips
+cd "$(dirname "$0")/.." || exit 1; O=photoreal/out; G="python3.11 photoreal/gen.py"
+L="Photoreal macro photograph, 9:16, pure black background, soft studio light, sharp focus, no people, no hands, no face. Leave the top third empty and black."
+case "$1" in
+hook) $G still radium_hook gpt "Turn this 3D blueprint into a real photograph. Keep the camera, the bottle's position and the jawbone's exact shape, teeth and position. The bottle is a small 1920s clear glass medicine bottle with slightly wavy old glass, tiny bubbles and a worn cork, three quarters full of clear water that gives off a faint deep teal glow. Its aged cream paper label reads only RADITHOR in plain black 1920s letterpress capitals. Behind it stands a real dry human lower jawbone, aged ivory bone with fine pores and cracks, natural teeth, slightly out of focus, lit on its inner side by the teal glow. Black reflective table. $L" $O/radium_hook_clay.png ;;
+rest)
+  $G still radium_bottle gpt "The same bottle alone, no jawbone: same glass, cork, water with faint teal glow and same RADITHOR label. Seen straight on from the front at bottle height, whole bottle centred, standing on nothing, plain pure black background, no table, no reflection, no shadow. $L" $O/radium_hook.png &
+  $G still radium_bone gpt "Extreme close view inside this jawbone: the open honeycomb of living spongy bone, a landscape of rounded ivory struts and arches with deep black gaps, receding into the dark. A few dozen tiny specks of metal salt are embedded in the surface of the struts, each a pinpoint of coral orange light. Depth of field, faint teal rim light. $L" $O/radium_hook.png &
+  $G still radium_jug gpt "A 1920s glazed stoneware water crock, cream coloured with a small metal tap near the bottom and a lid, standing on a black table, old and worn, no writing. Next to it on the right, leaning toward the camera, a vintage yellow Geiger counter box with one large round dial. The dial is a clean cream face with short black tick marks along the top arc, no numbers, no letters and no needle. Same light and mood as this picture. $L" $O/radium_hook.png & wait ;;
+clips)
+  $G clip radium_hook_k kling 3 "Very slow camera push in toward the bottle. The glowing water inside swirls gently and its teal light slowly brightens and ripples across the jawbone behind it. The bottle, label and jawbone stay perfectly still and keep their shape." $O/radium_hook.png &
+  $G clip radium_bottle_k kling 3 "Locked camera. A stream of glittering teal mineral dust falls through the water inside the bottle, swirls and dissolves, and the glow grows. The bottle, cork and label stay perfectly still." $O/radium_bottle.png &
+  $G clip radium_bone_k kling 3 "Slow glide forward through the bone. The tiny orange specks embedded in the struts flare and shoot out short bright sparks in all directions, one after another, again and again. The bone itself stays still." $O/radium_bone.png & wait ;;
+esac

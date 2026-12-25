@@ -12,10 +12,10 @@ drive site traffic. Two samples set the style: `gauze.html` (2D) and
   retired for new work. New reels are photoreal (`photoreal/kit.py`): our own
   Blender blueprint for the anatomy, an image model for the look, Kling only
   where something has to transform, free camera moves for the rest.
-- **Every reel needs a new angle**, something different to explore. Not a
-  re-skin of a posted topic. Read what has been posted first and say, in one
-  line, what this one shows that no earlier one did. If you cannot, pick
-  another idea. Vary the picture too: a different place, scale or event.
+- **Keep the feed varied.** Ian, 25 Dec, on what he meant by "a new angle": "i
+  dont want every reel on my account to be a picture of a tongue or something
+  else". So look at the last few covers and do not repeat the main object or the
+  place. It is not a ban on returning to a topic that works, with a fresh picture.
 - **More engaging, a touch more clickbait, never false.** The hook opens a
   question people need answered ("There's one white spot you can't scrape
   off"), the video answers it, and the source supports it as worded.
@@ -50,8 +50,21 @@ drive site traffic. Two samples set the style: `gauze.html` (2D) and
   real iPhone screens (`photoreal/ui/shoot.py`). Reuse it; it costs nothing.
 - **Label it.** "AI illustration", small, top left corner, and Meta's own AI
   label (`ai_label` in the calendar).
-- **Cost:** about $4 of fal a reel at most unless Ian says otherwise. Log every
-  call in `photoreal/spend.log`.
+- **Live captions on every reel** (Ian, 25 Dec). DM Serif Display in warm white,
+  each word rising in as it is said. Stressed words change font: heavy Source
+  Sans 3 in a brand colour, one to three a line. `render()` does all of this.
+- **Highlights use the brand colours, nothing else.** Coral `#e8634a` for the
+  danger or the number that matters; teal for the thing to do (`#4fb3b6` on dark,
+  `#0d7377` on white). Boxes, rings, marker swipes, needles, glows: same two.
+- **Keep Blender shots moving** (Ian, 25 Dec). The camera never parks and
+  something in the scene acts: teeth fall, a lid slides, bottles land, the phone
+  keeps turning. Blender is free, so spend the motion there first.
+- **Budget: $20 of fal a month** (Ian, 25 Dec), all of it, voices included.
+  Saturday, the big one: up to **$3.25** (4 stills, 3 Kling clips, a Daniel read).
+  Thursday, the light one: up to **$1** (2 stills, 1 clip, the rest Blender and
+  pictures we already own, house voice). Four of each is $17, which leaves $3 for
+  redos and a fifth weekend. `photoreal/gen.py` refuses a call that would pass
+  the month, or the reel's own limit. Log voices in `photoreal/spend.log` too.
 
 ## Ideas first
 

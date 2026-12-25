@@ -71,8 +71,9 @@ diagrams, and do not let it drift into changelog prose: it is a guide, not a log
   and distant. It is not AJCC Stage I through IV, and copy must not present it
   as such. Say "while still localized" and "once it has spread to distant
   sites", or name the summary stage.
-- **Every reel explores a new angle, and new reels are photoreal, not
-  illustrated** (Ian, 23 Dec 2026). The full rules are at the top of
+- **New reels are photoreal, not illustrated, and the feed stays varied** (Ian,
+  23 and 25 Dec 2026). Varied means the account is not a wall of tongues: mix the
+  subject and the picture. A good topic may come back. Fal credits: **$20 a month**. The full rules are at the top of
   `oralcheck-agent/anim/STYLE.md`; read them before pitching or building one.
 - **OralCheck is not a UW-Madison project.** Ian is a UW-Madison undergraduate,
   but the university does not sponsor, endorse, or review it, and its name and

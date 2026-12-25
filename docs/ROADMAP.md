@@ -75,13 +75,19 @@ Update both together. See `AGENTS.md`.
       real brushing, 3D iPhone-size phone ending, voice George). White tongue
       (Sat 26 Dec) was re-rendered with the same phone. British voice: Ian
       picked **Daniel** (ElevenLabs v4, documentary calm) on 24 Dec. Ozempic
-      keeps the first George, at his call. **Radioactive water** is scripted
-      (`photoreal/radium_script.md`, 52 seconds, also the first myth-buster) with
-      a draft read, for Sat 2 Jan 10am Central. **Blocked on Ian:** approve it.
+      keeps the first George, at his call. **Radioactive water** (script
+      approved 25 Dec, also the first myth-buster) is being finished: about $2.85 of fal,
+      1,400 bottles, a jaw that loses its teeth and a lead coffin moving in
+      Blender, Daniel's voice, the new captions. For Sat 2 Jan 10am Central.
+      **Blocked on Ian:** watch it and approve it.
       **Pace (Ian, 24 Dec): two videos a week, eight a month.** Thursday and
       Saturday, 10am Central. Thursdays already hold approved drawn reels to 18
-      Feb; whether photoreal replaces them is his call (about $16 a month for one
-      new reel a week, $32 for two). When a reel posts, Telegram now also sends
+      Feb; whether photoreal replaces them is his call. **Budget (Ian, 25 Dec): $20
+      of fal a month**, enforced in `photoreal/gen.py`: Saturdays up to $3.25,
+      Thursdays up to $1, about $3 kept for redos. **House look (Ian, 25 Dec):**
+      live serif captions with stressed words in a second font, brand colours for
+      every highlight, more movement in Blender. "New angle" means a varied feed,
+      not never repeating a topic. All of it is in `anim/STYLE.md`. When a reel posts, Telegram now also sends
       the comment to pin, as its own message (`pin_comment`).
       Earlier unpicked ideas:
       HPV hiding in the tonsils, a new mouth every two weeks, under a nicotine

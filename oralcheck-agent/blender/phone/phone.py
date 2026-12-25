@@ -1,11 +1,12 @@
 """A modern phone at real iPhone 17 Pro size (150.0 x 71.9 x 8.75 mm, 6.3 inch screen), our own model, no logo.
-Every frame of the swing up (0 to 36), then every 6th of the slow drift; kit.py bends those to fit the frames between, since the drift is under a pixel a frame.
+Every frame of the swing up (0 to 36), then every 3rd of the slow turn; kit.py bends those to fit the frames between.
+25 Dec 2026 (Ian: more movement): it keeps turning from one side to the other and comes closer, instead of settling.
 Renders the body with a black glass screen, frame by frame, plus where the four screen corners land, so any screen recording can be laid in.
     blender -b --factory-startup -P blender/phone/phone.py -- <outdir> [first last [scale%]]
 """
 import bpy, bmesh, json, math, os, sys
 from mathutils import Vector
-a = sys.argv[sys.argv.index("--") + 1:]; OUT = a[0]; os.makedirs(OUT, exist_ok=True); F0, F1 = (int(a[1]), int(a[2])) if len(a) > 2 else (0, 180); PC = int(a[3]) if len(a) > 3 else 100
+a = sys.argv[sys.argv.index("--") + 1:]; OUT = a[0]; os.makedirs(OUT, exist_ok=True); F0, F1 = (int(a[1]), int(a[2])) if len(a) > 2 else (0, 216); PC = int(a[3]) if len(a) > 3 else 100
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 WW, HH, DD = 71.9, 150.0, 8.75; SW, SH, SR = 66.6, 144.8, 10.6
 def rr(w, h, r, n=24, p=2.35):                                    # rounded rectangle with slightly squared, continuous corners
@@ -43,8 +44,8 @@ sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mod
 from bpy_extras.object_utils import world_to_camera_view as wv
 def ez(x): x = min(max(x, 0), 1); return 1 - (1 - x) ** 3
 for f in range(F0, F1 + 1):
-    t = f / 30; k = ez(t / 1.15); d = min(t / 7, 1)
-    root.location = (0, -23 - 215 * (1 - k), 0 + 34 * d); root.rotation_euler = (math.radians(-26 * (1 - k) - 3 + 3 * d), math.radians(-46 * (1 - k) - 15 + 11 * d), math.radians(7 * (1 - k)))
+    t = f / 30; k = ez(t / 1.15); d = min(t / 7.2, 1); e = d * d * (3 - 2 * d)
+    root.location = (0, -23 - 215 * (1 - k), 0 + 52 * d); root.rotation_euler = (math.radians(-26 * (1 - k) - 5 + 9 * e), math.radians(-46 * (1 - k) - 19 + 37 * e), math.radians(7 * (1 - k) + 2.5 * math.sin(d * 5)))
     bpy.context.view_layer.update(); q = [wv(sc, c, root.matrix_world @ Vector((x * SW / 2, y * SH / 2, DD / 2 + .06))) for x, y in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
     json.dump([[p.x * 1080, (1 - p.y) * 1920] for p in q], open(f"{OUT}/{f:04d}.json", "w"))
-    if (f <= 36 or f % 6 == 0) and not os.path.exists(f"{OUT}/{f:04d}.png"): sc.render.filepath = f"{OUT}/{f:04d}.png"; bpy.ops.render.render(write_still=True)
+    if (f <= 36 or f % 3 == 0) and not os.path.exists(f"{OUT}/{f:04d}.png"): sc.render.filepath = f"{OUT}/{f:04d}.png"; bpy.ops.render.render(write_still=True)

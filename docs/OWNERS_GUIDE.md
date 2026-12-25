@@ -719,8 +719,9 @@ connection and has Meta prepare a picture and a reel without posting them.
 new ones look like film. If asked how they are made: the shape of the anatomy is
 built in 3D first, so it is ours and it is right; an AI image model turns that
 into something that looks real; an AI video model animates only the shots where
-something changes; everything else is camera moves made on the laptop. About $4 a
-reel. They say "AI illustration" on screen and carry Instagram's own AI label,
+something changes; everything else is camera moves made on the laptop. Everything together is
+held to $20 a month: about $3 for the Saturday reel, $1 for the Thursday one, and
+a little kept back for redos. The tool refuses to spend past that. They say "AI illustration" on screen and carry Instagram's own AI label,
 which Meta requires for realistic AI video. They are illustrations, not real
 cases, and unless the caption says otherwise no clinician has reviewed them.
 The first one, First sip (24 December), became the most viewed reel within
@@ -730,7 +731,8 @@ yet visitors. The phone at the end is our own 3D model at iPhone size.
 The pace from here is two videos a week, eight a month, on Thursday and
 Saturday at 10am Central. When one posts, Telegram sends you the comment to
 pin. The British voice is Daniel, a stock ElevenLabs voice, not a copy of a
-famous person.
+famous person. The words on screen are in the site's own two fonts, and
+anything highlighted is in the brand teal or coral.
 
 **The bio link is `oralcheck.org/ig`.** It forwards to the home page with tags
 Google Analytics reads, so those visits still count as Instagram.

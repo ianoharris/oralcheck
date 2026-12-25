@@ -35,6 +35,15 @@ REELS = {
                  "Sources: Massarotto et al., JDR Clin Trans Res 2026; Werner et al., J Dent Res 2026; FDA labels for Wegovy and Ozempic; American Dental Association, Dental Erosion. The enamel close-up is not to scale."),
         pin="Should doctors bring this up before prescribing it? Yes or no, and why?",
         hashtags=["ozempic", "wegovy", "drymouth", "oralhealth", "oralcheck"]),
+    "radium": dict(id="2027-01-02_in_radium", when="2027-01-02T16:00:00+00:00", topic="radium_water", title="The water that cost a man his jaw",
+        hook="This water cost a man his jaw.",
+        caption=("This water cost a man his jaw.\n\nRadithor was radium dissolved in water, sold in the 1920s for a dollar a bottle. Eben Byers started it on a doctor\u2019s suggestion and drank roughly 1,000 to 1,500 bottles. "
+                 "The body handles radium like calcium and stores it in bone. He lost his teeth and most of his jaw, and died in 1932.\n\nThe jug in last September\u2019s viral video is not the same product. Old jugs like it mostly give off radon gas, "
+                 "while Radithor had radium dissolved in it, a far bigger dose. What hasn\u2019t changed is the promise: \u201charmless.\u201d\n\nRadiation does treat cancer, when it is measured, aimed and given by specialists.\n\nA loose tooth in an adult is "
+                 "usually gum disease, and it can also be a sign of mouth cancer. Either way, have a dentist look.\n\nWhat\u2019s the worst health advice you\u2019ve ever been given?\n\nSources: Oak Ridge Associated Universities, Museum of Radiation and Radioactivity; "
+                 "Macklis, JAMA 1990;264:614; American Cancer Society, Signs and Symptoms of Oral Cavity Cancer. The glow is for effect. Jaw model: Z-Anatomy, CC BY-SA 4.0."),
+        pin="I\u2019ll go first: \u201cjust put aspirin on the tooth.\u201d What\u2019s yours?",
+        hashtags=["radium", "medicalhistory", "mythbusting", "oralhealth", "oralcheck"]),
 }
 def main(name, approve=None):
     r = REELS[name]; src = HERE / "out" / f"{name}.mp4"; cal = P.load(); now = datetime.now().astimezone()
