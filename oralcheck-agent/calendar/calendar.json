@@ -2021,7 +2021,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2026-12-26T16:00:00+00:00",
-      "status": "approved",
+      "status": "posted",
       "idea": {
         "title": "White tongue: the one white spot you can\u2019t scrape off",
         "hook": "There's one white spot you can't scrape off.",
@@ -2055,7 +2055,9 @@
         "24 Dec 2026: approved, Ian, 24 Dec: new 3D phone ending"
       ],
       "approved_at": "2026-12-24T17:37:36.538146-05:00",
-      "pin_comment": "Do you brush your tongue, scrape it, or honestly never think about it?"
+      "pin_comment": "Do you brush your tongue, scrape it, or honestly never think about it?",
+      "ig_media_id": "17997507642087103",
+      "posted_at": "2026-12-26T16:02:14.617913+00:00"
     },
     {
       "id": "2026-12-29_in_image",
