@@ -78,11 +78,16 @@ Update both together. See `AGENTS.md`.
       keeps the first George, at his call. **Radioactive water** (script
       approved 25 Dec, also the first myth-buster) is built: about $2.85 of fal,
       1,400 bottles, a jaw that loses its teeth and a lead coffin moving in
-      Blender, Daniel's voice, the new captions. For Sat 2 Jan 10am Central.
-      **Blocked on Ian:** watch it and approve it.
+      Blender, Daniel's voice, the new captions. **Approved by Ian 27 Dec, posts Sat 2 Jan
+      10am Central.** Next two are scripted, nothing spent: **the gum germ in
+      Alzheimer's brains** (Sat 9 Jan, Daniel, about $2.75, `gums_script.md`) and
+      **blood pressure pills and a dry mouth** (Thu 7 Jan, house voice, about $1,
+      `bp_script.md`). **Blocked on Ian:** approve both scripts.
       **Pace (Ian, 24 Dec): two videos a week, eight a month.** Thursday and
-      Saturday, 10am Central. Thursdays already hold approved drawn reels to 18
-      Feb; whether photoreal replaces them is his call. **Budget (Ian, 25 Dec): $20
+      Saturday, 10am Central. The seven approved drawn reels on
+      Thursdays (7 Jan to 18 Feb) were cut on 27 Dec at his call, so $1 photoreal
+      ones take those days; the files are kept and the Studio can restore them.
+      Voices: Daniel for stories and myth-busters, the house voice on Thursdays. **Budget (Ian, 25 Dec): $20
       of fal a month**, enforced in `photoreal/gen.py`: Saturdays up to $3.25,
       Thursdays up to $1, about $3 kept for redos. **House look (Ian, 25 Dec):**
       live serif captions with stressed words in a second font, brand colours for

@@ -36,7 +36,8 @@ drive site traffic. Two samples set the style: `gauze.html` (2D) and
   people off these videos, a little dry humor. Blur the account name, go after
   the claim. Mostly mouth claims. Show the study passage, then answer the best
   counterargument.
-- **Voices rotate** (Ian, 24 Dec): the house voice, and Daniel (ElevenLabs v4 on
+- **Voices** (Ian, 27 Dec): Daniel for stories and myth-busters, the house voice
+  on Thursdays. Daniel (ElevenLabs v4 on
   fal, stability .35), a British narrator with a nature-documentary feel: warm,
   slow, some wonder, dry when it is funny. A style, never a clone of a real
   person. He found Kokoro George robotic and flat. Odd words go in `SAY` in

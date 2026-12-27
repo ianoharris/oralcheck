@@ -730,7 +730,9 @@ where 76% is usual. It drew almost no comments or link taps, so views are not
 yet visitors. The phone at the end is our own 3D model at iPhone size.
 The pace from here is two videos a week, eight a month, on Thursday and
 Saturday at 10am Central. When one posts, Telegram sends you the comment to
-pin. The British voice is Daniel, a stock ElevenLabs voice, not a copy of a
+pin. Thursdays are the small $1 reels in the regular voice, and since 27 December
+they replace the drawn ones that had been lined up there. Saturdays are the bigger
+stories and myth-busters, read by Daniel, a stock ElevenLabs voice, not a copy of a
 famous person. The words on screen are in the site's own two fonts, and
 anything highlighted is in the brand teal or coral.
 

@@ -2321,7 +2321,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-02T16:00:00+00:00",
-      "status": "built",
+      "status": "approved",
       "idea": {
         "title": "The water that cost a man his jaw",
         "hook": "This water cost a man his jaw.",
@@ -2331,8 +2331,8 @@
         "brief": "Photoreal reel, oralcheck-agent/photoreal/radium.py"
       },
       "folder": "2027-01-02_in_radium",
-      "version": 2,
-      "uploaded": false,
+      "version": 3,
+      "uploaded": true,
       "hook": "This water cost a man his jaw.",
       "caption": "This water cost a man his jaw.\n\nRadithor was radium dissolved in water, sold in the 1920s for a dollar a bottle. Eben Byers started it on a doctor\u2019s suggestion and drank roughly 1,000 to 1,500 bottles. The body handles radium like calcium and stores it in bone. He lost his teeth and most of his jaw, and died in 1932.\n\nThe jug in last September\u2019s viral video is not the same product. Old jugs like it mostly give off radon gas, while Radithor had radium dissolved in it, a far bigger dose. What hasn\u2019t changed is the promise: \u201charmless.\u201d\n\nRadiation does treat cancer, when it is measured, aimed and given by specialists.\n\nA loose tooth in an adult is usually gum disease, and it can also be a sign of mouth cancer. Either way, have a dentist look.\n\nWhat\u2019s the worst health advice you\u2019ve ever been given?\n\nSources: Oak Ridge Associated Universities, Museum of Radiation and Radioactivity; Macklis, JAMA 1990;264:614; American Cancer Society, Signs and Symptoms of Oral Cavity Cancer. The glow is for effect. Jaw model: Z-Anatomy, CC BY-SA 4.0.\n\nFree, private, two-minute risk check: link in our bio, or oralcheck.org\n\nAI illustration for education, not a real case, and not reviewed by a clinician.",
       "hashtags": [
@@ -2349,8 +2349,11 @@
       "pin_comment": "I\u2019ll go first: \u201cjust put aspirin on the tooth.\u201d What\u2019s yours?",
       "notes": [
         "25 Dec 2026: built, photoreal/radium.py.",
-        "25 Dec 2026: built, photoreal/radium.py."
-      ]
+        "25 Dec 2026: built, photoreal/radium.py.",
+        "27 Dec 2026: built, photoreal/radium.py.",
+        "27 Dec 2026: approved, Ian, 27 Dec 2026"
+      ],
+      "approved_at": "2026-12-27T18:36:54.305994-05:00"
     },
     {
       "id": "2027-01-04_in_mn07",
@@ -2431,7 +2434,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-07T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: drunk cigs (only smoking when you drink)",
         "hook": "Only smoke when you drink? Your mouth is still counting.",
@@ -2453,7 +2456,8 @@
         "22 Nov 2026: replaced with the drunk cigs episode at Ian's request (3D; the myth and the count; posts the Saturday after New Year's Eve). About 35 s, so not part of the short-length test.",
         "22 Nov 2026: built, 37 s.",
         "23 Nov 2026: approved in the Studio.",
-        "23 Dec 2026: moved from 2027-01-02 to spread the kept illustrated reels, about one a week."
+        "23 Dec 2026: moved from 2027-01-02 to spread the kept illustrated reels, about one a week.",
+        "27 Dec 2026: cut. Ian, 27 Dec 2026: realistic $1 reels replace the drawn ones on Thursdays. Files kept."
       ],
       "folder": "2027-01-02_in_short",
       "version": 1,
@@ -2471,7 +2475,10 @@
         "reel.mp4"
       ],
       "review_note": "",
-      "approved_at": "2026-11-23T17:51:39.901054+00:00"
+      "approved_at": "2026-11-23T17:51:39.901054+00:00",
+      "cut_reason": "Ian, 27 Dec 2026: realistic $1 reels replace the drawn ones on Thursdays.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-27T23:36:54.363914+00:00"
     },
     {
       "id": "2027-01-07_in_mn08",
@@ -2598,7 +2605,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-14T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: how small is HPV?",
         "hook": "How small is HPV? Let's shrink.",
@@ -2634,9 +2641,13 @@
       "notes": [
         "21 Nov 2026: Mouth Notes ep. 9.",
         "23 Nov 2026: approved in the Studio.",
-        "23 Dec 2026: moved from 2027-01-11 to spread the kept illustrated reels, about one a week."
+        "23 Dec 2026: moved from 2027-01-11 to spread the kept illustrated reels, about one a week.",
+        "27 Dec 2026: cut. Ian, 27 Dec 2026: realistic $1 reels replace the drawn ones on Thursdays. Files kept."
       ],
-      "approved_at": "2026-11-23T17:59:05.726631+00:00"
+      "approved_at": "2026-11-23T17:59:05.726631+00:00",
+      "cut_reason": "Ian, 27 Dec 2026: realistic $1 reels replace the drawn ones on Thursdays.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-27T23:36:54.364065+00:00"
     },
     {
       "id": "2027-01-14_in_mn10",
@@ -2762,7 +2773,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-21T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: worry or wait, five rounds",
         "hook": "Five rounds. Worry or wait? Answer before the reveal.",
@@ -2798,9 +2809,13 @@
       "notes": [
         "21 Nov 2026: Mouth Notes ep. 11.",
         "23 Nov 2026: approved in the Studio.",
-        "23 Dec 2026: moved from 2027-01-18 to spread the kept illustrated reels, about one a week."
+        "23 Dec 2026: moved from 2027-01-18 to spread the kept illustrated reels, about one a week.",
+        "27 Dec 2026: cut. Ian, 27 Dec 2026: realistic $1 reels replace the drawn ones on Thursdays. Files kept."
       ],
-      "approved_at": "2026-11-23T17:59:54.330957+00:00"
+      "approved_at": "2026-11-23T17:59:54.330957+00:00",
+      "cut_reason": "Ian, 27 Dec 2026: realistic $1 reels replace the drawn ones on Thursdays.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-27T23:36:54.364071+00:00"
     },
     {
       "id": "2027-01-21_in_mn12",
@@ -2927,7 +2942,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-28T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: the HPV vaccine is a virus with nothing inside",
         "hook": "The HPV vaccine is a virus with nothing inside.",
@@ -2947,7 +2962,8 @@
         "22 Nov 2026: extend(), four posts a week.",
         "22 Nov 2026: built (Blender lane prototype).",
         "23 Nov 2026: approved in the Studio.",
-        "23 Dec 2026: moved from 2027-01-25 to spread the kept illustrated reels, about one a week."
+        "23 Dec 2026: moved from 2027-01-25 to spread the kept illustrated reels, about one a week.",
+        "27 Dec 2026: cut. Ian, 27 Dec 2026: realistic $1 reels replace the drawn ones on Thursdays. Files kept."
       ],
       "folder": "2027-01-25_in_mn13",
       "version": 1,
@@ -2965,7 +2981,10 @@
         "reel.mp4"
       ],
       "review_note": "",
-      "approved_at": "2026-11-23T18:00:09.468892+00:00"
+      "approved_at": "2026-11-23T18:00:09.468892+00:00",
+      "cut_reason": "Ian, 27 Dec 2026: realistic $1 reels replace the drawn ones on Thursdays.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-27T23:36:54.364075+00:00"
     },
     {
       "id": "2027-01-28_in_mn14",
@@ -3189,7 +3208,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-04T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: how HPV hides from your immune system",
         "hook": "You can have HPV and not know.",
@@ -3210,7 +3229,8 @@
         "29 Nov 2026: built in a Claude session (scene hpvhide).",
         "01 Dec 2026: built in a Claude session (scene hpvhide).",
         "2 Dec 2026: approved in the Studio.",
-        "23 Dec 2026: moved from 2027-02-11 to spread the kept illustrated reels, about one a week."
+        "23 Dec 2026: moved from 2027-02-11 to spread the kept illustrated reels, about one a week.",
+        "27 Dec 2026: cut. Ian, 27 Dec 2026: realistic $1 reels replace the drawn ones on Thursdays. Files kept."
       ],
       "folder": "2027-02-11_in_mn18",
       "version": 2,
@@ -3227,7 +3247,10 @@
       "files": [
         "reel.mp4"
       ],
-      "approved_at": "2026-12-02T20:41:22.870201+00:00"
+      "approved_at": "2026-12-02T20:41:22.870201+00:00",
+      "cut_reason": "Ian, 27 Dec 2026: realistic $1 reels replace the drawn ones on Thursdays.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-27T23:36:54.364079+00:00"
     },
     {
       "id": "2027-02-06_in_short",
@@ -3333,7 +3356,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-11T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: a year of vaping, what is known and what is not",
         "hook": "Your mouth after a year of vaping.",
@@ -3354,7 +3377,8 @@
         "29 Nov 2026: built in a Claude session (scene vape).",
         "01 Dec 2026: built in a Claude session (scene vape).",
         "23 Dec 2026: approved in the Studio.",
-        "23 Dec 2026: moved from 2027-02-15 to spread the kept illustrated reels, about one a week."
+        "23 Dec 2026: moved from 2027-02-15 to spread the kept illustrated reels, about one a week.",
+        "27 Dec 2026: cut. Ian, 27 Dec 2026: realistic $1 reels replace the drawn ones on Thursdays. Files kept."
       ],
       "folder": "2027-02-15_in_mn19",
       "version": 2,
@@ -3371,7 +3395,10 @@
       "files": [
         "reel.mp4"
       ],
-      "approved_at": "2026-12-23T19:52:22.304117+00:00"
+      "approved_at": "2026-12-23T19:52:22.304117+00:00",
+      "cut_reason": "Ian, 27 Dec 2026: realistic $1 reels replace the drawn ones on Thursdays.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-27T23:36:54.364082+00:00"
     },
     {
       "id": "2027-02-13_in_short",
@@ -3479,7 +3506,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-02-18T16:00:00+00:00",
-      "status": "approved",
+      "status": "cut",
       "idea": {
         "title": "Mouth Notes: nicotine pouches and your gums",
         "hook": "Pouch under your lip right now?",
@@ -3503,7 +3530,8 @@
         "02 Dec 2026: built with Remotion in a Claude session.",
         "02 Dec 2026: built with Remotion in a Claude session.",
         "23 Dec 2026: approved in the Studio.",
-        "23 Dec 2026: moved from 2027-02-25 to spread the kept illustrated reels, about one a week."
+        "23 Dec 2026: moved from 2027-02-25 to spread the kept illustrated reels, about one a week.",
+        "27 Dec 2026: cut. Ian, 27 Dec 2026: realistic $1 reels replace the drawn ones on Thursdays. Files kept."
       ],
       "folder": "2027-02-25_in_mn22",
       "version": 5,
@@ -3520,7 +3548,10 @@
       "files": [
         "reel.mp4"
       ],
-      "approved_at": "2026-12-23T19:52:36.092290+00:00"
+      "approved_at": "2026-12-23T19:52:36.092290+00:00",
+      "cut_reason": "Ian, 27 Dec 2026: realistic $1 reels replace the drawn ones on Thursdays.",
+      "cut_from": "approved",
+      "cut_at": "2026-12-27T23:36:54.364085+00:00"
     },
     {
       "id": "2027-02-20_in_short",
