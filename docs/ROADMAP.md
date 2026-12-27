@@ -108,6 +108,12 @@ Update both together. See `AGENTS.md`.
       Year" caption: the edit was made in the calendar while the poster read the
       uploaded manifest. Fixed the same day (`_current` in `post_calendar.py`).
 
+- [x] **White tongue posted Sat 26 Dec, 10:02am Central: the second photoreal hit.**
+      At about 31 hours: 1,279 views, 7.6 s average watch, 41.5% skip rate, 5
+      likes, 1 comment, 0 saves, 0 shares. First sip has levelled off at 1,349
+      views, 27.1% skip, 9 likes. The last drawn reel (19 Dec) has 184 views and a
+      53.5% skip rate. Views are solved for now; comments, saves and shares are not.
+
 - [ ] **Myth-buster series (Ian, 24 Dec 2026).** Short clips from misinformation
       reels (Cultivate Elevate and similar holistic accounts), answered with the
       research, the key passage highlighted, and the counterarguments dealt with.
