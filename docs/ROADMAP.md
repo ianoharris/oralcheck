@@ -123,7 +123,19 @@ Update both together. See `AGENTS.md`.
       leads people into the screener; the centerpiece is a slow dive from a tongue
       with a small white patch to cells and DNA, built as a working prototype first;
       same brand but bolder; home page only. He may want an A/B test, if there is
-      enough traffic for a fair one. Next: 2 or 3 mockups he can scroll.
+      enough traffic for a fair one (there is not: 171 home page landings and 11
+      screener starts in 30 days). **Round one seen 30 Dec:** he likes A's scroll,
+      today's live hero, C's 100 dots and B's explanation of the score; no photoreal
+      tongue on the page ("kinda scary"). Round two adds a section for young people
+      on harm that shows up later, and keeps the live visitor counter.
+
+- [x] **Visitor counter in whole hundreds (Ian, 30 Dec 2026).** 1,469 now reads
+      "1,400+" and moves at 1,500. `/api/reach` still gives the exact total.
+- [x] **Blood pressure reel approved 30 Dec, posts Thu 7 Jan 10am Central.** 32
+      seconds, $0.99, the first $1 Thursday.
+- [ ] **Sound tools for reels (Ian, 30 Dec 2026).** Openverse for music and real
+      sounds, and the earshot repo. Rule is in `anim/STYLE.md`. **Blocked on Ian:**
+      yes to installing earshot.
 
 - [ ] **Myth-buster series (Ian, 24 Dec 2026).** Short clips from misinformation
       reels (Cultivate Elevate and similar holistic accounts), answered with the

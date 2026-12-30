@@ -67,6 +67,9 @@ export default function AnimatedStats({ reach }: { reach: { users: number; live:
   const t = useTranslations("AnimatedStats");
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
+  // Shown in whole hundreds, rounded down: 1,461 reads "1,400+" until 1,500.
+  // /api/reach keeps the exact total for the milestone job.
+  const users = reach.users >= 100 ? Math.floor(reach.users / 100) * 100 : reach.users;
 
   return (
     <section className="border-y border-warm-dim bg-warm-dim/60">
@@ -80,8 +83,8 @@ export default function AnimatedStats({ reach }: { reach: { users: number; live:
         {/* GA's total is a floor (ad blockers, and a month of blocked hits in
             autumn 2026), so it always reads "N+". */}
         <StatItem
-          raw={reach.users}
-          display={reach.users.toLocaleString() + "+"}
+          raw={users}
+          display={users.toLocaleString() + "+"}
           suffix="+"
           label={t("reach")}
           active={inView}

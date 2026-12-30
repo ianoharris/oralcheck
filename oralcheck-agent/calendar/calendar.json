@@ -2537,7 +2537,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-07T16:00:00+00:00",
-      "status": "built",
+      "status": "approved",
       "idea": {
         "title": "Can blood pressure pills dry out your mouth?",
         "hook": "Can blood pressure pills dry out your mouth?",
@@ -2547,8 +2547,8 @@
         "brief": "Photoreal reel, oralcheck-agent/photoreal/bp.py"
       },
       "folder": "2027-01-07_in_bp",
-      "version": 1,
-      "uploaded": false,
+      "version": 2,
+      "uploaded": true,
       "hook": "Can blood pressure pills dry out your mouth?",
       "caption": "Can blood pressure pills dry out your mouth?\n\nThe National Institutes of Health says medicines for high blood pressure often cause dry mouth. The research behind that is thin: a 2020 review of 13 studies, all of them low quality, could not show that people on these drugs have more dry mouth, or say which drugs do it.\n\nIt still matters, because saliva protects your teeth, and a dry mouth raises the risk of cavities.\n\nKeep taking your medicine, and never stop it on your own. Sip water, chew sugar-free gum, and tell your dentist or doctor if your mouth went dry after a new pill.\n\nSend this to someone with a pill organizer.\n\nSources: National Institute of Dental and Craniofacial Research, Dry Mouth; Ram\u00edrez Mart\u00ednez-Acitores et al., Int J Environ Res Public Health 2020;17:2478; American Dental Association, Xerostomia. One in four is our math from CDC Data Brief 511: 47.7% of US adults have high blood pressure, and 51.2% of them take medicine for it.\n\nFree, private, two-minute risk check: link in our bio, or oralcheck.org\n\nAI illustration for education, not a real case, and not reviewed by a clinician.",
       "hashtags": [
@@ -2564,8 +2564,11 @@
       "ai_label": true,
       "pin_comment": "Does your pharmacist ever mention dry mouth, or do you find out yourself?",
       "notes": [
-        "30 Dec 2026: built, photoreal/bp.py."
-      ]
+        "30 Dec 2026: built, photoreal/bp.py.",
+        "30 Dec 2026: built, photoreal/bp.py.",
+        "30 Dec 2026: approved, Ian, 30 Dec 2026"
+      ],
+      "approved_at": "2026-12-30T16:18:04.714143-05:00"
     },
     {
       "id": "2027-01-09_in_short",

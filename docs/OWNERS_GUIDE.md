@@ -556,7 +556,8 @@ your laptop's test copy and the preview copies Vercel makes for each deploy), wh
 values stored on Vercel). The home page itself is rebuilt in the background at
 most once an hour, the first time someone visits after the hour is up. For its
 first day it was not: the page was built once per deploy, so the number stayed
-at whatever it was on deploy day (855) until you noticed on 22 October. It always shows a "+", because GA is a floor: it
+at whatever it was on deploy day (855) until you noticed on 22 October. Since 30 December 2026 it shows whole hundreds, rounded
+down, at your call: 1,461 reads "1,400+" until it reaches 1,500. It always shows a "+", because GA is a floor: it
 misses anyone with an ad blocker, and it missed most visits from 22 September
 to 21 October 2026. If the GA read ever fails, the page quietly shows the last
 total read by hand (847, on 21 October 2026) and drops the "Live" label. It

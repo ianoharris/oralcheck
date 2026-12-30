@@ -21,6 +21,11 @@ drive site traffic. Two samples set the style: `gauze.html` (2D) and
   off"), the video answers it, and the source supports it as worded.
 - **Something happens on every line.** The picture acts out the words.
 - **Real sound effects** (`~/oralcheck-sfx`, public domain), under the voice.
+- **Sound from now on** (Ian, 30 Dec): real recordings and music from Openverse,
+  and the earshot repo (github.com/Leonxlnx/earshot) to make missing effects and
+  to listen back to the mix. Prefer CC0; open each sound's source page to check
+  the licence, and credit it in the caption when the licence asks. Music stays
+  faint under the voice. First use: the reel after "gums" (or gums, if redone).
 - **End on the tap:** our Instagram page, a tap on the link, the site opening.
   **Mix the grid** (Ian, 24 Dec): the posts shown on the phone must be varied,
   not all tongues. Change `photoreal/ui/profile.html` before the next reel.
