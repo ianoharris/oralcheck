@@ -50,6 +50,13 @@ def sfx(name, d=None, speed=1.0, lo=0, hi=0):
     if d: y = y[: int(d * SR)]
     n = min(int(.03 * SR), len(y) // 4); y[:n] *= np.linspace(0, 1, n); m = min(int(.18 * SR), len(y) // 2); y[-m:] *= np.linspace(1, 0, m) ** 2
     return y / max(np.abs(y).max(), 1e-6)
+@functools.lru_cache(None)
+def real(name, d=None, start=0.0, speed=1.0):
+    """A sound from ~/oralcheck-sfx/reels (earshot renders and CC0 recordings; licences in SOURCES.txt there), peak at 1."""
+    p = next((SFX / "reels").glob(name + ".*")); r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-i", str(p), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout; y = np.frombuffer(r, np.float32).copy()
+    if speed != 1: y = np.interp(np.arange(0, len(y) - 1, speed), np.arange(len(y)), y).astype(np.float32)
+    if d: y = y[: int(d * SR)]; m = min(int(.2 * SR), len(y) // 3); y[-m:] *= np.linspace(1, 0, m) ** 2
+    return y / max(np.abs(y).max(), 1e-6)
 def tone(f, d, decay): t = np.arange(int(d * SR)) / SR; return (np.sin(2 * np.pi * f * t) * np.exp(-t * decay)).astype(np.float32)
 
 # ---- the ending: a 3D phone comes up with our page on it, a tap on the link, the site, a tap on the button ----
@@ -127,9 +134,10 @@ def split_take(name, lines, tag, cues, voice="Daniel"):
         w = O / f"v_{name}_{k}.wav"; trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"{trim},{trim}", str(w)], input=y[a:b].tobytes(), check=True); w.with_suffix(".txt").write_text(f"{voice}: {line}")
 
-def render(name, lines, scene, sound, minlen={}, corner="AI illustration", tail=.5, plain=("end",), voice=None, mute={}):
+def render(name, lines, scene, sound, minlen={}, corner="AI illustration", tail=.5, plain=("end",), voice=None, mute={}, bed=None, remix=None):
     """lines: (key, spoken line, words to stress). The first line is the hook: whole on screen from frame 0. Stressed words are coral, or
-    teal if given as {word: TEAL}: coral for the danger, teal for the thing to do. mute: line key -> caption words from here on stay off, because the picture shows them."""
+    teal if given as {word: TEAL}: coral for the danger, teal for the thing to do. mute: line key -> caption words from here on stay off, because the picture shows them.
+    bed(N): the music, N samples long, ducked under the voice. remix: only mix the sound again and lay it on the finished picture, as out/<remix>.mp4."""
     keys = {k: {align.norm(w): (ks[w] if isinstance(ks, dict) else CORAL) for w in ks} for k, _, ks in lines}; plan, vo, t0 = [], [], 0.0
     for n_, (k, line, _) in enumerate(lines):
         tag = f"{name}_{k}"; wav = O / f"v_{tag}.wav"; txt = O / f"v_{tag}.txt"
@@ -154,8 +162,12 @@ def render(name, lines, scene, sound, minlen={}, corner="AI illustration", tail=
     sound(put, {p[0]: p[2] for p in plan}, {p[0]: p[3] for p in plan}); fx = fx[:N]
     v = np.zeros(N, np.float32)
     for x, s in vo: i = int(s * SR); x = x[: N - i]; v[i:i + len(x)] += x * (.9 / np.abs(x).max())
-    env = np.convolve(np.abs(v), np.ones(4800) / 4800, "same"); mix = v + fx * (1 - .5 * np.clip(env / .10, 0, 1)); q = int(.35 * SR); mix[-q:] *= np.linspace(1, 0, q)      # effects dip under the voice
+    env = np.convolve(np.abs(v), np.ones(4800) / 4800, "same"); mix = v + fx * (1 - .5 * np.clip(env / .10, 0, 1))
+    if bed: slow_ = np.convolve(np.clip(env / .06, 0, 1), np.ones(SR // 3) / (SR // 3), "same"); mix = mix + bed(N) * (1 - .55 * slow_)
+    q = int(.35 * SR); mix[-q:] *= np.linspace(1, 0, q)      # effects dip under the voice
     with wave.open(str(O / f"{name}_mix.wav"), "wb") as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.tanh(mix) * 32000).astype(np.int16).tobytes())
+    if remix:
+        out = O / f"{remix}.mp4"; subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(O / f"{name}.mp4"), "-i", str(O / f"{name}_mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), "-ac", "2", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)], check=True); print("wrote", out); return
     out = O / f"{name}.mp4"
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{HT}", "-r", str(FPS), "-i", "-", "-i", str(O / f"{name}_mix.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), "-ac", "2",
         "-c:v", "libx264", "-crf", "17", "-preset", "fast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)

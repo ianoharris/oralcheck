@@ -136,7 +136,9 @@ Update both together. See `AGENTS.md`.
       seconds, $0.99, the first $1 Thursday.
 - [ ] **Sound tools for reels (Ian, 30 Dec 2026).** Openverse for music and real
       sounds, and the earshot repo. Rule is in `anim/STYLE.md`. Ian said
-      yes to earshot with its listening part on 30 Dec.
+      yes to earshot with its listening part on 30 Dec; installed that day, with its
+      real-sound skill. A second mix of the Alzheimer's reel (music, real heartbeat)
+      is made. **Blocked on Ian:** pick the approved mix or the new one before 9 Jan.
 
 - [ ] **Myth-buster series (Ian, 24 Dec 2026).** Short clips from misinformation
       reels (Cultivate Elevate and similar holistic accounts), answered with the

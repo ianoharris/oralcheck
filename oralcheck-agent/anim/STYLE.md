@@ -25,7 +25,11 @@ drive site traffic. Two samples set the style: `gauze.html` (2D) and
   and the earshot repo (github.com/Leonxlnx/earshot) to make missing effects and
   to listen back to the mix. Prefer CC0; open each sound's source page to check
   the licence, and credit it in the caption when the licence asks. Music stays
-  faint under the voice. First use: the reel after "gums" (or gums, if redone).
+  faint under the voice. Set up 30 Dec: `earshot` is a command on the Mac, with the
+  `earshot` and `real-sound` skills. Files go in `~/oralcheck-sfx/reels` with a line
+  in SOURCES.txt; load them with `real()` in `photoreal/kit.py`, music with `bed=`.
+  `gums.py` (`sound2`, `bed`, `remix`) is the example. Read the licence on the
+  sound's own page: earshot's first music pick there had been deleted.
 - **End on the tap:** our Instagram page, a tap on the link, the site opening.
   **Mix the grid** (Ian, 24 Dec): the posts shown on the phone must be varied,
   not all tongues. Change `photoreal/ui/profile.html` before the next reel.
