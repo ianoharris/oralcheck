@@ -84,8 +84,8 @@ Update both together. See `AGENTS.md`.
       **blood pressure pills and a dry mouth** (Thu 7 Jan, house voice, about $1,
       `bp_script.md`). Both scripts approved 30 Dec.
       Blood pressure is built and approved ($0.99). **Alzheimer's is built** (54
-      seconds, about $2.65, `photoreal/gums.py`). **Blocked on Ian:** watch it and
-      approve it. December stands at $17.61 of $20.
+      seconds, about $2.65, `photoreal/gums.py`). **Approved by Ian
+      30 Dec, posts Sat 9 Jan 10am Central.** December stands at $17.61 of $20.
       **Pace (Ian, 24 Dec): two videos a week, eight a month.** Thursday and
       Saturday, 10am Central. The seven approved drawn reels on
       Thursdays (7 Jan to 18 Feb) were cut on 27 Dec at his call, so $1 photoreal
@@ -135,8 +135,8 @@ Update both together. See `AGENTS.md`.
 - [x] **Blood pressure reel approved 30 Dec, posts Thu 7 Jan 10am Central.** 32
       seconds, $0.99, the first $1 Thursday.
 - [ ] **Sound tools for reels (Ian, 30 Dec 2026).** Openverse for music and real
-      sounds, and the earshot repo. Rule is in `anim/STYLE.md`. **Blocked on Ian:**
-      yes to installing earshot.
+      sounds, and the earshot repo. Rule is in `anim/STYLE.md`. Ian said
+      yes to earshot with its listening part on 30 Dec.
 
 - [ ] **Myth-buster series (Ian, 24 Dec 2026).** Short clips from misinformation
       reels (Cultivate Elevate and similar holistic accounts), answered with the
