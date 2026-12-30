@@ -82,7 +82,9 @@ Update both together. See `AGENTS.md`.
       10am Central.** Next two are scripted, nothing spent: **the gum germ in
       Alzheimer's brains** (Sat 9 Jan, Daniel, about $2.75, `gums_script.md`) and
       **blood pressure pills and a dry mouth** (Thu 7 Jan, house voice, about $1,
-      `bp_script.md`). **Blocked on Ian:** approve both scripts.
+      `bp_script.md`). **Both scripts approved 30 Dec;
+      building now** (blood pressure pictures and clip bought, $0.99; Alzheimer's
+      voice recorded).
       **Pace (Ian, 24 Dec): two videos a week, eight a month.** Thursday and
       Saturday, 10am Central. The seven approved drawn reels on
       Thursdays (7 Jan to 18 Feb) were cut on 27 Dec at his call, so $1 photoreal
@@ -113,6 +115,12 @@ Update both together. See `AGENTS.md`.
       likes, 1 comment, 0 saves, 0 shares. First sip has levelled off at 1,349
       views, 27.1% skip, 9 likes. The last drawn reel (19 Dec) has 184 views and a
       53.5% skip rate. Views are solved for now; comments, saves and shares are not.
+
+- [ ] **Home page redesign: a long scroll (Ian, 30 Dec 2026).** He wants a long
+      scrolling page, calm scroll animation, maybe 3D, and mockups before anything
+      is built. It has its own chat and its own copy of the project; nothing goes
+      live without his yes. **Blocked on Ian:** four questions, asked 30 Dec (what the
+      scroll is for, the 3D centerpiece, how far the look may move, which pages).
 
 - [ ] **Myth-buster series (Ian, 24 Dec 2026).** Short clips from misinformation
       reels (Cultivate Elevate and similar holistic accounts), answered with the
