@@ -119,8 +119,11 @@ Update both together. See `AGENTS.md`.
 - [ ] **Home page redesign: a long scroll (Ian, 30 Dec 2026).** He wants a long
       scrolling page, calm scroll animation, maybe 3D, and mockups before anything
       is built. It has its own chat and its own copy of the project; nothing goes
-      live without his yes. **Blocked on Ian:** four questions, asked 30 Dec (what the
-      scroll is for, the 3D centerpiece, how far the look may move, which pages).
+      live without his yes. **Decided by Ian, 30 Dec:** the scroll
+      leads people into the screener; the centerpiece is a slow dive from a tongue
+      with a small white patch to cells and DNA, built as a working prototype first;
+      same brand but bolder; home page only. He may want an A/B test, if there is
+      enough traffic for a fair one. Next: 2 or 3 mockups he can scroll.
 
 - [ ] **Myth-buster series (Ian, 24 Dec 2026).** Short clips from misinformation
       reels (Cultivate Elevate and similar holistic accounts), answered with the
