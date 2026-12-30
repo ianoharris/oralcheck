@@ -52,6 +52,14 @@ REELS = {
                  "Int J Environ Res Public Health 2020;17:2478; American Dental Association, Xerostomia. One in four is our math from CDC Data Brief 511: 47.7% of US adults have high blood pressure, and 51.2% of them take medicine for it."),
         pin="Does your pharmacist ever mention dry mouth, or do you find out yourself?",
         hashtags=["bloodpressure", "drymouth", "medication", "oralhealth", "oralcheck"]),
+    "gums": dict(id="2027-01-09_in_gums", when="2027-01-09T16:00:00+00:00", topic="gum_germ_alzheimers", title="A gum disease germ, found in Alzheimer\u2019s brains",
+        hook="A gum disease germ, found in Alzheimer\u2019s brains.",
+        caption=("A gum disease germ, found in Alzheimer\u2019s brains.\n\nIn a 2019 study, a toxic enzyme made by the bacterium P. gingivalis turned up in 49 of 54 brain samples from people with Alzheimer\u2019s. It also turned up in 26 of 50 samples from people without dementia, though the amounts were lower.\n\n"
+                 "The company behind that study then tested a drug that blocks the enzymes, in 643 people with Alzheimer\u2019s. Overall it did no better than placebo. The company reported slower memory decline in a smaller group who had the germ in their saliva, so a second trial is testing that idea now.\n\n"
+                 "That makes it a link, not a proven cause, and nobody has shown that treating your gums prevents Alzheimer\u2019s. Gum disease does cost people teeth, and it is largely preventable. If your gums bleed, see a dentist.\n\nHas a dentist ever told you about this?\n\n"
+                 "Sources: Dominy et al., Science Advances 2019;5:eaau3333; GAIN trial, NCT03823404; STAT, Oct 26, 2021; LHP588 trial, NCT06847321; Demmer et al., J Periodontal Res 2026; CDC, About Periodontal (Gum) Disease. Brain and jaw models: Z-Anatomy, CC BY-SA 4.0. The glowing specks are for effect, and nothing is to scale."),
+        pin="Be honest: how long has it been since your last cleaning?",
+        hashtags=["alzheimers", "gumdisease", "brainhealth", "oralhealth", "oralcheck"]),
 }
 def main(name, approve=None):
     r = REELS[name]; src = HERE / "out" / f"{name}.mp4"; cal = P.load(); now = datetime.now().astimezone()

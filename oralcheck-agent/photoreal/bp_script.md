@@ -1,4 +1,4 @@
-# Blood pressure pills and a dry mouth (DRAFT, waiting for Ian's approval, 27 Dec 2026)
+# Blood pressure pills and a dry mouth (script approved by Ian, 30 Dec 2026)
 
 The first $1 Thursday. Everyday, useful, for the people with a pill organizer. Regular house voice. About 30 seconds. Planned for Thu 7 Jan 2027, 10am Central.
 

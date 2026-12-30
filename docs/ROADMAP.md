@@ -82,9 +82,10 @@ Update both together. See `AGENTS.md`.
       10am Central.** Next two are scripted, nothing spent: **the gum germ in
       Alzheimer's brains** (Sat 9 Jan, Daniel, about $2.75, `gums_script.md`) and
       **blood pressure pills and a dry mouth** (Thu 7 Jan, house voice, about $1,
-      `bp_script.md`). **Both scripts approved 30 Dec;
-      building now** (blood pressure pictures and clip bought, $0.99; Alzheimer's
-      voice recorded).
+      `bp_script.md`). Both scripts approved 30 Dec.
+      Blood pressure is built and approved ($0.99). **Alzheimer's is built** (54
+      seconds, about $2.65, `photoreal/gums.py`). **Blocked on Ian:** watch it and
+      approve it. December stands at $17.61 of $20.
       **Pace (Ian, 24 Dec): two videos a week, eight a month.** Thursday and
       Saturday, 10am Central. The seven approved drawn reels on
       Thursdays (7 Jan to 18 Feb) were cut on 27 Dec at his call, so $1 photoreal

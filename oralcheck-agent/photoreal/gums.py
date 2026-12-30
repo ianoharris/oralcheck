@@ -20,7 +20,8 @@ def count(im, t, t0, t1, n, of, who, on):
 TAP1, TAP2 = 3.1, 4.1
 def scene(k, t, L):
     u = t / L
-    if k == "hook": return cam(slow(V[k], t * 2.9 / L), 1.12 - .10 * ease(u), .5, .60)
+    if k == "hook":                                                    # the brain sits lower than filmed, clear of the four-line headline
+        im = Image.new("RGB", (W, HT)); im.paste(cam(slow(V[k], t * 2.9 / L), 1.10 - .10 * ease(u), .5, .60), (0, 190)); return im
     if k == "germ":
         z = 1.0 + .85 * ease(u) ** 1.2; return cam(slow(V["line"], t * 2.95 / L), z, .5 + .02 * u, .70)
     if k == "nine": return count(sfr(S["trayad"], t), t, .95, 2.95, 49, 54, "samples with Alzheimer\u2019s", 2.2)
@@ -30,9 +31,9 @@ def scene(k, t, L):
     if k == "link": return mix(BLACK, cam(slow(V["hook"], 2.95 - t * 2.9 / L), 1.02 + .16 * ease(u), .5, .60), 1 - .45 * ease((t - 1.4) / 1.2))
     if k == "teeth": return sfr(S["drop"], t)
     if k == "bleed":
-        z = 1.55 - .16 * ease(u); im = cam(GUM, z, .52, .52); q = ease((t - 1.45) / .7)
+        z = 1.55 - .16 * ease(u); im = cam(GUM, z, .52, .44); q = ease((t - 1.45) / .7)
         if q > 0:                                                    # a teal line runs along the gum edge of the middle tooth
-            l = Image.new("RGBA", (W, HT)); x0 = min(max(.52 * W - W / z / 2, 0), W - W / z); y0 = min(max(.52 * HT - HT / z / 2, 0), HT - HT / z); P = [((x - x0) * z, (y - y0) * z) for x, y in EDGE]; n = max(2, int(len(P) * q)); d = ImageDraw.Draw(l); d.line(P[:n], fill=(*TEAL, 255), width=13, joint="curve"); im.paste(Image.new("RGB", (W, HT), TEAL), (0, 0), l.getchannel("A").filter(ImageFilter.GaussianBlur(20)).point(lambda v: int(v * .8))); im.paste(l, (0, 0), l)
+            l = Image.new("RGBA", (W, HT)); x0 = min(max(.52 * W - W / z / 2, 0), W - W / z); y0 = min(max(.44 * HT - HT / z / 2, 0), HT - HT / z); P = [((x - x0) * z, (y - y0) * z) for x, y in EDGE]; n = max(2, int(len(P) * q)); d = ImageDraw.Draw(l); d.line(P[:n], fill=(*TEAL, 255), width=13, joint="curve"); im.paste(Image.new("RGB", (W, HT), TEAL), (0, 0), l.getchannel("A").filter(ImageFilter.GaussianBlur(20)).point(lambda v: int(v * .8))); im.paste(l, (0, 0), l)
         return im
     return phone(cam(slow(V["hook"], 1.5), 1.2, .5, .6), t, TAP1, TAP2, L)
 _e = np.array([(235, 905), (262, 970), (305, 1035), (345, 1085), (440, 1108), (560, 1115), (650, 1105), (690, 1072), (740, 1018), (800, 972), (828, 925)], float); _q = np.linspace(0, 10, 160); EDGE = [tuple(np.convolve(np.pad(np.interp(_q, range(11), _e[:, a]), 6, "edge"), np.ones(13) / 13, "valid")[i] for a in (0, 1)) for i in range(160)]      # the gum edge in oz_wet, at 1080 x 1920
@@ -55,4 +56,4 @@ if __name__ == "__main__":
         D = dict(hook=3.84, germ=9.09, nine=4.51, mice=4.21, half=4.24, drug=8.26, link=5.37, teeth=3.33, bleed=4.87, end=6.0); out = sys.argv[-1]
         for a in sys.argv[2:-1]: k, t = a.split("@"); scene(k, float(t), D[k]).resize((360, 640)).save(f"{out}/{list(D).index(k)}_{k}_{float(t):05.2f}.jpg")
     else:
-        split_take("gums", LINES, "gums_daniel", CUES); render("gums", LINES, scene, sound, {"end": 5.5}, plain=("end",), voice="Daniel", mute={"nine": 6, "half": 7})
+        split_take("gums", LINES, "gums_daniel", CUES); render("gums", LINES, scene, sound, {"end": 5.5}, plain=("end", "nine", "half"), voice="Daniel", mute={"nine": 6, "half": 7})

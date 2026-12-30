@@ -1,4 +1,4 @@
-# The gum germ in Alzheimer's brains (DRAFT, waiting for Ian's approval, 27 Dec 2026)
+# The gum germ in Alzheimer's brains (script approved by Ian, 30 Dec 2026)
 
 New angle: a mystery with a twist. The scary half is real, and so is the half that takes the air out of it. Something older people think about. No tongue and no open mouth on the cover: a brain made of glass. Voice: Daniel. About 50 seconds. Planned for Sat 9 Jan 2027, 10am Central.
 
