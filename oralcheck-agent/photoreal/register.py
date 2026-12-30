@@ -44,6 +44,14 @@ REELS = {
                  "Macklis, JAMA 1990;264:614; American Cancer Society, Signs and Symptoms of Oral Cavity Cancer. The glow is for effect. Jaw model: Z-Anatomy, CC BY-SA 4.0."),
         pin="I\u2019ll go first: \u201cjust put aspirin on the tooth.\u201d What\u2019s yours?",
         hashtags=["radium", "medicalhistory", "mythbusting", "oralhealth", "oralcheck"]),
+    "bp": dict(id="2027-01-07_in_bp", when="2027-01-07T16:00:00+00:00", topic="bp_dry_mouth", title="Can blood pressure pills dry out your mouth?",
+        hook="Can blood pressure pills dry out your mouth?",
+        caption=("Can blood pressure pills dry out your mouth?\n\nThe National Institutes of Health says medicines for high blood pressure often cause dry mouth. The research behind that is thin: a 2020 review of 13 studies, all of them low quality, "
+                 "could not show that people on these drugs have more dry mouth, or say which drugs do it.\n\nIt still matters, because saliva protects your teeth, and a dry mouth raises the risk of cavities.\n\nKeep taking your medicine, and never stop it on your own. "
+                 "Sip water, chew sugar-free gum, and tell your dentist or doctor if your mouth went dry after a new pill.\n\nSend this to someone with a pill organizer.\n\nSources: National Institute of Dental and Craniofacial Research, Dry Mouth; Ram\u00edrez Mart\u00ednez-Acitores et al., "
+                 "Int J Environ Res Public Health 2020;17:2478; American Dental Association, Xerostomia. One in four is our math from CDC Data Brief 511: 47.7% of US adults have high blood pressure, and 51.2% of them take medicine for it."),
+        pin="Does your pharmacist ever mention dry mouth, or do you find out yourself?",
+        hashtags=["bloodpressure", "drymouth", "medication", "oralhealth", "oralcheck"]),
 }
 def main(name, approve=None):
     r = REELS[name]; src = HERE / "out" / f"{name}.mp4"; cal = P.load(); now = datetime.now().astimezone()

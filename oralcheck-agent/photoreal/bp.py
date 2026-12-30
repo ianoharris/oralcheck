@@ -16,7 +16,7 @@ def shadowed(im, lay, blur=18, k=.8): im.paste((0, 0, 0), (0, 0), lay.getchannel
 # NIDCR's own sentence, shortened where the dots are, drawn as a card
 ROWS = [["\u201c\u2026medicines", "for", "high"], ["blood", "pressure", "\u2026"], ["often", "cause", "dry", "mouth\u2026\u201d"]]
 def card(t):
-    im = Image.new("RGBA", (900, 520)); d = ImageDraw.Draw(im); d.rounded_rectangle((0, 0, 899, 519), 34, fill=(250, 249, 246, 255)); F = SERIF(76); d.rectangle((56, 58, 64, 330), fill=(*BRAND, 255))
+    im = Image.new("RGBA", (900, 520)); d = ImageDraw.Draw(im); d.rounded_rectangle((0, 0, 899, 519), 34, fill=(250, 249, 246, 255)); F = SERIF(70); d.rectangle((56, 58, 64, 330), fill=(*BRAND, 255))
     for r, row in enumerate(ROWS):
         x = 96; y = 52 + r * 98
         for w in row:
@@ -52,14 +52,14 @@ def sound(put, S_, D):
     for j in range(int(end / 3.4) + 1): put(sfx("under", 4.0, .5, hi=220), j * 3.4, .08)
     put(sfx("gush", 1.6, .8, hi=2600), S_["hook"], .22); put(sfx("deep"), S_["hook"] + .1, .28)
     for i, a in enumerate((.9, 1.15, 1.32, 1.6, 1.78, 1.95)): put(paper(i, .10) * .8 + 0, S_["hook"] + a, .16); put(tone(150 + 20 * i, .10, 50), S_["hook"] + a, .16)
-    for i in range(7): put(tone(980 + 60 * i, .05, 120) + .6 * tone(2500, .03, 200), S_["four"] + .32 + i * .11, .24)
+    for i in range(7): put(tone(980 + 60 * i, .05, 120) + .6 * tone(2500, .05, 200), S_["four"] + .32 + i * .11, .24)
     put(sfx("swish2"), S_["nih"] + .02, .24); put(sfx("sweep", .5, 1.4, lo=1200), S_["nih"] + 1.86, .14)
     for i in range(13): put(paper(20 + i), S_["proof"] + .55 + i * .16 + .30, .15); put(tone(95, .10, 40), S_["proof"] + .55 + i * .16 + .45, .16)
     put(sfx("air", None, 1.0, hi=3000), S_["proof"] + 3.5, .22)
     for i in range(9): put(paper(50 + i, .3), S_["proof"] + 3.7 + i * .13, .12)
     put(sfx("wet", None, .8), S_["spit"] + .9, .20); put(sfx("air", None, .7, hi=1500), S_["spit"] + 2.4, .18)
     put(sfx("wet2", None, .7), S_["keep"] + .1, .20); put(ping(1200, .8), S_["keep"] + .6, .14); put(sfx("stream", 2.0, .9, hi=3000), S_["keep"] + .3, .08)
-    put(sfx("stream", 1.45, 1.1, lo=500, hi=7000), S_["do"], .30); put(sfx("drop", None, .8), S_["do"] + 1.4, .22); put(tone(330, .12, 45) + .5 * tone(1400, .06, 90), S_["do"] + 2.03, .30); put(tone(360, .08, 60), S_["do"] + 2.32, .14)
+    put(sfx("stream", 1.45, 1.1, lo=500, hi=7000), S_["do"], .30); put(sfx("drop", None, .8), S_["do"] + 1.4, .22); put(tone(330, .12, 45) + .5 * tone(1400, .12, 90), S_["do"] + 2.03, .30); put(tone(360, .08, 60), S_["do"] + 2.32, .14)
     put(sfx("swish2"), S_["end"] + .08, .30)
     for a in (TAP1, TAP2): put(tone(1150, .05, 110), S_["end"] + a, .22); put(sfx("flick"), S_["end"] + a + .14, .26)
 if __name__ == "__main__":

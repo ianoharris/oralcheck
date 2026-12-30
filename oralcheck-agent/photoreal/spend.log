@@ -61,3 +61,9 @@
 2026-12-30T20:07:58Z gpt bp_wet est $0.120
 2026-12-30T20:09:03Z kling bp_dry_k 3s est $0.738
 2026-12-30T20:13:59Z eleven-v4 gums_daniel est $0.080
+2026-12-30T20:34:39Z gpt gums_hook est $0.120
+2026-12-30T20:35:30Z gpt gums_line est $0.120
+2026-12-30T20:35:30Z gpt gums_vessel est $0.120
+2026-12-30T20:38:53Z kling gums_hook_k 3s est $0.738
+2026-12-30T20:38:53Z kling gums_line_k 3s est $0.738
+2026-12-30T20:38:53Z kling gums_vessel_k 3s est $0.738
