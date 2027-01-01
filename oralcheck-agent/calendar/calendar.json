@@ -2274,7 +2274,7 @@
       "network": "instagram",
       "media_type": "reel",
       "when": "2027-01-01T23:00:00+00:00",
-      "status": "approved",
+      "status": "posted",
       "idea": {
         "title": "New Year's: the two-minute self-exam, once a month",
         "hook": "The easiest New Year's resolution to keep: two minutes, once a month.",
@@ -2317,7 +2317,9 @@
         "2 Dec 2026: approved in the Studio."
       ],
       "redo_from": "approved",
-      "redo_at": "2026-11-24T08:00:00+00:00"
+      "redo_at": "2026-11-24T08:00:00+00:00",
+      "ig_media_id": "18669718312010079",
+      "posted_at": "2027-01-01T23:01:52.177016+00:00"
     },
     {
       "id": "2027-01-02_in_radium",
